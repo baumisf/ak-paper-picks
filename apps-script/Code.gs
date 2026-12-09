@@ -7,11 +7,14 @@
  * und beantwortet die Anfragen der Abstimmungsseite (GitHub Pages).
  *
  * Tabellenblätter (legt "Einrichten" automatisch an):
- *   Einstellungen   – Runde, Frist, Seiten-URL, Exportiert
+ *   Einstellungen   – Runde, Frist, Seiten-URL, Export-Ordner-ID, Exportiert
  *   Mitglieder      – Name | E-Mail | Code | Rolle (Mitglied/Kernteam) | Link
  *   Stimmen         – Zeitstempel | Code | Name | Runde | A | B | C
  *   Vorschlaege     – Zeitstempel | Name | Runde | Kategorie | DOI/Link | Begründung
  *   Partnergesuche  – Zeitstempel | Name | Titel | Beschreibung | Gesucht | Ethikvotum | Start | Studienleitung | E-Mail
+ *
+ * Das Sheet selbst gehört NICHT in einen geteilten Ordner (es enthält alle persönlichen Codes).
+ * Das Ergebnis wird als CSV in den Export-Ordner (DAF_AK_Wissenschaft) geschrieben.
  */
 
 const TZ = 'Europe/Berlin';
@@ -109,7 +112,7 @@ function settings_() {
     const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
     closed = today > deadlineIso;
   }
-  return { round: String(map['Runde'] || '').trim(), deadlineIso, closed, siteUrl: String(map['Seiten-URL'] || '').trim(), exported: String(map['Exportiert'] || '').trim() };
+  return { round: String(map['Runde'] || '').trim(), deadlineIso, closed, siteUrl: String(map['Seiten-URL'] || '').trim(), exportFolder: String(map['Export-Ordner-ID'] || '').trim(), exported: String(map['Exportiert'] || '').trim() };
 }
 
 function setSetting_(key, value) {
@@ -192,7 +195,8 @@ function setup() {
   if (st.getLastRow() === 1) {
     st.appendRow(['Runde', 'Q1/2027']);
     st.appendRow(['Frist', '2026-12-18']);
-    st.appendRow(['Seiten-URL', '']);
+    st.appendRow(['Seiten-URL', 'https://baumisf.github.io/ak-paper-picks/']);
+    st.appendRow(['Export-Ordner-ID', '1YJiBP0WhuLHL-O0S1-BqzBztcWEggmVG']);
     st.appendRow(['Exportiert', '']);
   }
   const def = ss.getSheetByName('Tabellenblatt1') || ss.getSheetByName('Sheet1');
@@ -228,7 +232,7 @@ function autoExport() {
 function exportResults() {
   const st = settings_();
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const folder = DriveApp.getFileById(ss.getId()).getParents().next();
+  const folder = st.exportFolder ? DriveApp.getFolderById(st.exportFolder) : DriveApp.getFileById(ss.getId()).getParents().next();
   const safe = st.round.replace(/[^0-9A-Za-z]+/g, '-');
   const r = results_(st.round);
   const res = [['Runde', 'ID', 'Stimmen']].concat(Object.keys(r.counts).sort().map(id => [st.round, id, r.counts[id]]));
