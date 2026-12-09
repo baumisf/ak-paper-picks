@@ -1,0 +1,334 @@
+{
+ "meta": {
+  "round": "Q1/2027",
+  "deadline": "2026-12-18",
+  "window": "01.09.–30.11.2026",
+  "members": 8,
+  "notes": {
+   "A": "Orthopädische Arbeiten aus dem Suchfenster, sortiert nach der Vorauswahl.",
+   "B": "Nur 9 geeignete Arbeiten, keine RCT – bitte trotzdem 4 wählen.",
+   "C": "Meistzitierte Arbeiten aus 2025 (OpenAlex, Stand 08.12.2026)."
+  }
+ },
+ "papers": [
+  {
+   "id": "A1",
+   "cat": "A",
+   "title": "Efficacy and cost effectiveness of high volume injections with and without corticosteroid compared with sham for midportion Achilles tendinopathy (Inject trial): randomised controlled trial.",
+   "cite": "Malliaras et al., BMJ, 2026.",
+   "design": "Verblindete dreiarmige RCT, n = 192; Evidenzlevel I; klinische Relevanz 5/5.",
+   "ma": null,
+   "pmid": "42951276",
+   "link": "https://doi.org/10.1136/bmj-2026-100807",
+   "cites": null
+  },
+  {
+   "id": "A2",
+   "cat": "A",
+   "title": "To Walk or Not? A Prospective, Randomised Controlled Trial to Evaluate the Effect of Weightbearing on Patient Outcomes Following First Metatarsophalangeal Joint Fusion.",
+   "cite": "Purdie et al., Foot Ankle Int, 2026.",
+   "design": "RCT, n = 68; Evidenzlevel I; klinische Relevanz 5/5.",
+   "ma": null,
+   "pmid": "42852924",
+   "link": "https://doi.org/10.1177/10711007261481828",
+   "cites": null
+  },
+  {
+   "id": "A3",
+   "cat": "A",
+   "title": "Additional supination osteotomy within chevron osteotomy improves the radiological outcomes after surgery for hallux valgus at six months' follow-up: a randomized controlled trial.",
+   "cite": "Lalevée et al., Bone Joint J, 2026.",
+   "design": "Multizentrische RCT (4 Arme), n = 497 (450 nach 6 Mon.); Evidenzlevel I; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "43112893",
+   "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
+   "cites": null
+  },
+  {
+   "id": "A4",
+   "cat": "A",
+   "title": "Effect of a new functional insole compared to a common bedding insole therapy for plantar fasciitis: A prospective randomized multicenter study.",
+   "cite": "Hardt et al., Foot Ankle Surg, 2026.",
+   "design": "Multizentrische RCT, n = 131; Evidenzlevel I; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "42934053",
+   "link": "https://doi.org/10.1016/j.fas.2026.10.007",
+   "cites": null
+  },
+  {
+   "id": "A5",
+   "cat": "A",
+   "title": "Offloading strategies for diabetic foot ulcers: A systematic review and network meta-analysis of randomized controlled trials.",
+   "cite": "Koonalinthip et al., Foot Ankle Surg, 2026.",
+   "design": "Netzwerk-Metaanalyse (28 RCTs), n = 2016; Evidenzlevel I; klinische Relevanz 4/5.",
+   "ma": "4 von 5 beurteilbaren Punkten (Registrierung, Risk of Bias, GRADE aus dem Abstract nicht beurteilbar).",
+   "pmid": "42760183",
+   "link": "https://doi.org/10.1016/j.fas.2026.09.010",
+   "cites": null
+  },
+  {
+   "id": "A6",
+   "cat": "A",
+   "title": "Increasing use, future projections, and 15-year survivorship of primary total ankle arthroplasty : data from a national joint registry.",
+   "cite": "Porter et al., Bone Joint J, 2026.",
+   "design": "Nationale Registerstudie (retrospektiv), n = 1264 TAA; Evidenzlevel III; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "43112894",
+   "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0367.R2",
+   "cites": null
+  },
+  {
+   "id": "A7",
+   "cat": "A",
+   "title": "Patient-reported outcomes after primary offset-V versus scarf osteotomy for hallux valgus: A register-based two-year follow-up.",
+   "cite": "Silfverdal et al., Foot Ankle Surg, 2026.",
+   "design": "Registerstudie (prospektiv erhobene Daten), n = 2400; Evidenzlevel III; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "43045544",
+   "link": "https://doi.org/10.1016/j.fas.2026.11.005",
+   "cites": null
+  },
+  {
+   "id": "A8",
+   "cat": "A",
+   "title": "Dynamic ultrasound (DUS) versus magnetic resonance imaging (MRI) for the diagnosis of Morton's neuroma: A prospective comparative study.",
+   "cite": "Biz et al., Foot Ankle Surg, 2026.",
+   "design": "Prospektive diagnostische Vergleichsstudie, n = 76 Läsionen; Evidenzlevel II; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "42736053",
+   "link": "https://doi.org/10.1016/j.fas.2026.09.009",
+   "cites": null
+  },
+  {
+   "id": "A9",
+   "cat": "A",
+   "title": "Clinical Outcomes After Proximal Medial Gastrocnemius Recession and Stretching in 151 Patients With Chronic Plantar Fasciitis: A Prospective Cohort Study With 2-Year Follow-Up.",
+   "cite": "Riiser et al., Foot Ankle Int, 2026.",
+   "design": "Prospektive einarmige Kohorte, n = 151; Evidenzlevel IV; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "43046888",
+   "link": "https://doi.org/10.1177/10711007261500011",
+   "cites": null
+  },
+  {
+   "id": "A10",
+   "cat": "A",
+   "title": "All-Cause Mortality, Morbidity, and Reamputation Rates Following Below-Knee Amputation in 25,176 People With Diabetes: A 25-Year England Population Study.",
+   "cite": "Hennessy et al., Diabetes Care, 2026.",
+   "design": "Populationsbasierte Kohorte, n = 25.176; Evidenzlevel III; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "42734988",
+   "link": "https://doi.org/10.2337/dc26-1100",
+   "cites": null
+  },
+  {
+   "id": "B1",
+   "cat": "B",
+   "title": "Prophylactic Fasciocutaneous Advancement in Geriatric Ankle Fractures: A Comparative Study of Wound Complications.",
+   "cite": "Ruiz-Riquelme et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Vergleichsstudie, n = 180; Evidenzlevel III; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "43094122",
+   "link": "https://doi.org/10.1177/10711007261486784",
+   "cites": null
+  },
+  {
+   "id": "B2",
+   "cat": "B",
+   "title": "Unilateral CT systematically overestimates syndesmotic malreduction: Clinical implications of bilateral CT assessment after ankle fracture fixation.",
+   "cite": "Van Der Velden et al., Foot Ankle Surg, 2026.",
+   "design": "Retrospektive Kohorte, n = 144; Evidenzlevel III; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "42722605",
+   "link": "https://doi.org/10.1016/j.fas.2026.09.003",
+   "cites": null
+  },
+  {
+   "id": "B3",
+   "cat": "B",
+   "title": "Impact of preoperative osteoporosis on short- and long-term complications following ankle ORIF: A multi-institutional propensity-matched analysis.",
+   "cite": "Horani et al., Foot Ankle Surg, 2026.",
+   "design": "Datenbankanalyse, propensity-gematcht, n = 4190; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42869684",
+   "link": "https://doi.org/10.1016/j.fas.2026.10.004",
+   "cites": null
+  },
+  {
+   "id": "B4",
+   "cat": "B",
+   "title": "Outcomes of AO/OTA 43C Pilon Fractures Treated With Open Reduction Internal Fixation or Tibiotalocalcaneal Nailing.",
+   "cite": "Litten et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 436 (140 gematcht); Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42747020",
+   "link": "https://doi.org/10.1177/10711007261481165",
+   "cites": null
+  },
+  {
+   "id": "B5",
+   "cat": "B",
+   "title": "Complications after Operative Repair of Acute Insertional vs Mid-substance Achilles Tendon Ruptures: A Retrospective Cohort Study.",
+   "cite": "Schacht et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 356; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "43109745",
+   "link": "https://doi.org/10.1177/10711007261506295",
+   "cites": null
+  },
+  {
+   "id": "B6",
+   "cat": "B",
+   "title": "General Anesthesia vs Monitored Anesthesia Care With Local Anesthetic Infiltration (MAC-VL) for Ankle Fracture Open Reduction and Internal Fixation: Impact on Recovery Metrics and Safety.",
+   "cite": "Kauffman et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 160; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42852940",
+   "link": "https://doi.org/10.1177/10711007261486017",
+   "cites": null
+  },
+  {
+   "id": "B7",
+   "cat": "B",
+   "title": "Postoperative hindfoot alignment after sinus tarsi versus extensile lateral approach for Sanders type III-IV calcaneal fractures.",
+   "cite": "Yavuz et al., Foot Ankle Surg, 2026.",
+   "design": "Retrospektive Vergleichsstudie, n = 74; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42760182",
+   "link": "https://doi.org/10.1016/j.fas.2026.09.011",
+   "cites": null
+  },
+  {
+   "id": "B8",
+   "cat": "B",
+   "title": "Operative Treatment of Quadrimalleolar and Quadrimalleolar-Equivalent Ankle Fractures: Radiographic and Clinical Outcomes Following Component-Based Operative Fixation.",
+   "cite": "Nam et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Fallserie, n = 36; Evidenzlevel IV; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42958745",
+   "link": "https://doi.org/10.1177/10711007261496226",
+   "cites": null
+  },
+  {
+   "id": "B9",
+   "cat": "B",
+   "title": "Outcomes of Ankle Fractures in Patients With Solid Organ Transplant.",
+   "cite": "Yetter et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Fall-Kontroll-Studie, n = 132; Evidenzlevel III; klinische Relevanz 2/5.",
+   "ma": null,
+   "pmid": "42683760",
+   "link": "https://doi.org/10.1177/10711007261473605",
+   "cites": null
+  },
+  {
+   "id": "C1",
+   "cat": "C",
+   "title": "12. Retinopathy, Neuropathy, and Foot Care: Standards of Care in Diabetes—2026",
+   "cite": "Bajaj et al., Diabetes Care, 2025.",
+   "design": "Leitlinie (ADA Standards of Care).",
+   "ma": null,
+   "pmid": "41358886",
+   "link": "https://doi.org/10.2337/dc26-s012",
+   "cites": 256
+  },
+  {
+   "id": "C2",
+   "cat": "C",
+   "title": "Current concepts of fourth-generation minimally invasive and open hallux valgus surgery",
+   "cite": "Lewis et al., The Bone & Joint Journal, 2025.",
+   "design": "Narratives Review (Current Concepts).",
+   "ma": null,
+   "pmid": "39740690",
+   "link": "https://doi.org/10.1302/0301-620x.107b1.bjj-2024-0597.r2",
+   "cites": 32
+  },
+  {
+   "id": "C3",
+   "cat": "C",
+   "title": "Differential Effect of GLP-1 Receptor Agonists and SGLT2 Inhibitors on Lower-Extremity Amputation Outcomes in Type 2 Diabetes: A Nationwide Retrospective Cohort Study",
+   "cite": "Hong et al., Diabetes Care, 2025.",
+   "design": "Retrospektive Kohorte (TriNetX), n = 2 × 180.740.",
+   "ma": null,
+   "pmid": "40560644",
+   "link": "https://doi.org/10.2337/dc25-0292",
+   "cites": 32
+  },
+  {
+   "id": "C4",
+   "cat": "C",
+   "title": "Effectiveness of reducing tendon compression in the rehabilitation of insertional Achilles tendinopathy: a randomised clinical trial",
+   "cite": "Pringels et al., British Journal of Sports Medicine, 2025.",
+   "design": "RCT, n = 42.",
+   "ma": null,
+   "pmid": "40011018",
+   "link": "https://doi.org/10.1136/bjsports-2024-109138",
+   "cites": 29
+  },
+  {
+   "id": "C5",
+   "cat": "C",
+   "title": "Immediate Weight-Bearing Compared with Non-Weight-Bearing After Operative Ankle Fracture Fixation: Results of the INWN Pragmatic, Randomized, Multicenter Trial",
+   "cite": "Khojaly et al., Journal of Bone and Joint Surgery, 2025.",
+   "design": "Pragmatische multizentrische RCT, n = 160.",
+   "ma": null,
+   "pmid": "40408465",
+   "link": "https://doi.org/10.2106/jbjs.24.00965",
+   "cites": 27
+  },
+  {
+   "id": "C6",
+   "cat": "C",
+   "title": "High Transepidermal Water Loss at the Site of Wound Closure Is Associated With Increased Recurrence of Diabetic Foot Ulcers: The NIDDK Diabetic Foot Consortium TEWL Study",
+   "cite": "Sen et al., Diabetes Care, 2025.",
+   "design": "Prospektive multizentrische Studie, n = 418.",
+   "ma": null,
+   "pmid": "40445117",
+   "link": "https://doi.org/10.2337/dc25-0300",
+   "cites": 27
+  },
+  {
+   "id": "C7",
+   "cat": "C",
+   "title": "Diagnostic domains, differential diagnosis and conditions requiring further medical attention that are considered important in the assessment for Achilles tendinopathy: a Delphi consensus study",
+   "cite": "Malliaras et al., British Journal of Sports Medicine, 2025.",
+   "design": "Delphi-Konsensus.",
+   "ma": null,
+   "pmid": "40240126",
+   "link": "https://doi.org/10.1136/bjsports-2024-109185",
+   "cites": 26
+  },
+  {
+   "id": "C8",
+   "cat": "C",
+   "title": "Ultrasound as a predictor of time-loss injury for the patellar tendon, Achilles tendon and plantar fascia in division I collegiate athletes",
+   "cite": "Cushman et al., British Journal of Sports Medicine, 2025.",
+   "design": "Prospektive Kohorte, n = 695.",
+   "ma": null,
+   "pmid": "39761995",
+   "link": "https://doi.org/10.1136/bjsports-2024-109066",
+   "cites": 25
+  },
+  {
+   "id": "C9",
+   "cat": "C",
+   "title": "From Asymptomatic Flatfoot to Progressive Collapsing Foot Deformity: Peritalar Subluxation Is the Main Driver of Symptoms",
+   "cite": "de Cesar Netto et al., Journal of Bone and Joint Surgery, 2025.",
+   "design": "Prospektive Vergleichsstudie, n = 561 Füße.",
+   "ma": null,
+   "pmid": "40758778",
+   "link": "https://doi.org/10.2106/jbjs.24.01619",
+   "cites": 24
+  },
+  {
+   "id": "C10",
+   "cat": "C",
+   "title": "Fourth-Generation Percutaneous Transverse Osteotomies for Hallux Valgus",
+   "cite": "Lam et al., Journal of Bone and Joint Surgery, 2025.",
+   "design": "Fallserie, n = 729 Füße.",
+   "ma": null,
+   "pmid": "40854004",
+   "link": "https://doi.org/10.2106/jbjs.24.01326",
+   "cites": 20
+  }
+ ]
+}

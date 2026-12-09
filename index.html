@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hans &amp; Ich · AK Paper Picks Abstimmung</title>
+<meta name="claude:search" content="Abstimmungsseite für die Paper Picks des Arbeitskreises Wissenschaft einer Fachgesellschaft für Fuß- und Sprunggelenkchirurgie. Mitglieder lesen Titel und Abstracts der vorausgewählten Studien, wählen je Kategorie vier Arbeiten, schlagen fehlende Paper vor und suchen Partnerzentren für Multicenterstudien. Blau-weißer Stimmzettel mit Logo der Fachgesellschaft.">
+<style>
+/* VOICE: sachlich, kollegial, im Auftritt der Fachgesellschaft
+   IDEA: Stimmzettel der D.A.F. – jede Studie eine Zeile mit Ankreuzfeld, wie ein Inhaltsverzeichnis
+   PICTURE: Kandidatenliste mit Kategorie-Kästen und Zählerleiste 4/4/4
+   COLOUR and TYPE: D.A.F.-Blau #0055a9, Hellblau #9fb6dd, Weiß; Systemschrift (keine externen Schriften, DSGVO)
+   LAYOUT: weißes Kopfband mit Logo, Reiter, Karten auf einer Linie, blaue Zählerleiste unten */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#0f1d2e,#e6edf7);--mute:light-dark(#566578,#9fb0c6);--blue:light-dark(#0055a9,#7fb0ef);--blue2:#9fb6dd;--panel:light-dark(#eef3fa,#132338);--line:light-dark(#d3deec,#243a55);--card:light-dark(#fff,#0f1e31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.demo{background:var(--panel);font-size:13px;color:var(--mute);padding:6px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden><div class="wrap">Vorschau · Stimmen werden nur in diesem Browser gespeichert · Frist, Ergebnisse und Teilnahme sind Beispieldaten</div></div>
+
+<style>
+.top{background:#fff;border-bottom:4px solid #0055a9}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.logo{height:64px;width:auto;display:block}
+.dl1{fill:#9fb6dd}.dl2{fill:#fff}.dl3{fill:#0055a9}
+.ak{color:#0055a9;font-weight:600;font-size:15px;border-left:2px solid #9fb6dd;padding-left:16px;line-height:1.3}
+.ak span{display:block;color:#566578;font-weight:400;font-size:14px}
+@media(max-width:600px){.logo{height:48px}.ak{border:0;padding:0;flex-basis:100%}}
+.hero{padding-top:22px}
+.hero h1{font-size:clamp(30px,5vw,44px);font-weight:700;color:var(--blue)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:15px;margin-top:8px}
+.meta b{color:var(--ink);font-weight:600}
+nav.views{display:flex;gap:4px;margin-top:20px;border-bottom:2px solid var(--blue);overflow-x:auto}
+nav.views a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mute);font-weight:700;font-size:18px;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav.views a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
+.who{margin-left:auto;align-self:center;font-size:13px;color:var(--mute);flex:none;padding-left:12px}
+@media(max-width:640px){.who{display:none}nav.views a{padding:10px 8px;font-size:15px}}
+</style>
+<div class="top"><div class="wrap">
+  <svg role="img" aria-label="D.A.F. Deutsche Assoziation für Fuß und Sprunggelenk" class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826.65 259.61"><defs><style>.dl1{fill:#9fb6dd;}.dl2{fill:#fff;}.dl3{fill:#0055a9;}</style></defs><path class="dl3" d="m320.94,74.28c0,11.44-3.15,20.25-9.45,26.44-6.3,6.19-15.15,9.28-26.56,9.28h-22.18V41.46h23.72c11,0,19.5,2.81,25.48,8.44,5.99,5.63,8.98,13.75,8.98,24.38Zm-19.22.66c0-6.28-1.24-10.94-3.73-13.97-2.48-3.03-6.26-4.55-11.32-4.55h-5.39v38.4h4.13c5.63,0,9.75-1.63,12.38-4.9,2.63-3.27,3.94-8.26,3.94-14.98Z"/><path class="dl3" d="m320.09,102.22c0-2.87.85-5.09,2.56-6.66,1.7-1.56,4.18-2.34,7.43-2.34s5.47.78,7.13,2.34c1.66,1.56,2.48,3.78,2.48,6.66s-.85,5.01-2.55,6.59c-1.7,1.58-4.06,2.37-7.06,2.37s-5.53-.78-7.31-2.34c-1.78-1.56-2.67-3.77-2.67-6.61Z"/><path class="dl3" d="m400.04,110.01l-3.38-12.85h-22.27l-3.47,12.85h-20.35l22.37-68.83h24.71l22.65,68.83h-20.26Zm-7.22-28.04l-2.95-11.25c-.69-2.5-1.53-5.74-2.51-9.71s-1.63-6.81-1.95-8.53c-.28,1.59-.84,4.22-1.66,7.88-.83,3.66-2.67,10.86-5.51,21.61h14.58Z"/><path class="dl3" d="m424.33,102.22c0-2.87.85-5.09,2.56-6.66,1.7-1.56,4.18-2.34,7.43-2.34s5.47.78,7.13,2.34c1.66,1.56,2.49,3.78,2.49,6.66s-.85,5.01-2.56,6.59c-1.7,1.58-4.06,2.37-7.06,2.37s-5.53-.78-7.31-2.34c-1.78-1.56-2.67-3.77-2.67-6.61Z"/><path class="dl3" d="m477.18,110.01h-18.24V41.46h40.51v14.86h-22.27v13.08h20.54v14.86h-20.54v25.74Z"/><path class="dl3" d="m498.81,102.22c0-2.87.85-5.09,2.56-6.66,1.7-1.56,4.18-2.34,7.43-2.34s5.47.78,7.13,2.34c1.66,1.56,2.49,3.78,2.49,6.66s-.85,5.01-2.56,6.59c-1.7,1.58-4.06,2.37-7.06,2.37s-5.53-.78-7.31-2.34c-1.78-1.56-2.67-3.77-2.67-6.61Z"/><path class="dl1" d="m130.02,131.11c-.14,11.45-4.15,19.18-6.73,23.04-2.43,4.01-15.16,33.33-15.16,33.33,0,0-4.44,8.59-6.01,10.58-1.57,2-5.15,5.45-6.58,6.44-1.29,1-2.29,1.72-6.58,3-.24,0-1.85.79-2.56,1.06-.14.05-.26.09-.3.09-4.01,0-8.29.72-8.87.99-.81.31-.75,3.13.31,5.61-3.87-2.29-7.57-4.84-11.09-7.63-6.02-4.76-11.47-10.21-16.25-16.24-13.4-16.91-21.4-38.29-21.4-61.54s8-44.63,21.4-61.54c4.77-6.02,10.21-11.46,16.23-16.23,7.15-5.67,15.1-10.37,23.67-13.9,2.52,4.61,5.18,9.57,6.74,12.51.04.09.1.17.13.26.27.49.49.92.68,1.27.08.13.13.24.19.35.1.16.16.3.23.42l.14.27s0,.02.02.03l.02.04c6.72,14.3,15.59,33.32,15.59,33.32,0,0,15.3,29.56,16.13,43.07.04.49.04.97.04,1.41Z"/><path class="dl3" d="m227.16,129.84c0,23.25-8,44.63-21.4,61.54-4.73,5.96-10.12,11.38-16.08,16.11-16.93,13.49-38.37,21.53-61.7,21.53-15.45,0-30.08-3.53-43.11-9.84,16.35,2.91,28.55-1.38,28.55-1.38,10.02-2.86,19.31-19.75,33.75-28.04,10.02-5.87,17.89-6.3,32.9-13.16,15.02-6.87,9.87-18.45,8.87-21.6-.31-.98-1.08-2.43-2.16-4.12t0,0c-2.38-3.74-6.24-8.71-9.98-12.74-4.53-4.92-6.92-10.12-8.36-14.91-1.24-4.13-1.77-7.94-2.37-10.99-3.57-18.45-2.28-33.89-2.43-49.06-.14-3.58-.43-6.87-.72-9.86,0,0-.8-8.68-2.72-17.3,10.73,3.68,20.62,9.14,29.33,16.04,6.02,4.77,11.46,10.21,16.23,16.23,13.4,16.91,21.4,38.29,21.4,61.54Z"/><path class="dl2" d="m180.07,176.61c-15.01,6.87-22.88,7.3-32.9,13.16-14.44,8.29-23.73,25.17-33.75,28.04,0,0-12.21,4.28-28.55,1.38-2.5-1.21-4.95-2.52-7.32-3.93-1.06-2.48-1.13-5.29-.31-5.61.58-.28,4.86-.99,8.87-.99.04,0,.16-.04.3-.09.71-.27,2.32-1.06,2.56-1.06,4.29-1.29,5.29-2,6.58-3,1.43-.99,5.01-4.44,6.58-6.44,1.57-1.99,6.01-10.58,6.01-10.58,0,0,12.73-29.32,15.16-33.33,2.58-3.85,6.58-11.59,6.73-23.04,0-.45,0-.92-.04-1.41-.83-13.51-16.13-43.07-16.13-43.07,0,0-8.87-19.02-15.59-33.32l-.02-.04s0-.02-.02-.03l-.14-.27c-.07-.12-.13-.26-.23-.42-.05-.11-.11-.22-.19-.35-.19-.35-.41-.78-.68-1.27-.04-.09-.09-.17-.13-.26-1.57-2.94-4.22-7.9-6.74-12.51-.08-.16-.17-.32-.26-.48,11.72-4.54,24.48-7.02,37.8-7.02,11.06,0,21.73,1.72,31.75,4.89.25.08.51.15.75.25.02.07.04.14.04.21,1.91,8.61,2.72,17.3,2.72,17.3.29,3,.57,6.29.72,9.86.15,15.17-1.14,30.61,2.43,49.06.6,3.05,1.13,6.86,2.37,10.99,1.44,4.78,3.83,9.99,8.36,14.91,3.74,4.03,7.6,9.01,9.98,12.74t0,0c1.08,1.69,1.85,3.14,2.16,4.12,1,3.15,6.15,14.73-8.87,21.6Z"/><path class="dl3" d="m286.51,152.88c0,4.97-1.38,8.77-4.14,11.4-2.76,2.63-6.73,3.94-11.92,3.94h-8.42v-30.1h9.31c4.79,0,8.52,1.29,11.18,3.87,2.66,2.58,3.99,6.21,3.99,10.89Zm-5.19.17c0-7.21-3.37-10.81-10.11-10.81h-4.26v21.85h3.5c7.25,0,10.87-3.68,10.87-11.04Z"/><path class="dl3" d="m302.41,168.64c-3.54,0-6.31-1.03-8.31-3.1-2-2.07-3-4.91-3-8.53s.93-6.64,2.78-8.77,4.4-3.19,7.64-3.19c3.01,0,5.38.91,7.12,2.74,1.74,1.83,2.62,4.34,2.62,7.54v2.62h-15.18c.07,2.21.67,3.91,1.79,5.1,1.13,1.19,2.71,1.78,4.76,1.78,1.35,0,2.6-.13,3.76-.38,1.16-.25,2.41-.68,3.74-1.27v3.93c-1.18.56-2.38.96-3.58,1.19-1.21.23-2.59.35-4.14.35Zm-.89-19.93c-1.54,0-2.77.49-3.7,1.46-.93.97-1.48,2.4-1.66,4.26h10.34c-.03-1.88-.48-3.3-1.36-4.27s-2.09-1.45-3.62-1.45Z"/><path class="dl3" d="m332.82,168.22l-.68-2.99h-.25c-.67,1.06-1.63,1.89-2.87,2.49-1.24.6-2.66.91-4.25.91-2.76,0-4.82-.69-6.18-2.06-1.36-1.37-2.04-3.45-2.04-6.24v-14.89h4.88v14.04c0,1.74.36,3.05,1.07,3.92s1.83,1.31,3.36,1.31c2.03,0,3.52-.61,4.48-1.82.95-1.21,1.43-3.25,1.43-6.11v-11.34h4.86v22.77h-3.81Z"/><path class="dl3" d="m352.01,164.72c1.18,0,2.36-.19,3.54-.56v3.64c-.54.23-1.23.43-2.07.59s-1.72.24-2.63.24c-4.58,0-6.88-2.42-6.88-7.25v-12.27h-3.11v-2.14l3.34-1.77,1.65-4.82h2.99v5.07h6.49v3.67h-6.49v12.19c0,1.17.29,2.03.88,2.58.58.56,1.35.83,2.3.83Z"/><path class="dl3" d="m375.4,161.74c0,2.22-.81,3.93-2.43,5.12-1.62,1.19-3.94,1.78-6.96,1.78s-5.47-.46-7.31-1.38v-4.18c2.68,1.24,5.17,1.85,7.47,1.85,2.98,0,4.47-.9,4.47-2.7,0-.58-.17-1.06-.49-1.44-.33-.38-.87-.78-1.63-1.19-.75-.41-1.81-.88-3.15-1.4-2.62-1.02-4.4-2.03-5.32-3.05-.93-1.02-1.39-2.33-1.39-3.95,0-1.95.79-3.46,2.36-4.54,1.57-1.08,3.71-1.62,6.41-1.62s5.21.54,7.6,1.63l-1.56,3.64c-2.46-1.02-4.52-1.52-6.2-1.52-2.55,0-3.83.73-3.83,2.18,0,.71.33,1.32,1,1.81.67.49,2.12,1.17,4.35,2.04,1.88.73,3.25,1.39,4.1,2,.85.6,1.48,1.3,1.89,2.09.41.79.62,1.73.62,2.83Z"/><path class="dl3" d="m389.82,168.64c-3.45,0-6.06-1.01-7.86-3.02s-2.69-4.9-2.69-8.66.94-6.77,2.81-8.83c1.87-2.06,4.58-3.09,8.12-3.09,2.4,0,4.56.45,6.49,1.34l-1.46,3.89c-2.05-.8-3.73-1.19-5.07-1.19-3.94,0-5.91,2.62-5.91,7.85,0,2.55.49,4.47,1.47,5.75.98,1.28,2.42,1.92,4.31,1.92,2.15,0,4.19-.54,6.12-1.61v4.22c-.87.51-1.79.87-2.77,1.09-.98.22-2.17.33-3.57.33Z"/><path class="dl3" d="m421.54,168.22h-4.86v-14c0-1.76-.35-3.07-1.06-3.93-.71-.86-1.83-1.3-3.37-1.3-2.03,0-3.52.61-4.48,1.82s-1.43,3.25-1.43,6.11v11.3h-4.84v-32.04h4.84v8.13c0,1.3-.08,2.7-.25,4.18h.31c.66-1.1,1.58-1.95,2.75-2.55,1.17-.6,2.54-.91,4.11-.91,5.52,0,8.28,2.78,8.28,8.34v14.85Z"/><path class="dl3" d="m438.22,168.64c-3.54,0-6.31-1.03-8.31-3.1-2-2.07-3-4.91-3-8.53s.93-6.64,2.78-8.77,4.4-3.19,7.64-3.19c3.01,0,5.38.91,7.12,2.74,1.74,1.83,2.61,4.34,2.61,7.54v2.62h-15.17c.07,2.21.67,3.91,1.79,5.1,1.13,1.19,2.71,1.78,4.76,1.78,1.34,0,2.6-.13,3.76-.38,1.16-.25,2.41-.68,3.74-1.27v3.93c-1.18.56-2.38.96-3.58,1.19s-2.59.35-4.14.35Zm-.89-19.93c-1.54,0-2.77.49-3.7,1.46-.93.97-1.48,2.4-1.66,4.26h10.34c-.03-1.88-.48-3.3-1.36-4.27s-2.09-1.45-3.62-1.45Z"/><path class="dl3" d="m482.72,168.22l-3.01-8.36h-11.51l-2.94,8.36h-5.19l11.26-30.23h5.35l11.26,30.23h-5.23Zm-4.3-12.6l-2.82-8.19c-.21-.55-.49-1.41-.85-2.59-.36-1.18-.62-2.04-.75-2.59-.37,1.69-.91,3.54-1.63,5.54l-2.72,7.84h8.77Z"/><path class="dl3" d="m506.71,161.74c0,2.22-.81,3.93-2.43,5.12-1.62,1.19-3.94,1.78-6.96,1.78s-5.47-.46-7.31-1.38v-4.18c2.68,1.24,5.17,1.85,7.47,1.85,2.98,0,4.47-.9,4.47-2.7,0-.58-.16-1.06-.49-1.44-.33-.38-.87-.78-1.63-1.19-.75-.41-1.81-.88-3.15-1.4-2.62-1.02-4.4-2.03-5.32-3.05-.93-1.02-1.39-2.33-1.39-3.95,0-1.95.79-3.46,2.36-4.54,1.57-1.08,3.71-1.62,6.41-1.62s5.21.54,7.6,1.63l-1.56,3.64c-2.46-1.02-4.52-1.52-6.2-1.52-2.55,0-3.83.73-3.83,2.18,0,.71.33,1.32,1,1.81.67.49,2.12,1.17,4.36,2.04,1.88.73,3.25,1.39,4.1,2,.85.6,1.48,1.3,1.89,2.09.41.79.62,1.73.62,2.83Z"/><path class="dl3" d="m527.24,161.74c0,2.22-.81,3.93-2.43,5.12-1.62,1.19-3.94,1.78-6.96,1.78s-5.47-.46-7.31-1.38v-4.18c2.68,1.24,5.17,1.85,7.47,1.85,2.98,0,4.47-.9,4.47-2.7,0-.58-.16-1.06-.49-1.44-.33-.38-.87-.78-1.63-1.19-.75-.41-1.81-.88-3.15-1.4-2.62-1.02-4.4-2.03-5.32-3.05-.93-1.02-1.39-2.33-1.39-3.95,0-1.95.79-3.46,2.36-4.54,1.57-1.08,3.71-1.62,6.41-1.62s5.21.54,7.6,1.63l-1.56,3.64c-2.46-1.02-4.52-1.52-6.2-1.52-2.55,0-3.83.73-3.83,2.18,0,.71.33,1.32,1,1.81.67.49,2.12,1.17,4.36,2.04,1.88.73,3.25,1.39,4.1,2,.85.6,1.48,1.3,1.89,2.09.41.79.62,1.73.62,2.83Z"/><path class="dl3" d="m552.66,156.8c0,3.72-.95,6.62-2.86,8.71s-4.56,3.13-7.97,3.13c-2.13,0-4.01-.48-5.64-1.44-1.63-.96-2.89-2.34-3.77-4.14-.88-1.8-1.32-3.88-1.32-6.26,0-3.69.95-6.58,2.84-8.65,1.89-2.07,4.56-3.11,8.01-3.11s5.9,1.06,7.82,3.18c1.92,2.12,2.88,4.98,2.88,8.58Zm-16.58,0c0,5.26,1.94,7.89,5.83,7.89s5.77-2.63,5.77-7.89-1.94-7.8-5.81-7.8c-2.03,0-3.5.67-4.42,2.02-.91,1.35-1.37,3.27-1.37,5.79Z"/><path class="dl3" d="m573.44,168.22h-17.28v-2.99l11.51-16.08h-10.81v-3.71h16.25v3.38l-11.26,15.69h11.59v3.71Z"/><path class="dl3" d="m578.09,139.42c0-.87.24-1.53.71-2s1.15-.7,2.03-.7,1.51.23,1.99.7.71,1.13.71,2-.24,1.47-.71,1.95-1.14.71-1.99.71-1.55-.24-2.03-.71-.71-1.12-.71-1.95Zm5.13,28.81h-4.84v-22.77h4.84v22.77Z"/><path class="dl3" d="m604.39,168.22l-.97-3.17h-.17c-1.1,1.39-2.2,2.33-3.32,2.83-1.11.5-2.54.75-4.28.75-2.24,0-3.98-.6-5.24-1.81-1.26-1.21-1.88-2.92-1.88-5.13,0-2.35.87-4.12,2.61-5.31,1.74-1.19,4.4-1.85,7.97-1.96l3.93-.12v-1.21c0-1.46-.34-2.54-1.02-3.26-.68-.72-1.73-1.08-3.16-1.08-1.17,0-2.29.17-3.36.51-1.07.34-2.1.75-3.09,1.21l-1.57-3.46c1.24-.64,2.59-1.14,4.06-1.47,1.47-.34,2.85-.5,4.16-.5,2.9,0,5.08.63,6.56,1.89s2.21,3.25,2.21,5.95v15.34h-3.46Zm-7.21-3.29c1.76,0,3.17-.49,4.23-1.47,1.06-.98,1.6-2.36,1.6-4.13v-1.98l-2.92.12c-2.28.08-3.94.46-4.97,1.14s-1.55,1.72-1.55,3.12c0,1.02.3,1.8.91,2.36.6.56,1.51.83,2.72.83Z"/><path class="dl3" d="m623.08,164.72c1.18,0,2.36-.19,3.54-.56v3.64c-.54.23-1.22.43-2.07.59-.84.16-1.72.24-2.62.24-4.58,0-6.88-2.42-6.88-7.25v-12.27h-3.11v-2.14l3.34-1.77,1.65-4.82h2.99v5.07h6.49v3.67h-6.49v12.19c0,1.17.29,2.03.88,2.58.58.56,1.35.83,2.3.83Z"/><path class="dl3" d="m630.89,139.42c0-.87.24-1.53.71-2s1.15-.7,2.03-.7,1.51.23,1.99.7.71,1.13.71,2-.24,1.47-.71,1.95-1.14.71-1.99.71-1.55-.24-2.03-.71-.71-1.12-.71-1.95Zm5.13,28.81h-4.84v-22.77h4.84v22.77Z"/><path class="dl3" d="m663.13,156.8c0,3.72-.95,6.62-2.86,8.71s-4.56,3.13-7.97,3.13c-2.13,0-4.01-.48-5.64-1.44-1.63-.96-2.89-2.34-3.77-4.14-.88-1.8-1.32-3.88-1.32-6.26,0-3.69.95-6.58,2.84-8.65,1.89-2.07,4.56-3.11,8.01-3.11s5.9,1.06,7.82,3.18c1.92,2.12,2.88,4.98,2.88,8.58Zm-16.58,0c0,5.26,1.94,7.89,5.83,7.89s5.77-2.63,5.77-7.89-1.94-7.8-5.81-7.8c-2.03,0-3.5.67-4.42,2.02-.91,1.35-1.37,3.27-1.37,5.79Z"/><path class="dl3" d="m688.72,168.22h-4.86v-14c0-1.76-.35-3.07-1.06-3.93-.71-.86-1.83-1.3-3.37-1.3-2.04,0-3.54.6-4.49,1.81s-1.42,3.23-1.42,6.07v11.35h-4.84v-22.77h3.79l.68,2.99h.25c.69-1.08,1.66-1.92,2.92-2.51,1.26-.59,2.66-.89,4.2-.89,5.46,0,8.19,2.78,8.19,8.34v14.85Z"/><path class="dl3" d="m717.84,149.12h-5.56v19.11h-4.86v-19.11h-3.75v-2.27l3.75-1.48v-1.48c0-2.69.63-4.68,1.89-5.98,1.26-1.3,3.19-1.95,5.79-1.95,1.7,0,3.38.28,5.02.84l-1.28,3.67c-1.19-.38-2.33-.58-3.42-.58s-1.9.34-2.4,1.02c-.5.68-.75,1.7-.75,3.06v1.48h5.56v3.67Z"/><path class="dl3" d="m737.77,168.22l-.68-2.99h-.25c-.67,1.06-1.63,1.89-2.87,2.49s-2.66.91-4.25.91c-2.76,0-4.82-.69-6.18-2.06-1.36-1.37-2.04-3.45-2.04-6.24v-14.89h4.88v14.04c0,1.74.36,3.05,1.07,3.92.71.87,1.83,1.31,3.36,1.31,2.03,0,3.52-.61,4.48-1.82s1.43-3.25,1.43-6.11v-11.34h4.86v22.77h-3.81Zm-12.68-28.81c0-.85.23-1.46.69-1.84s1.02-.57,1.68-.57c.73,0,1.31.21,1.74.64.43.42.65,1.02.65,1.77s-.22,1.31-.66,1.75-1.02.66-1.73.66c-.66,0-1.22-.2-1.68-.6-.46-.4-.69-1-.69-1.81Zm8.09,0c0-.85.23-1.46.69-1.84.46-.38,1.02-.57,1.68-.57.73,0,1.31.21,1.75.64.44.42.66,1.02.66,1.77s-.23,1.33-.68,1.76c-.45.43-1.03.65-1.73.65-.66,0-1.22-.2-1.68-.6-.46-.4-.69-1-.69-1.81Z"/><path class="dl3" d="m760.03,145.04c.97,0,1.78.07,2.41.21l-.47,4.51c-.69-.16-1.4-.25-2.14-.25-1.94,0-3.5.63-4.71,1.89s-1.8,2.9-1.8,4.92v11.9h-4.84v-22.77h3.79l.64,4.01h.25c.75-1.36,1.74-2.44,2.96-3.23s2.52-1.19,3.92-1.19Z"/><path class="dl3" d="m266.91,218.83h-4.88v-30.1h16.99v4.16h-12.11v9.41h11.35v4.18h-11.35v12.35Z"/><path class="dl3" d="m300.02,218.83l-.68-2.99h-.25c-.67,1.06-1.63,1.89-2.87,2.49-1.24.6-2.66.91-4.25.91-2.76,0-4.82-.69-6.18-2.06-1.36-1.37-2.04-3.45-2.04-6.24v-14.89h4.88v14.04c0,1.74.36,3.05,1.07,3.92s1.83,1.31,3.36,1.31c2.03,0,3.52-.61,4.48-1.82.95-1.21,1.43-3.25,1.43-6.11v-11.34h4.86v22.77h-3.81Z"/><path class="dl3" d="m330.93,193.03c0,1.02-.26,1.98-.79,2.89s-1.25,1.72-2.15,2.42c-1.24.95-2.04,1.62-2.41,2.02-.37.4-.56.79-.56,1.17,0,.41.15.79.46,1.14.31.35.85.79,1.64,1.31l1.96,1.32c1.26.85,2.19,1.6,2.79,2.25.6.65,1.05,1.36,1.35,2.13.3.77.45,1.64.45,2.61,0,2.27-.73,3.99-2.2,5.17-1.47,1.18-3.6,1.77-6.4,1.77-2.61,0-4.66-.45-6.16-1.34v-4.1c.8.51,1.75.93,2.86,1.27,1.11.34,2.13.5,3.05.5,2.64,0,3.95-1.04,3.95-3.11,0-.84-.24-1.56-.71-2.16-.47-.6-1.54-1.41-3.2-2.43-1.63-1-2.81-1.93-3.52-2.78-.71-.85-1.07-1.85-1.07-3.01,0-.86.23-1.66.7-2.38s1.19-1.44,2.16-2.17c1.03-.75,1.76-1.42,2.2-2.01.44-.58.66-1.23.66-1.92,0-.99-.46-1.76-1.38-2.32-.92-.56-2.14-.83-3.67-.83-1.74,0-3.08.37-3.99,1.11s-1.38,1.83-1.38,3.27v23.99h-4.84v-24.07c0-2.65.88-4.68,2.65-6.08,1.76-1.41,4.29-2.11,7.57-2.11,3.09,0,5.52.58,7.31,1.73,1.78,1.15,2.68,2.73,2.68,4.74Z"/><path class="dl3" d="m365.83,218.83l-.68-2.99h-.25c-.67,1.06-1.63,1.89-2.87,2.49-1.24.6-2.66.91-4.25.91-2.76,0-4.82-.69-6.18-2.06-1.36-1.37-2.04-3.45-2.04-6.24v-14.89h4.88v14.04c0,1.74.36,3.05,1.07,3.92s1.83,1.31,3.36,1.31c2.03,0,3.52-.61,4.48-1.82.95-1.21,1.43-3.25,1.43-6.11v-11.34h4.86v22.77h-3.81Z"/><path class="dl3" d="m396.57,218.83h-4.86v-14c0-1.76-.35-3.07-1.06-3.93-.71-.86-1.83-1.3-3.37-1.3-2.04,0-3.54.6-4.49,1.81s-1.42,3.23-1.42,6.07v11.35h-4.84v-22.77h3.79l.68,2.99h.25c.69-1.08,1.66-1.92,2.92-2.51,1.26-.59,2.66-.89,4.2-.89,5.46,0,8.19,2.78,8.19,8.34v14.85Z"/><path class="dl3" d="m410.98,219.24c-2.84,0-5.06-1.03-6.65-3.09-1.59-2.06-2.39-4.95-2.39-8.67s.81-6.64,2.42-8.72c1.61-2.08,3.85-3.12,6.7-3.12s5.27,1.11,6.84,3.32h.25c-.23-1.63-.35-2.92-.35-3.87v-8.3h4.86v32.04h-3.79l-.84-2.99h-.23c-1.55,2.26-3.82,3.4-6.82,3.4Zm1.3-3.91c1.99,0,3.44-.56,4.34-1.68.91-1.12,1.37-2.93,1.4-5.45v-.68c0-2.87-.47-4.91-1.4-6.12s-2.4-1.81-4.39-1.81c-1.7,0-3.01.69-3.93,2.07-.92,1.38-1.38,3.35-1.38,5.9s.45,4.45,1.34,5.78c.89,1.33,2.23,1.99,4.01,1.99Z"/><path class="dl3" d="m458.4,210.65c0,2.68-.97,4.78-2.9,6.3-1.94,1.52-4.61,2.29-8.01,2.29s-6.19-.53-8.36-1.59v-4.65c1.37.65,2.83,1.15,4.38,1.52,1.54.37,2.98.56,4.31.56,1.95,0,3.39-.37,4.31-1.11s1.39-1.74,1.39-2.99c0-1.13-.42-2.08-1.28-2.86-.85-.78-2.61-1.71-5.27-2.78-2.75-1.11-4.68-2.38-5.81-3.81-1.13-1.43-1.69-3.14-1.69-5.15,0-2.51.89-4.49,2.68-5.93,1.78-1.44,4.18-2.16,7.19-2.16s5.75.63,8.61,1.89l-1.57,4.01c-2.68-1.12-5.07-1.69-7.17-1.69-1.59,0-2.8.35-3.62,1.04s-1.24,1.61-1.24,2.75c0,.78.17,1.45.49,2.01.33.56.87,1.08,1.63,1.58.75.49,2.11,1.15,4.08,1.96,2.21.92,3.83,1.78,4.86,2.57s1.78,1.7,2.27,2.7c.48,1,.72,2.18.72,3.54Z"/><path class="dl3" d="m475.27,219.24c-2.88,0-5.12-1.04-6.71-3.11h-.29c.19,1.92.29,3.09.29,3.5v9.33h-4.84v-32.9h3.91c.11.42.34,1.44.68,3.05h.25c1.51-2.31,3.77-3.46,6.79-3.46,2.84,0,5.05,1.03,6.64,3.09,1.58,2.06,2.38,4.95,2.38,8.67s-.81,6.62-2.42,8.71c-1.61,2.09-3.84,3.13-6.68,3.13Zm-1.17-19.64c-1.92,0-3.33.56-4.21,1.69-.89,1.13-1.33,2.92-1.33,5.39v.72c0,2.77.44,4.78,1.32,6.02.88,1.24,2.31,1.86,4.3,1.86,1.67,0,2.96-.69,3.87-2.06.91-1.37,1.36-3.33,1.36-5.87s-.45-4.49-1.35-5.8c-.9-1.31-2.22-1.97-3.96-1.97Z"/><path class="dl3" d="m501.54,195.64c.97,0,1.78.07,2.41.21l-.47,4.51c-.69-.16-1.4-.25-2.14-.25-1.94,0-3.5.63-4.71,1.89s-1.8,2.9-1.8,4.92v11.9h-4.84v-22.77h3.79l.64,4.01h.25c.75-1.36,1.74-2.44,2.96-3.23s2.52-1.19,3.92-1.19Z"/><path class="dl3" d="m524.23,218.83l-.68-2.99h-.25c-.67,1.06-1.63,1.89-2.87,2.49s-2.66.91-4.25.91c-2.76,0-4.82-.69-6.18-2.06-1.36-1.37-2.04-3.45-2.04-6.24v-14.89h4.88v14.04c0,1.74.36,3.05,1.07,3.92.71.87,1.83,1.31,3.36,1.31,2.03,0,3.52-.61,4.48-1.82s1.43-3.25,1.43-6.11v-11.34h4.86v22.77h-3.81Z"/><path class="dl3" d="m554.97,218.83h-4.86v-14c0-1.76-.35-3.07-1.06-3.93-.71-.86-1.83-1.3-3.37-1.3-2.04,0-3.54.6-4.49,1.81s-1.42,3.23-1.42,6.07v11.35h-4.84v-22.77h3.79l.68,2.99h.25c.69-1.08,1.66-1.92,2.92-2.51,1.26-.59,2.66-.89,4.2-.89,5.46,0,8.19,2.78,8.19,8.34v14.85Z"/><path class="dl3" d="m580.93,196.05v2.66l-3.89.72c.36.48.65,1.07.89,1.77s.35,1.44.35,2.22c0,2.35-.81,4.19-2.43,5.54-1.62,1.34-3.85,2.02-6.69,2.02-.73,0-1.39-.05-1.98-.17-1.04.65-1.57,1.4-1.57,2.26,0,.52.24.91.73,1.17.49.26,1.38.39,2.69.39h3.97c2.51,0,4.42.54,5.72,1.61,1.3,1.07,1.96,2.62,1.96,4.63,0,2.58-1.06,4.57-3.19,5.97s-5.2,2.1-9.22,2.1c-3.1,0-5.47-.55-7.1-1.65-1.63-1.1-2.45-2.66-2.45-4.69,0-1.4.44-2.58,1.33-3.53.89-.95,2.12-1.62,3.72-1.99-.65-.27-1.18-.72-1.6-1.33-.42-.61-.63-1.25-.63-1.92,0-.85.24-1.57.72-2.16s1.19-1.17,2.14-1.75c-1.18-.51-2.14-1.33-2.87-2.48s-1.1-2.49-1.1-4.03c0-2.47.78-4.39,2.34-5.75,1.56-1.36,3.78-2.04,6.66-2.04.64,0,1.32.04,2.03.13.71.09,1.24.18,1.6.28h7.89Zm-17.89,26.31c0,1.04.47,1.85,1.41,2.41.94.56,2.26.84,3.96.84,2.64,0,4.6-.38,5.89-1.13,1.29-.75,1.94-1.76,1.94-3.01,0-.99-.35-1.69-1.06-2.11-.71-.42-2.02-.63-3.94-.63h-3.67c-1.39,0-2.49.33-3.3.98s-1.22,1.53-1.22,2.65Zm2.08-18.94c0,1.43.37,2.53,1.1,3.29.73.77,1.79,1.15,3.16,1.15,2.8,0,4.2-1.5,4.2-4.49,0-1.48-.35-2.63-1.04-3.43s-1.75-1.2-3.16-1.2-2.46.4-3.18,1.19-1.08,1.96-1.08,3.48Z"/><path class="dl3" d="m604.39,196.05v2.66l-3.89.72c.36.48.65,1.07.89,1.77s.35,1.44.35,2.22c0,2.35-.81,4.19-2.43,5.54-1.62,1.34-3.85,2.02-6.69,2.02-.73,0-1.39-.05-1.98-.17-1.04.65-1.57,1.4-1.57,2.26,0,.52.24.91.73,1.17.49.26,1.38.39,2.69.39h3.97c2.51,0,4.42.54,5.72,1.61,1.3,1.07,1.96,2.62,1.96,4.63,0,2.58-1.06,4.57-3.19,5.97s-5.2,2.1-9.22,2.1c-3.1,0-5.47-.55-7.1-1.65-1.63-1.1-2.45-2.66-2.45-4.69,0-1.4.44-2.58,1.33-3.53.89-.95,2.12-1.62,3.72-1.99-.65-.27-1.18-.72-1.6-1.33-.42-.61-.63-1.25-.63-1.92,0-.85.24-1.57.72-2.16s1.19-1.17,2.14-1.75c-1.18-.51-2.14-1.33-2.87-2.48s-1.1-2.49-1.1-4.03c0-2.47.78-4.39,2.34-5.75,1.56-1.36,3.78-2.04,6.66-2.04.64,0,1.32.04,2.03.13.71.09,1.24.18,1.6.28h7.89Zm-17.89,26.31c0,1.04.47,1.85,1.41,2.41.94.56,2.26.84,3.96.84,2.64,0,4.6-.38,5.89-1.13,1.29-.75,1.94-1.76,1.94-3.01,0-.99-.35-1.69-1.06-2.11-.71-.42-2.02-.63-3.94-.63h-3.67c-1.39,0-2.49.33-3.3.98s-1.22,1.53-1.22,2.65Zm2.08-18.94c0,1.43.37,2.53,1.1,3.29.73.77,1.79,1.15,3.16,1.15,2.8,0,4.2-1.5,4.2-4.49,0-1.48-.35-2.63-1.04-3.43s-1.75-1.2-3.16-1.2-2.46.4-3.18,1.19-1.08,1.96-1.08,3.48Z"/><path class="dl3" d="m618.55,219.24c-3.54,0-6.31-1.03-8.31-3.1-2-2.07-3-4.91-3-8.53s.93-6.64,2.78-8.77,4.4-3.19,7.64-3.19c3.01,0,5.38.91,7.12,2.74,1.74,1.83,2.61,4.34,2.61,7.54v2.62h-15.17c.07,2.21.67,3.91,1.79,5.1,1.13,1.19,2.71,1.78,4.76,1.78,1.34,0,2.6-.13,3.76-.38,1.16-.25,2.41-.68,3.74-1.27v3.93c-1.18.56-2.38.96-3.58,1.19s-2.59.35-4.14.35Zm-.89-19.93c-1.54,0-2.77.49-3.7,1.46-.93.97-1.48,2.4-1.66,4.26h10.34c-.03-1.88-.48-3.3-1.36-4.27s-2.09-1.45-3.62-1.45Z"/><path class="dl3" d="m637.74,218.83h-4.84v-32.04h4.84v32.04Z"/><path class="dl3" d="m654.61,219.24c-3.54,0-6.31-1.03-8.31-3.1-2-2.07-3-4.91-3-8.53s.93-6.64,2.78-8.77,4.4-3.19,7.64-3.19c3.01,0,5.38.91,7.12,2.74,1.74,1.83,2.61,4.34,2.61,7.54v2.62h-15.17c.07,2.21.67,3.91,1.79,5.1,1.13,1.19,2.71,1.78,4.76,1.78,1.34,0,2.6-.13,3.76-.38,1.16-.25,2.41-.68,3.74-1.27v3.93c-1.18.56-2.38.96-3.58,1.19s-2.59.35-4.14.35Zm-.89-19.93c-1.54,0-2.77.49-3.7,1.46-.93.97-1.48,2.4-1.66,4.26h10.34c-.03-1.88-.48-3.3-1.36-4.27s-2.09-1.45-3.62-1.45Z"/><path class="dl3" d="m688.99,218.83h-4.86v-14c0-1.76-.35-3.07-1.06-3.93-.71-.86-1.83-1.3-3.37-1.3-2.04,0-3.54.6-4.49,1.81s-1.42,3.23-1.42,6.07v11.35h-4.84v-22.77h3.79l.68,2.99h.25c.69-1.08,1.66-1.92,2.92-2.51,1.26-.59,2.66-.89,4.2-.89,5.46,0,8.19,2.78,8.19,8.34v14.85Z"/><path class="dl3" d="m700.4,206.8l2.74-3.42,6.88-7.33h5.58l-9.16,9.78,9.74,12.99h-5.68l-7.31-9.99-2.66,2.18v7.8h-4.8v-32.04h4.8v15.63l-.25,4.39h.12Z"/><path class="dl3" d="m740.74,219.24c-3.54,0-6.31-1.03-8.31-3.1-2-2.07-3-4.91-3-8.53s.93-6.64,2.78-8.77,4.4-3.19,7.64-3.19c3.01,0,5.38.91,7.12,2.74,1.74,1.83,2.61,4.34,2.61,7.54v2.62h-15.17c.07,2.21.67,3.91,1.79,5.1,1.13,1.19,2.71,1.78,4.76,1.78,1.34,0,2.6-.13,3.76-.38,1.16-.25,2.41-.68,3.74-1.27v3.93c-1.18.56-2.38.96-3.58,1.19s-2.59.35-4.14.35Zm-.89-19.93c-1.54,0-2.77.49-3.7,1.46-.93.97-1.48,2.4-1.66,4.26h10.34c-.03-1.88-.48-3.3-1.36-4.27s-2.09-1.45-3.62-1.45Z"/><path class="dl3" d="m754.37,216.25c0-1,.26-1.77.78-2.31s1.28-.8,2.27-.8,1.76.28,2.29.83c.52.56.78,1.31.78,2.27s-.26,1.75-.79,2.32c-.53.57-1.29.85-2.28.85s-1.74-.28-2.27-.84-.78-1.34-.78-2.33Z"/><path class="dl3" d="m784.35,188.72h5.11l-10.54,30.1h-5.19l-10.5-30.1h5.07l6.28,18.72c.33.89.68,2.04,1.05,3.45.37,1.41.61,2.45.72,3.14.18-1.04.45-2.25.82-3.62.37-1.37.67-2.39.91-3.05l6.28-18.63Z"/><path class="dl3" d="m792.19,216.25c0-1,.26-1.77.78-2.31s1.28-.8,2.27-.8,1.76.28,2.29.83c.52.56.78,1.31.78,2.27s-.26,1.75-.79,2.32c-.53.57-1.29.85-2.28.85s-1.74-.28-2.27-.84-.78-1.34-.78-2.33Z"/></svg>
+  <div class="ak">Arbeitskreis Wissenschaft<span>Newsletter · Paper Picks</span></div>
+</div></div>
+<header class="wrap hero">
+  <h1>Paper Picks <span id="round">…</span></h1>
+  <div class="meta"><span>Abstimmung bis <b id="deadline">…</b></span><span>je Kategorie <b>4 Arbeiten</b> wählen</span><span>Suchfenster <span id="window">…</span></span></div>
+  <nav class="views" aria-label="Bereiche">
+    <a href="#abstimmen" data-v="abstimmen">Abstimmung</a>
+    <a href="#partner" data-v="partner">Studienpartner gesucht</a>
+    <a href="#ergebnisse" data-v="ergebnisse" id="navRes" hidden>Ergebnisse</a>
+    <span class="who" id="who"></span>
+  </nav>
+</header>
+
+<style>
+.view{display:none;padding:18px 0 150px}.view.on{display:block}
+.gate{max-width:620px;padding:28px 0}
+.gate h2{font-size:24px;color:var(--blue);margin-bottom:8px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.cat{border:1px solid var(--line);background:var(--card);padding:12px 14px;text-align:left;cursor:pointer;min-height:68px;display:grid;gap:2px}
+.cat[aria-selected=true]{border-color:var(--blue);box-shadow:inset 0 -4px 0 var(--blue);background:var(--panel)}
+.cat .t{font-weight:700;font-size:18px;line-height:1.2}
+.cat .l{font-size:13px;color:var(--mute)}
+.cat .l b{font-weight:700;color:var(--ink)}.cat.full .l b{color:var(--blue)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.tools select{border:1px solid var(--line);background:var(--card);padding:6px 8px;font-size:14px}
+.catnote{font-size:14px;color:var(--mute);margin:0 0 12px}
+.closed{border:2px solid var(--blue);background:var(--panel);padding:12px 16px;margin-bottom:14px;font-weight:600}
+.list{border-top:2px solid var(--blue)}
+.paper{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.paper.sel{background:linear-gradient(90deg,color-mix(in srgb,var(--blue2) 22%,transparent),transparent 75%)}
+.pid{font-size:20px;font-weight:700;color:var(--blue2);padding-top:1px;text-align:right}
+.paper.sel .pid{color:var(--blue)}
+.paper h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.cite{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{font-size:13px;background:var(--panel);padding:2px 8px;white-space:nowrap}
+details.abs{margin-top:8px;max-width:72ch}
+details.abs summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+details.abs summary::-webkit-details-marker{display:none}
+details.abs summary::before{content:"▸";transition:transform .15s}
+details.abs[open] summary::before{transform:rotate(90deg)}
+details.abs summary .c{display:none}details.abs[open] summary .o{display:none}details.abs[open] summary .c{display:inline}
+.absbox{border-left:3px solid var(--blue2);padding:4px 0 4px 14px;font-size:15px}
+.absbox p{margin:0 0 8px}.absbox p b{color:var(--blue);font-weight:600}
+.absbox .wait{color:var(--mute);font-style:italic}
+.full{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:600;min-height:32px}
+.pick{grid-column:3;grid-row:1/3;align-self:start;min-width:120px;min-height:44px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:600;cursor:pointer;padding:8px 12px}
+.pick[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.pick:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:640px){.paper{grid-template-columns:28px minmax(0,1fr)}.pid{font-size:16px}.pick{grid-column:2;grid-row:auto;justify-self:start;margin-top:6px}.cats{gap:6px}.cat{padding:9px 10px}.cat .t{font-size:15px}.paper h3{font-size:17px}}
+.done{border:2px solid var(--blue);padding:14px 16px;margin-bottom:18px;background:var(--panel)}
+.done h2{font-size:20px;margin-bottom:4px;color:var(--blue)}
+.done summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px;margin-top:6px}
+.done ul{margin:8px 0 0;padding-left:20px}
+.err{color:light-dark(#b00020,#ff8a8a);font-weight:600}
+</style>
+<main class="wrap">
+<section class="view gate" id="v-gate">
+  <h2 id="gateH">Bitte den persönlichen Link verwenden</h2>
+  <p id="gateP">Diese Seite ist nur für Mitglieder des Arbeitskreises Wissenschaft. Bitte öffne sie über den Link aus deiner Einladungsmail.</p>
+</section>
+
+<section class="view" id="v-abstimmen">
+  <div id="done" class="done" role="status" hidden></div>
+  <div id="closed" class="closed" hidden>Die Abstimmung ist beendet. Danke fürs Mitmachen!</div>
+  <div class="cats" role="tablist" id="cats"></div>
+  <p class="catnote" id="catnote"></p>
+  <div class="tools">
+    <label>Sortieren <select id="sort"><option value="id">Rang der Vorauswahl</option><option value="rel">Klinische Relevanz</option><option value="ev">Evidenzlevel</option></select></label>
+    <label><input type="checkbox" id="onlySel"> nur meine Auswahl</label>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="catnote" style="margin-top:12px">Abstracts werden beim Aufklappen direkt aus PubMed (NCBI) geladen.</p>
+
+<style>
+.suggest{margin-top:36px;background:var(--panel);padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.suggest h2,.form h2{font-size:24px;color:var(--blue)}
+.lead{margin:0;color:var(--mute);max-width:62ch}
+.form{display:grid;gap:16px;max-width:680px}
+.field{display:grid;gap:4px}
+.field label{font-weight:600;font-size:15px}
+.field small{color:var(--mute);font-size:13px}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px;width:100%}
+.field textarea{min-height:90px;resize:vertical}.field input,.field select{height:46px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.btn{min-height:44px;padding:10px 20px;border:0;background:var(--blue);color:var(--bg);font-weight:600;cursor:pointer;justify-self:start}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.msg{color:var(--blue);font-weight:600;min-height:1.5em}
+.mine h3{font-size:16px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.prop{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.prop .t{font-weight:600;overflow-wrap:anywhere}.prop .s{color:var(--mute);font-size:13px}
+</style>
+  <section class="suggest" aria-labelledby="sugH">
+    <h2 id="sugH">Fehlt ein wichtiges Paper?</h2>
+    <p class="lead">Vorschläge bis zur Frist kommen noch in diese Runde, spätere auf die Warteliste für das nächste Quartal.</p>
+    <form class="form" id="paperForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="doi">DOI, PubMed-ID oder Link *</label><input id="doi" placeholder="10.1177/1071100726…"><small>Titel, Journal und Abstract ergänzen wir.</small></div>
+        <div class="field"><label for="pcat">Kategorie *</label><select id="pcat"><option value="">bitte wählen</option><option value="A">Orthopädie</option><option value="B">Traumatologie</option><option value="C">Meistzitiert</option></select></div>
+      </div>
+      <div class="field"><label for="why">Warum relevant? (1 Satz)</label><input id="why"></div>
+      <button class="btn" id="paperBtn" type="submit" disabled>Paper vorschlagen</button>
+      <div class="msg" id="paperMsg" role="status"></div>
+    </form>
+    <div class="mine"><h3>Deine Paper-Vorschläge in dieser Sitzung</h3><div id="paperList"></div></div>
+  </section>
+</section>
+
+<section class="view" id="v-partner">
+  <form class="form" id="partnerForm" novalidate>
+    <h2>Studienpartner gesucht</h2>
+    <p class="lead">Ihr plant eine Multicenterstudie und sucht Kliniken, die mitmachen? Das Gesuch erscheint im nächsten Newsletter, Interessierte melden sich direkt bei euch.</p>
+    <div class="field"><label for="gtitle">Arbeitstitel der Studie *</label><input id="gtitle"></div>
+    <div class="field"><label for="gdesc">Worum geht es? (2–3 Sätze) *</label><textarea id="gdesc"></textarea><small>Fragestellung, Design, geplante Fallzahl.</small></div>
+    <div class="field"><label for="gneed">Was sucht ihr? *</label><input id="gneed" placeholder="z. B. 5 Zentren mit je 20 Fällen pro Jahr"></div>
+    <div class="row2">
+      <div class="field"><label for="geth">Ethikvotum</label><select id="geth"><option>liegt vor</option><option>beantragt</option><option>noch nicht beantragt</option></select></div>
+      <div class="field"><label for="gstart">Geplanter Start</label><input id="gstart" placeholder="z. B. Q2/2027"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="glead">Studienleitung / Klinik *</label><input id="glead"></div>
+      <div class="field"><label for="gmail">Kontakt-E-Mail *</label><input id="gmail" type="email" inputmode="email"></div>
+    </div>
+    <button class="btn" id="partnerBtn" type="submit" disabled>Gesuch einreichen</button>
+    <div class="msg" id="partnerMsg" role="status"></div>
+    <div class="mine"><h3>Deine Gesuche in dieser Sitzung</h3><div id="partnerList"></div></div>
+  </form>
+</section>
+
+<style>
+.res-head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;margin-bottom:20px}
+.res-head h2{font-size:26px;color:var(--blue)}
+.turn{font-size:15px;color:var(--mute)}.turn b{font-size:28px;color:var(--ink)}
+.open{font-size:14px;color:var(--mute);margin:-8px 0 18px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+.rcol h3{font-size:18px;border-bottom:2px solid var(--blue);padding-bottom:6px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:34px minmax(0,1fr) 28px;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bar .k{font-weight:700;color:var(--mute)}.bar.top .k{color:var(--blue)}
+.bar .h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar .track{grid-column:2/4;height:6px;background:var(--panel)}
+.bar .track i{display:block;height:100%;background:var(--blue2)}.bar.top .track i{background:var(--blue)}
+.tie{grid-column:2/4;font-size:12px;color:var(--blue);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:70ch}
+.copy{margin-top:14px;border:2px solid var(--blue);color:var(--blue);background:var(--card);min-height:44px;padding:8px 16px;font-weight:600;cursor:pointer}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:16px 0 130px;margin-top:20px}
+</style>
+<section class="view" id="v-ergebnisse">
+  <div class="res-head"><h2>Zwischenstand</h2><div class="turn"><b id="turn">–</b> haben abgestimmt</div><div class="turn">nur für das Kernteam sichtbar</div></div>
+  <p class="open" id="openList"></p>
+  <div class="rgrid" id="rgrid"></div>
+  <p class="note">Dunkelblau = derzeit unter den Top 4. Bei Gleichstand entscheidet zuerst die klinische Relevanz bzw. der Qualitätsscore, danach das Kernteam. Nach Fristende landet das Ergebnis automatisch als Tabelle im Drive-Ordner.</p>
+  <button class="copy" id="copyRes" type="button">Ergebnis kopieren</button> <span class="msg" id="copyMsg" role="status"></span>
+</section>
+</main>
+<footer class="wrap">Datenschutz: Gespeichert werden dein Name (über den persönlichen Link), deine Stimmen und Vorschläge in einer Google-Tabelle des Arbeitskreises. Keine Cookies, kein Tracking. Abstracts lädt dein Browser direkt von PubMed (NCBI). Kontakt: Arbeitskreis Wissenschaft der D.A.F.</footer>
+
+<style>
+.bar-fixed{position:fixed;left:0;right:0;bottom:0;background:#0055a9;color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar-fixed .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.cnt{display:flex;gap:14px;font-size:14px}
+.cnt b{font-size:18px}.cnt .ok b{color:#cfe0ff}
+.submit{margin-left:auto;min-height:44px;padding:10px 20px;border:0;background:#fff;color:#0055a9;font-weight:700;cursor:pointer}
+.submit:disabled{background:#3f78b8;color:#c9d8ee;cursor:not-allowed}
+@media(max-width:520px){.submit{margin-left:0;width:100%}}
+</style>
+<div class="bar-fixed" id="voteBar" hidden><div class="wrap">
+  <div class="cnt" id="cnt"></div>
+  <button class="submit" id="submit" type="button" disabled>Stimme abgeben</button>
+</div></div>
+
+<script src="config.js"></script>
+<script>
+{
+const CFG = window.AK_CONFIG || {};
+const DEMO = !CFG.api || new URLSearchParams(location.search).has("demo");
+const CATS = {A:{name:"Orthopädie",short:"Ortho"},B:{name:"Traumatologie",short:"Trauma"},C:{name:"Meistzitiert",short:"Meistzitiert"}};
+const NEED = 4;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\//.test(u||"") ? u : "#";
+const store = { get(k,d){try{const v=localStorage.getItem("akpp:"+k);return v?JSON.parse(v):d}catch(e){return d}}, set(k,v){try{localStorage.setItem("akpp:"+k,JSON.stringify(v))}catch(e){}} };
+const $ = id => document.getElementById(id);
+const fmtDate = iso => { if(!iso) return "–"; const [y,m,d]=String(iso).slice(0,10).split("-").map(Number); const dt=new Date(y,m-1,d); return dt.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}); };
+
+let DATA = null, P = [], me = null, code = null, closed = false;
+let sel = new Set(), submitted = null, cat = store.get("cat","A");
+const paperProps = [], partnerProps = [], absCache = {};
+
+// ---------- Demo-Backend (nur Vorschau) ----------
+const SAMPLE = {A1:5,A2:5,A3:3,A4:3,A5:3,A6:2,A7:1,A8:1,A9:1,A10:0,B1:5,B2:4,B3:3,B4:3,B5:3,B6:2,B7:2,B8:1,B9:1,C1:2,C2:3,C3:4,C4:3,C5:5,C6:2,C7:1,C8:1,C9:2,C10:1};
+const demoApi = async (action, body) => {
+  if (action==="me") return {ok:true, name:"Sebastian Baumbach", role:"Kernteam", round:DATA.meta.round, deadline:DATA.meta.deadline, vote:store.get("demoVote",null)};
+  if (action==="vote") { store.set("demoVote", body.ids); return {ok:true}; }
+  if (action==="paper" || action==="partner") return {ok:true};
+  if (action==="results") { const v=store.get("demoVote",[])||[]; const counts={...SAMPLE}; v.forEach(id=>counts[id]=(counts[id]||0)+1); return {ok:true, voters:6+(v.length?1:0), members:DATA.meta.members, counts, open:["2 Mitglieder (Beispiel)"]}; }
+};
+// ---------- echtes Backend: Google Apps Script ----------
+async function api(action, body={}){
+  if (DEMO) return demoApi(action, body);
+  const r = await fetch(CFG.api, {method:"POST", body: JSON.stringify({action, k:code, ...body})});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "Fehler");
+  return j;
+}
+
+const count = c => [...sel].filter(id => id[0]===c).length;
+const field = (s,re) => { const m=(s||"").match(re); return m?m[1]:null; };
+const parse = p => ({ ev: field(p.design,/Evidenzlevel ([IV]+)/), rel: +(field(p.design,/Relevanz (\d)/)||0), n: field(p.design,/n = ([^;]+?)(?:;|\.$|$)/), design: (p.design||"").split(/[,;]/)[0].replace(/\.$/,"") });
+const EVR = {I:1,II:2,III:3,IV:4,V:5};
+
+function renderCats(){
+  $("cats").innerHTML = Object.entries(CATS).map(([k,c]) => {
+    const n = count(k), tot = P.filter(p=>p.cat===k).length;
+    return `<button class="cat ${n===NEED?"full":""}" role="tab" aria-selected="${k===cat}" data-c="${k}"><span class="t">${esc(c.name)}</span><span class="l"><b>${n}/${NEED}</b> gewählt · ${tot} Kandidaten</span></button>`;
+  }).join("");
+  $("catnote").textContent = (DATA.meta.notes||{})[cat] || "";
+}
+
+function renderList(){
+  const full = count(cat) >= NEED;
+  let items = P.filter(p => p.cat===cat && (!$("onlySel").checked || sel.has(p.id)));
+  const s = $("sort").value;
+  if (s==="rel") items.sort((a,b)=>parse(b).rel-parse(a).rel);
+  if (s==="ev") items.sort((a,b)=>(EVR[parse(a).ev]||9)-(EVR[parse(b).ev]||9));
+  $("list").innerHTML = items.length ? items.map(p => {
+    const x = parse(p), on = sel.has(p.id);
+    const chips = [x.design, x.n && "n = "+x.n, x.ev && "Evidenz "+x.ev, x.rel && "Relevanz "+x.rel+"/5", p.cites!=null && p.cites+" Zitationen", p.ma && "MA-Score "+p.ma.split(" ")[0]+"/5"].filter(Boolean);
+    return `<article class="paper ${on?"sel":""}">
+      <div class="pid">${esc(p.id.slice(1))}</div>
+      <div>
+        <h3 lang="en">${esc(p.title)}</h3>
+        <div class="cite">${esc(p.cite)}</div>
+        <div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>
+        <details class="abs" data-pmid="${esc(p.pmid||"")}"><summary><span class="o">Abstract einblenden</span><span class="c">Abstract ausblenden</span></summary>
+          <div class="absbox" lang="en"><div class="abstext">${absCache[p.pmid]||'<p class="wait">Abstract wird geladen …</p>'}</div></div>
+        </details>
+        <a class="full" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a>
+      </div>
+      <button class="pick" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" ${(!on&&full)||closed?"disabled":""}>${on?"✓ Gewählt":"Auswählen"}</button>
+    </article>`;
+  }).join("") : `<p style="padding:20px 0;color:var(--mute)">Noch nichts ausgewählt.</p>`;
+}
+
+async function loadAbstract(det){
+  const pmid = det.dataset.pmid, box = det.querySelector(".abstext");
+  if (!pmid || absCache[pmid]) return;
+  try {
+    const r = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=${encodeURIComponent(pmid)}&retmode=xml`);
+    if (!r.ok) throw new Error(r.status);
+    const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
+    const parts = [...xml.querySelectorAll("Abstract > AbstractText")];
+    if (!parts.length) throw new Error("leer");
+    absCache[pmid] = parts.map(a => `<p>${a.getAttribute("Label")?`<b>${esc(a.getAttribute("Label"))}:</b> `:""}${esc(a.textContent)}</p>`).join("");
+    box.innerHTML = absCache[pmid];
+  } catch(e) {
+    box.innerHTML = `<p class="wait">Das Abstract konnte gerade nicht geladen werden. <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(pmid)}/" target="_blank" rel="noopener">Auf PubMed lesen</a></p>`;
+  }
+}
+
+function renderBar(){
+  $("cnt").innerHTML = Object.entries(CATS).map(([k,c]) => `<span class="${count(k)===NEED?"ok":""}">${esc(c.short)} <b>${count(k)}/${NEED}</b></span>`).join("");
+  const ready = Object.keys(CATS).every(k => count(k)===NEED);
+  const same = submitted && submitted.slice().sort().join()===[...sel].sort().join();
+  $("submit").disabled = closed || !ready || same;
+  $("submit").textContent = closed ? "Abstimmung beendet" : submitted ? (same ? "✓ Stimme gespeichert" : "Änderung speichern") : (ready ? "Stimme abgeben" : "Je Kategorie 4 wählen");
+}
+
+function renderDone(){
+  const box = $("done");
+  box.hidden = !submitted;
+  if (!submitted) return;
+  box.innerHTML = `<h2>Danke – deine Stimme ist gespeichert.</h2><div style="color:var(--mute)">${closed?"":"Bis zur Frist kannst du sie mit demselben Link jederzeit ändern."}</div><details><summary>Deine Auswahl anzeigen</summary><ul>${Object.entries(CATS).map(([k,c])=>`<li><b>${esc(c.name)}:</b> ${submitted.filter(id=>id[0]===k).map(id=>esc(P.find(p=>p.id===id)?.title||id)).join(" · ")}</li>`).join("")}</ul></details>`;
+}
+
+async function renderResults(){
+  $("rgrid").innerHTML = `<p style="color:var(--mute)">Lade …</p>`;
+  try {
+    const r = await api("results");
+    $("turn").textContent = `${r.voters} von ${r.members}`;
+    $("openList").textContent = r.open && r.open.length ? "Noch offen: " + r.open.join(", ") : "";
+    $("rgrid").innerHTML = Object.entries(CATS).map(([k,c]) => {
+      const rows = P.filter(p=>p.cat===k).map(p => ({p, v:r.counts[p.id]||0, rel:parse(p).rel}));
+      rows.sort((a,b)=>b.v-a.v || b.rel-a.rel);
+      const cut = rows[NEED-1]?.v, max = Math.max(1,...rows.map(x=>x.v));
+      return `<div class="rcol"><h3>${esc(c.name)}</h3>${rows.map((x,i)=>{
+        const tie = rows[NEED] && rows[NEED].v===cut && x.v===cut;
+        return `<div class="bar ${i<NEED?"top":""}"><span class="k">${esc(x.p.id)}</span><span class="h" title="${esc(x.p.title)}">${esc(x.p.title)}</span><span class="v">${x.v}</span><span class="track"><i style="width:${(x.v/max*100).toFixed(0)}%"></i></span>${tie?'<span class="tie">Gleichstand um Platz 4</span>':""}</div>`;
+      }).join("")}</div>`;
+    }).join("");
+  } catch(e) { $("rgrid").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+const listHtml = (arr, empty) => arr.length ? arr.map(p => `<div class="prop"><div class="t">${esc(p.label)}</div><div class="s">${esc(p.kind)} · ${esc(p.when)} · eingegangen</div></div>`).join("") : `<p style="color:var(--mute);margin:8px 0 0">${empty}</p>`;
+function renderProps(){
+  $("paperList").innerHTML = listHtml(paperProps, "Noch keine Vorschläge.");
+  $("partnerList").innerHTML = listHtml(partnerProps, "Noch keine Gesuche.");
+}
+
+function showView(){
+  if (!me) { document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id==="v-gate")); $("voteBar").hidden = true; return; }
+  const v = (location.hash||"#abstimmen").slice(1);
+  const views = ["abstimmen","partner"].concat(me.role==="Kernteam"?["ergebnisse"]:[]);
+  const name = views.includes(v) ? v : "abstimmen";
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id==="v-"+name));
+  document.querySelectorAll("nav.views a").forEach(a => a.dataset.v===name ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  $("voteBar").hidden = name!=="abstimmen";
+  if (name==="ergebnisse") renderResults();
+}
+
+function all(){ renderCats(); renderList(); renderBar(); renderDone(); }
+const now = () => { const d=new Date(); return d.toLocaleDateString("de-DE")+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}); };
+function wireForm(formId, btnId, msgId, reqIds, extra, payload, onSaved){
+  const form = $(formId);
+  const check = () => { $(btnId).disabled = !reqIds.every(id => $(id).value.trim()) || (extra && !extra()); };
+  form.addEventListener("input", check); form.addEventListener("change", check);
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); if ($(btnId).disabled) return;
+    $(btnId).disabled = true; $(msgId).textContent = "Sende …";
+    try { await api(...payload()); onSaved(); form.reset(); renderProps(); $(msgId).textContent = "Danke! Ist eingegangen."; }
+    catch(err) { $(msgId).innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+    check(); setTimeout(()=>{ if(!$(msgId).querySelector(".err")) $(msgId).textContent=""; },5000);
+  });
+}
+
+$("cats").addEventListener("click", e => { const b=e.target.closest(".cat"); if(!b) return; cat=b.dataset.c; store.set("cat",cat); renderCats(); renderList(); });
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".pick"); if (!b || closed) return;
+  const id = b.dataset.id;
+  if (sel.has(id)) sel.delete(id); else if (count(id[0])<NEED) sel.add(id);
+  store.set("sel:"+code+":"+DATA.meta.round,[...sel]); all();
+});
+$("list").addEventListener("toggle", e => { if (e.target.matches("details.abs") && e.target.open) loadAbstract(e.target); }, true);
+$("sort").addEventListener("change", renderList);
+$("onlySel").addEventListener("change", renderList);
+$("submit").addEventListener("click", async () => {
+  const b = $("submit"); b.disabled = true; b.textContent = "Speichere …";
+  try { await api("vote", {round: DATA.meta.round, ids:[...sel]}); submitted=[...sel]; all(); window.scrollTo({top:0,behavior:"smooth"}); }
+  catch(err) { b.textContent = "Fehler: " + err.message; setTimeout(renderBar, 4000); }
+});
+
+wireForm("paperForm","paperBtn","paperMsg",["doi","pcat"],null,
+  () => ["paper",{round:DATA.meta.round, category:$("pcat").value, doi:$("doi").value.trim(), reason:$("why").value.trim()}],
+  () => paperProps.unshift({kind:"Paper · "+CATS[$("pcat").value].name, label:$("doi").value.trim(), when:now()}));
+wireForm("partnerForm","partnerBtn","partnerMsg",["gtitle","gdesc","gneed","glead","gmail"],() => /^\S+@\S+\.\S+$/.test($("gmail").value),
+  () => ["partner",{title:$("gtitle").value.trim(), description:$("gdesc").value.trim(), seeking:$("gneed").value.trim(), ethics:$("geth").value, start:$("gstart").value.trim(), lead:$("glead").value.trim(), email:$("gmail").value.trim()}],
+  () => partnerProps.unshift({kind:"Studienpartner gesucht", label:$("gtitle").value.trim(), when:now()}));
+
+$("copyRes").addEventListener("click", async () => {
+  const txt = [...document.querySelectorAll(".rcol")].map(c => c.querySelector("h3").textContent+"\n"+[...c.querySelectorAll(".bar")].map(b=>`${b.querySelector(".k").textContent}\t${b.querySelector(".v").textContent}\t${b.querySelector(".h").textContent}`).join("\n")).join("\n\n");
+  try { await navigator.clipboard.writeText(txt); $("copyMsg").textContent="Kopiert."; } catch(e){ $("copyMsg").textContent="Kopieren nicht möglich."; }
+});
+window.addEventListener("hashchange", showView);
+
+(async function init(){
+  try {
+    DATA = window.AK_DATA || await (await fetch("kandidaten.json", {cache:"no-store"})).json();
+  } catch(e) { $("gateH").textContent = "Die Kandidatenliste konnte nicht geladen werden."; $("gateP").textContent = "Bitte später noch einmal versuchen."; showView(); return; }
+  P = DATA.papers;
+  $("round").textContent = DATA.meta.round; $("window").textContent = DATA.meta.window; $("deadline").textContent = fmtDate(DATA.meta.deadline);
+  $("demoBar").hidden = !DEMO;
+  const qk = new URLSearchParams(location.search).get("k");
+  if (qk) { store.set("code", qk); history.replaceState(null, "", location.pathname + location.hash); }
+  code = DEMO ? "demo" : (qk || store.get("code", null));
+  if (!code) { showView(); return; }
+  try { me = await api("me"); }
+  catch(e) { $("gateH").textContent = "Dieser Link ist nicht gültig."; $("gateP").textContent = "Bitte den Link aus der aktuellen Einladungsmail verwenden oder dich beim Kernteam melden."; store.set("code", null); showView(); return; }
+  if (me.deadline) $("deadline").textContent = fmtDate(me.deadline);
+  const end = new Date(String(me.deadline||DATA.meta.deadline).slice(0,10)+"T23:59:59");
+  closed = me.round !== DATA.meta.round ? false : Date.now() > end.getTime();
+  $("closed").hidden = !closed;
+  $("who").innerHTML = `Angemeldet: <b>${esc(me.name)}</b>`;
+  $("navRes").hidden = me.role !== "Kernteam";
+  submitted = me.vote && me.vote.length ? me.vote : null;
+  sel = new Set(submitted || store.get("sel:"+code+":"+DATA.meta.round, []));
+  all(); renderProps(); showView();
+})();
+}
+</script>
+</body>
+</html>
