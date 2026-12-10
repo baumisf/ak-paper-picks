@@ -341,5 +341,282 @@
    "link": "https://doi.org/10.2106/jbjs.24.01326",
    "cites": 20
   }
+ ],
+ "warteliste": [
+  {
+   "id": "A11",
+   "cat": "A",
+   "title": "Preoperative Anxiety and/or Depression as a Predictor of Patient‑Reported Outcomes After Total Ankle Arthroplasty.",
+   "cite": "Sundet et al., Foot Ankle Int, 2026.",
+   "design": "Registerstudie (prospektiv erhobene Daten), n = 300; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42698339",
+   "link": "https://doi.org/10.1177/10711007261473923",
+   "cites": null
+  },
+  {
+   "id": "A12",
+   "cat": "A",
+   "title": "Ambulatory Aid Choice and Early Patient Satisfaction Following Foot and Ankle Surgery.",
+   "cite": "Thomas et al., Foot Ankle Int, 2026.",
+   "design": "Prospektive Beobachtungsstudie, n = 203; Evidenzlevel II; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "43109732",
+   "link": "https://doi.org/10.1177/10711007261508831",
+   "cites": null
+  },
+  {
+   "id": "A13",
+   "cat": "A",
+   "title": "No Difference in Short-term Postoperative Complication Rates Between Non-chilled and Chilled Saline Irrigation in Percutaneous Foot and Ankle Surgery.",
+   "cite": "Fiore et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 442; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42750459",
+   "link": "https://doi.org/10.1177/10711007261460461",
+   "cites": null
+  },
+  {
+   "id": "A14",
+   "cat": "A",
+   "title": "The effect of restoring the native ankle on clinical outcome and range of motion in total ankle arthroplasty.",
+   "cite": "Hintermann et al., Foot Ankle Surg, 2026.",
+   "design": "Retrospektive Studie, n = 178 (aus 471); Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42805843",
+   "link": "https://doi.org/10.1016/j.fas.2026.09.012",
+   "cites": null
+  },
+  {
+   "id": "A15",
+   "cat": "A",
+   "title": "Preoperative clinical and imaging factors associated with arthroscopically confirmed occult syndesmotic instability in patients undergoing surgery for osteochondral lesions of the talus.",
+   "cite": "Jia et al., Bone Joint J, 2026.",
+   "design": "Retrospektive Kohorte, n = 175; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42853104",
+   "link": "https://doi.org/10.1302/0301-620X.108B10.BJJ-2026-0040.R1",
+   "cites": null
+  },
+  {
+   "id": "A16",
+   "cat": "A",
+   "title": "Hindfoot Varus Is Not Universally Present in Müller-Weiss Disease: A Clinical and Radiographic Analysis.",
+   "cite": "Bai et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Studie, n = 160 Füße; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42779081",
+   "link": "https://doi.org/10.1177/10711007261484951",
+   "cites": null
+  },
+  {
+   "id": "A17",
+   "cat": "A",
+   "title": "Radiographic and clinical outcomes of flat-cut versus chamfer talar components in INFINITY total ankle arthroplasty.",
+   "cite": "Karas et al., Foot Ankle Surg, 2026.",
+   "design": "Retrospektive Kohorte, n = 134 TAA; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "43064641",
+   "link": "https://doi.org/10.1016/j.fas.2026.11.006",
+   "cites": null
+  },
+  {
+   "id": "A18",
+   "cat": "A",
+   "title": "Ligament Advanced Reinforcement System (LARS) Augmented Repair vs Autograft Reconstruction for Chronic Lateral Ankle Instability: A Retrospective Comparative Study.",
+   "cite": "Wu et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Vergleichsstudie, n = 112; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42747027",
+   "link": "https://doi.org/10.1177/10711007261481801",
+   "cites": null
+  },
+  {
+   "id": "A19",
+   "cat": "A",
+   "title": "Long-term revision-free survival after unaugmented modified Broström-Gould repair for chronic lateral ankle instability: a single tertiary-centre series of 110 ankles.",
+   "cite": "Shetty et al., Arch Orthop Trauma Surg, 2026.",
+   "design": "Retrospektive Fallserie, n = 110 OSG; Evidenzlevel IV; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "43079127",
+   "link": "https://doi.org/10.1007/s00402-026-06565-0",
+   "cites": null
+  },
+  {
+   "id": "A20",
+   "cat": "A",
+   "title": "Functional surgery plus rehabilitation versus physical exercise alone for Charcot-Marie-Tooth cavovarus foot deformity: a retrospective cohort study.",
+   "cite": "Wei et al., Foot Ankle Surg, 2026.",
+   "design": "Retrospektive gematchte Kohorte, n = 109; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42919750",
+   "link": "https://doi.org/10.1016/j.fas.2026.10.012",
+   "cites": null
+  },
+  {
+   "id": "B11",
+   "cat": "B",
+   "title": "Outcomes of AO/OTA 43C Pilon Fractures Treated With Open Reduction Internal Fixation or Tibiotalocalcaneal Nailing.",
+   "cite": "Litten et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 436 (140 gematcht); Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42747020",
+   "link": "https://doi.org/10.1177/10711007261481165",
+   "cites": null
+  },
+  {
+   "id": "B12",
+   "cat": "B",
+   "title": "Complications after Operative Repair of Acute Insertional vs Mid-substance Achilles Tendon Ruptures: A Retrospective Cohort Study.",
+   "cite": "Schacht et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 356; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "43109745",
+   "link": "https://doi.org/10.1177/10711007261506295",
+   "cites": null
+  },
+  {
+   "id": "B13",
+   "cat": "B",
+   "title": "General Anesthesia vs Monitored Anesthesia Care With Local Anesthetic Infiltration (MAC-VL) for Ankle Fracture Open Reduction and Internal Fixation: Impact on Recovery Metrics and Safety.",
+   "cite": "Kauffman et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 160; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42852940",
+   "link": "https://doi.org/10.1177/10711007261486017",
+   "cites": null
+  },
+  {
+   "id": "B14",
+   "cat": "B",
+   "title": "Mini Fragment T-Plate Fixation for Medial Malleolar Fractures Achieves Comparable Outcomes to Small Fragment Screw Fixation Without Increased Complication Risk.",
+   "cite": "Lau et al., J Orthop Trauma, 2026.",
+   "design": "Retrospektive Vergleichsstudie, n = 141; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42831563",
+   "link": "https://doi.org/10.1097/BOT.0000000000003294",
+   "cites": null
+  },
+  {
+   "id": "B15",
+   "cat": "B",
+   "title": "Outcomes of early vs delayed medial malleolar fixation in the treatment of open ankle fractures.",
+   "cite": "Hughes et al., J Orthop Trauma, 2026.",
+   "design": "Retrospektive Kohorte, n = 99; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42757705",
+   "link": "https://doi.org/10.1097/BOT.0000000000003280",
+   "cites": null
+  },
+  {
+   "id": "B16",
+   "cat": "B",
+   "title": "Radiographic Accuracy of Identifying Anterolateral Tibial Plafond Involvement in Pronation External Rotation Ankle Fractures.",
+   "cite": "Lee et al., J Orthop Trauma, 2026.",
+   "design": "Retrospektive multizentrische Studie, n = 83; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "43023974",
+   "link": "https://doi.org/10.1097/BOT.0000000000003308",
+   "cites": null
+  },
+  {
+   "id": "B17",
+   "cat": "B",
+   "title": "Postoperative hindfoot alignment after sinus tarsi versus extensile lateral approach for Sanders type III-IV calcaneal fractures.",
+   "cite": "Yavuz et al., Foot Ankle Surg, 2026.",
+   "design": "Retrospektive Vergleichsstudie, n = 74; Evidenzlevel III; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42760182",
+   "link": "https://doi.org/10.1016/j.fas.2026.09.011",
+   "cites": null
+  },
+  {
+   "id": "B18",
+   "cat": "B",
+   "title": "Operative Treatment of Quadrimalleolar and Quadrimalleolar-Equivalent Ankle Fractures: Radiographic and Clinical Outcomes Following Component-Based Operative Fixation.",
+   "cite": "Nam et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Fallserie, n = 36; Evidenzlevel IV; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42958745",
+   "link": "https://doi.org/10.1177/10711007261496226",
+   "cites": null
+  },
+  {
+   "id": "B19",
+   "cat": "B",
+   "title": "Research on the morphology and injury mechanism of pilon fractures.",
+   "cite": "Chen et al., Eur J Trauma Emerg Surg, 2026.",
+   "design": "Retrospektive Studie, n = 192; Evidenzlevel III; klinische Relevanz 2/5.",
+   "ma": null,
+   "pmid": "43037693",
+   "link": "https://doi.org/10.1007/s00068-026-03388-x",
+   "cites": null
+  },
+  {
+   "id": "B20",
+   "cat": "B",
+   "title": "Outcomes of Ankle Fractures in Patients With Solid Organ Transplant.",
+   "cite": "Yetter et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Fall-Kontroll-Studie, n = 132; Evidenzlevel III; klinische Relevanz 2/5.",
+   "ma": null,
+   "pmid": "42683760",
+   "link": "https://doi.org/10.1177/10711007261473605",
+   "cites": null
+  },
+  {
+   "id": "C11",
+   "cat": "C",
+   "title": "Outcomes of Transfibular Total Ankle Arthroplasty: Clinical and Radiographic Analysis of 130 Cases with Minimum 5-Year Follow-up",
+   "cite": "Day et al., Journal of Bone and Joint Surgery, 2025.",
+   "design": "Retrospektive Fallserie, n = 130 OSG.",
+   "ma": null,
+   "pmid": "40299950",
+   "link": "https://doi.org/10.2106/jbjs.24.00983",
+   "cites": 17
+  },
+  {
+   "id": "C12",
+   "cat": "C",
+   "title": "Systematic video analysis of ankle sprain injuries in elite male football (soccer): Injury mechanisms, situational patterns, biomechanics and neurocognitive errors study: A study on 140 consecutive players",
+   "cite": "Buckthorpe et al., Knee Surgery Sports Traumatology Arthroscopy, 2025.",
+   "design": "Videoanalyse, n = 140.",
+   "ma": null,
+   "pmid": "40923438",
+   "link": "https://doi.org/10.1002/ksa.70049",
+   "cites": 17
+  },
+  {
+   "id": "C13",
+   "cat": "C",
+   "title": "Minimally invasive surgical techniques compared to an extensile lateral approach in the management of displaced intra-articular calcaneal fractures. A systematic review and meta-analysis of randomised controlled trials",
+   "cite": "Purdie et al., Foot and Ankle Surgery, 2025.",
+   "design": "Systematisches Review/MA (RCTs).",
+   "ma": null,
+   "pmid": "40011189",
+   "link": "https://doi.org/10.1016/j.fas.2025.02.012",
+   "cites": 16
+  },
+  {
+   "id": "C14",
+   "cat": "C",
+   "title": "Open Reduction and Internal Fixation vs Primary Tibiotalocalcaneal Hindfoot Nailing for Ankle Fractures in Elderly Patients: A Systematic Review and Meta-analysis",
+   "cite": "McDonald et al., Foot & Ankle International, 2025.",
+   "design": "Systematisches Review/MA.",
+   "ma": null,
+   "pmid": "40219867",
+   "link": "https://doi.org/10.1177/10711007251325841",
+   "cites": 15
+  },
+  {
+   "id": "C15",
+   "cat": "C",
+   "title": "Exercise parameters to consider for Achilles tendinopathy: a modified Delphi study with international experts",
+   "cite": "Demangeot et al., British Journal of Sports Medicine, 2025.",
+   "design": "Delphi-Konsensus.",
+   "ma": null,
+   "pmid": "40877027",
+   "link": "https://doi.org/10.1136/bjsports-2025-110183",
+   "cites": 15
+  }
  ]
 }

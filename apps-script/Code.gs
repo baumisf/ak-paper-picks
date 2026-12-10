@@ -12,6 +12,14 @@
  *   Stimmen         – Zeitstempel | Code | Name | Runde | A | B | C
  *   Vorschlaege     – Zeitstempel | Name | Runde | Kategorie | DOI/Link | Begründung
  *   Partnergesuche  – Zeitstempel | Name | Titel | Beschreibung | Gesucht | Ethikvotum | Start | Studienleitung | E-Mail
+ *   Pruefung        – Kernteam-Check der Kandidaten (Markierung „raus“, Ersatz, Grund)
+ *   Redaktion       – Newsletter-Entwurf: aktueller Text je Feld mit Version und letzter Änderung
+ *   Kommentare      – Kommentare des Kernteams je Feld
+ *   Freigaben       – Freigaben des Kernteams je Runde
+ *
+ * Phasen (Einstellungen → Phase): Prüfung → Abstimmung → Redaktion → Fertig
+ * Der Entwurf startet aus „Paper Picks <Runde> Entwurf.json“ im Export-Ordner (legt Claude dort ab).
+ * Ein täglicher Auslöser (05 Uhr) exportiert Ergebnis, Einladungsliste (privat) und Entwurfsstand.
  *
  * Das Sheet selbst gehört NICHT in einen geteilten Ordner (es enthält alle persönlichen Codes).
  * Das Ergebnis wird als CSV in den Export-Ordner (DAF_AK_Wissenschaft) geschrieben.
@@ -23,8 +31,13 @@ const SHEETS = {
   Mitglieder: ['Name', 'E-Mail', 'Code', 'Rolle', 'Link'],
   Stimmen: ['Zeitstempel', 'Code', 'Name', 'Runde', 'A', 'B', 'C'],
   Vorschlaege: ['Zeitstempel', 'Name', 'Runde', 'Kategorie', 'DOI/Link', 'Begründung'],
-  Partnergesuche: ['Zeitstempel', 'Name', 'Titel', 'Beschreibung', 'Gesucht', 'Ethikvotum', 'Start', 'Studienleitung', 'E-Mail']
+  Partnergesuche: ['Zeitstempel', 'Name', 'Titel', 'Beschreibung', 'Gesucht', 'Ethikvotum', 'Start', 'Studienleitung', 'E-Mail'],
+  Pruefung: ['Zeitstempel', 'Code', 'Name', 'Runde', 'ID', 'Markierung', 'Ersatz', 'Grund'],
+  Redaktion: ['Runde', 'Feld', 'Text', 'Version', 'Geändert von', 'Geändert am'],
+  Kommentare: ['Zeitstempel', 'Runde', 'Feld', 'Name', 'Text'],
+  Freigaben: ['Zeitstempel', 'Runde', 'Code', 'Name']
 };
+const PHASES = ['Prüfung', 'Abstimmung', 'Redaktion', 'Fertig'];
 const NEED = 4;
 
 // ---------------------------------------------------------------- Web-App
@@ -51,10 +64,11 @@ function handle_(req) {
   const st = settings_();
   switch (req.action) {
     case 'me':
-      return { ok: true, name: m.name, role: m.role, round: st.round, deadline: st.deadlineIso, vote: vote_(m.code, st.round) };
+      return { ok: true, name: m.name, role: m.role, round: st.round, deadline: st.deadlineIso, vote: vote_(m.code, st.round), phase: st.phase, need: st.need };
     case 'vote': {
       if (req.round !== st.round) return { ok: false, error: 'Diese Runde ist nicht mehr aktiv' };
       if (st.closed) return { ok: false, error: 'Die Abstimmung ist beendet' };
+      if (st.phase === 'Prüfung' && m.role !== 'Kernteam') return { ok: false, error: 'Die Abstimmung hat noch nicht begonnen' };
       const ids = (req.ids || []).map(String);
       if (!ids.every(id => /^[ABC]\d{1,2}$/.test(id))) return { ok: false, error: 'Ungültige Auswahl' };
       for (const c of ['A', 'B', 'C']) {
@@ -74,7 +88,49 @@ function handle_(req) {
       return { ok: true };
     case 'results':
       if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
-      return Object.assign({ ok: true }, results_(st.round));
+      return Object.assign({ ok: true }, results_(st.round), { participation: participation_(st) });
+    case 'checks':
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      return { ok: true, phase: st.phase, marks: checks_(st.round) };
+    case 'check': {
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      if (st.phase !== 'Prüfung') return { ok: false, error: 'Die Prüfung ist abgeschlossen' };
+      const id = String(req.id || '');
+      if (!/^[ABC]\d{1,2}$/.test(id)) return { ok: false, error: 'Ungültiges Paper' };
+      const mark = req.mark === 'raus' ? 'raus' : '';
+      const repl = /^[ABC]\d{1,2}$/.test(String(req.replacement || '')) ? String(req.replacement) : '';
+      saveCheck_(m, st.round, id, mark, repl, clip_(req.reason, 300));
+      return { ok: true, marks: checks_(st.round) };
+    }
+    case 'draft':
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      return Object.assign({ ok: true }, draft_(st));
+    case 'save': {
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      if (st.phase !== 'Redaktion') return { ok: false, error: 'Der Entwurf ist nicht zur Bearbeitung freigeschaltet' };
+      const d = draft_(st);
+      if (d.locked) return { ok: false, error: 'Der Entwurf ist freigegeben und gesperrt' };
+      const key = String(req.key || '');
+      const f = d.fields.find(x => x.key === key);
+      if (!f) return { ok: false, error: 'Unbekanntes Feld' };
+      if (Number(req.version) !== f.version) return { ok: false, conflict: true, error: 'Inzwischen von ' + (f.by || 'jemand anderem') + ' geändert', current: f };
+      const text = clip_(req.text, 4000);
+      saveField_(st.round, key, text, f.version + 1, m.name);
+      const reset = d.approvals.length > 0;
+      if (reset) clearApprovals_(st.round);
+      return { ok: true, version: f.version + 1, by: m.name, at: stamp_(new Date()), approvalsReset: reset };
+    }
+    case 'comment':
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      if (!req.text) return { ok: false, error: 'Bitte Text eingeben' };
+      append_('Kommentare', [new Date(), st.round, String(req.key || ''), m.name, clip_(req.text, 1000)]);
+      return Object.assign({ ok: true }, draft_(st));
+    case 'approve': {
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      if (st.phase !== 'Redaktion') return { ok: false, error: 'Der Entwurf ist nicht zur Freigabe freigeschaltet' };
+      setApproval_(m, st.round, !!req.on);
+      return Object.assign({ ok: true }, draft_(st));
+    }
     default:
       return { ok: false, error: 'Unbekannte Aktion' };
   }
@@ -112,7 +168,9 @@ function settings_() {
     const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
     closed = today > deadlineIso;
   }
-  return { round: String(map['Runde'] || '').trim(), deadlineIso, closed, siteUrl: String(map['Seiten-URL'] || '').trim(), exportFolder: String(map['Export-Ordner-ID'] || '').trim(), exported: String(map['Exportiert'] || '').trim() };
+  const phase = PHASES.indexOf(String(map['Phase'] || '').trim()) >= 0 ? String(map['Phase']).trim() : 'Abstimmung';
+  const need = Math.max(1, Number(map['Freigaben nötig']) || 2);
+  return { round: String(map['Runde'] || '').trim(), deadlineIso, closed, phase, need, siteUrl: String(map['Seiten-URL'] || '').trim(), exportFolder: String(map['Export-Ordner-ID'] || '').trim(), privateFolder: String(map['Privat-Ordner-ID'] || '').trim(), exported: String(map['Exportiert'] || '').trim() };
 }
 
 function setSetting_(key, value) {
@@ -167,6 +225,114 @@ function results_(round) {
   return { voters: voted.size, members: ms.length, counts, open: ms.filter(m => !voted.has(m.code)).map(m => m.name) };
 }
 
+// ---------------------------------------------------------------- Beteiligung
+function participation_(st) {
+  const votes = rows_('Stimmen');
+  const rounds = [];
+  votes.forEach(r => { const x = String(r[3]); if (x && rounds.indexOf(x) < 0) rounds.push(x); });
+  if (st.round && rounds.indexOf(st.round) < 0) rounds.push(st.round);
+  rounds.sort(roundCmp_);
+  // gezählt werden abgeschlossene Runden; die laufende nur, wenn ihre Frist vorbei ist
+  const counted = rounds.filter(x => x !== st.round || st.closed);
+  return members_().map(m => {
+    const did = counted.filter(x => votes.some(r => String(r[1]) === m.code && String(r[3]) === x));
+    const last2 = counted.slice(-2);
+    return { name: m.name, role: m.role, voted: did.length, of: counted.length,
+      current: votes.some(r => String(r[1]) === m.code && String(r[3]) === st.round),
+      missedLast2: last2.length === 2 && last2.every(x => did.indexOf(x) < 0) };
+  });
+}
+
+function roundCmp_(a, b) {
+  const p = s => { const m = String(s).match(/Q(\d)\/(\d{4})/); return m ? Number(m[2]) * 10 + Number(m[1]) : 0; };
+  return p(a) - p(b);
+}
+
+// ---------------------------------------------------------------- Kernteam-Prüfung
+function checks_(round) {
+  return rows_('Pruefung').filter(r => String(r[3]) === round)
+    .map(r => ({ name: String(r[2]), id: String(r[4]), mark: String(r[5]), replacement: String(r[6]), reason: String(r[7]) }));
+}
+
+function saveCheck_(m, round, id, mark, repl, reason) {
+  const sh = sheet_('Pruefung');
+  const v = sh.getDataRange().getValues();
+  const row = [new Date(), m.code, m.name, round, id, mark, repl, reason];
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][1]) === m.code && String(v[i][3]) === round && String(v[i][4]) === id) {
+      sh.getRange(i + 1, 1, 1, row.length).setValues([row]);
+      return;
+    }
+  }
+  sh.appendRow(row);
+}
+
+// ---------------------------------------------------------------- Redaktion
+function stamp_(d) {
+  return d instanceof Date ? Utilities.formatDate(d, TZ, 'dd.MM.yyyy HH:mm') : String(d || '');
+}
+
+function seed_(st) {
+  const name = 'Paper Picks ' + st.round.replace(/[^0-9A-Za-z]+/g, '-') + ' Entwurf.json';
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('seed:' + name);
+  if (hit) return JSON.parse(hit);
+  let seed = { title: '', fields: [] };
+  try {
+    const folder = DriveApp.getFolderById(st.exportFolder);
+    const it = folder.getFilesByName(name);
+    if (it.hasNext()) seed = JSON.parse(it.next().getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, ''));
+  } catch (e) {}
+  try { cache.put('seed:' + name, JSON.stringify(seed), 300); } catch (e) {}
+  return seed;
+}
+
+function draft_(st) {
+  const seed = seed_(st);
+  const saved = {};
+  rows_('Redaktion').filter(r => String(r[0]) === st.round).forEach(r => {
+    saved[String(r[1])] = { text: String(r[2]), version: Number(r[3]) || 0, by: String(r[4]), at: stamp_(r[5]) };
+  });
+  const fields = (seed.fields || []).map(f => {
+    const s = saved[f.key];
+    return { key: f.key, group: f.group || '', label: f.label || f.key, hint: f.hint || '', link: f.link || '', rows: f.rows || 3,
+      text: s ? s.text : (f.text || ''), version: s ? s.version : 0, by: s ? s.by : '', at: s ? s.at : '' };
+  });
+  const comments = rows_('Kommentare').filter(r => String(r[1]) === st.round)
+    .map(r => ({ key: String(r[2]), name: String(r[3]), text: String(r[4]), at: stamp_(r[0]) }));
+  const approvals = rows_('Freigaben').filter(r => String(r[1]) === st.round).map(r => ({ name: String(r[3]), at: stamp_(r[0]) }));
+  return { title: seed.title || ('Paper Picks ' + st.round), phase: st.phase, need: st.need, fields, comments, approvals,
+    locked: approvals.length >= st.need || st.phase === 'Fertig' };
+}
+
+function saveField_(round, key, text, version, name) {
+  const sh = sheet_('Redaktion');
+  const v = sh.getDataRange().getValues();
+  const row = [round, key, text, version, name, new Date()];
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][0]) === round && String(v[i][1]) === key) {
+      sh.getRange(i + 1, 1, 1, row.length).setValues([row]);
+      return;
+    }
+  }
+  sh.appendRow(row);
+}
+
+function setApproval_(m, round, on) {
+  const sh = sheet_('Freigaben');
+  const v = sh.getDataRange().getValues();
+  for (let i = v.length - 1; i >= 1; i--) {
+    if (String(v[i][1]) === round && String(v[i][2]) === m.code) sh.deleteRow(i + 1);
+  }
+  if (on) sh.appendRow([new Date(), round, m.code, m.name]);
+}
+
+function clearApprovals_(round) {
+  const sh = sheet_('Freigaben');
+  const v = sh.getDataRange().getValues();
+  for (let i = v.length - 1; i >= 1; i--) if (String(v[i][1]) === round) sh.deleteRow(i + 1);
+}
+
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -177,6 +343,8 @@ function onOpen() {
     .addItem('1 · Einrichten', 'setup')
     .addItem('2 · Codes und Links erzeugen', 'generateCodes')
     .addItem('3 · Ergebnis jetzt exportieren', 'exportResults')
+    .addItem('4 · Einladungsliste (privat) exportieren', 'exportPrivate')
+    .addItem('5 · Entwurfsstand exportieren', 'exportDraft')
     .addToUi();
 }
 
@@ -199,12 +367,61 @@ function setup() {
     st.appendRow(['Export-Ordner-ID', '1YJiBP0WhuLHL-O0S1-BqzBztcWEggmVG']);
     st.appendRow(['Exportiert', '']);
   }
+  const have = settings_raw_();
+  if (!('Phase' in have)) st.appendRow(['Phase', 'Abstimmung']);
+  if (!('Freigaben nötig' in have)) st.appendRow(['Freigaben nötig', 2]);
+  if (!('Privat-Ordner-ID' in have)) st.appendRow(['Privat-Ordner-ID', '']);
   const def = ss.getSheetByName('Tabellenblatt1') || ss.getSheetByName('Sheet1');
   if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
   // tägliche Prüfung: nach Fristende Ergebnis automatisch exportieren
-  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'autoExport')) {
-    ScriptApp.newTrigger('autoExport').timeBased().everyDays(1).atHour(6).inTimezone(TZ).create();
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'autoExport').forEach(t => ScriptApp.deleteTrigger(t));
+  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'dailyJobs')) {
+    ScriptApp.newTrigger('dailyJobs').timeBased().everyDays(1).atHour(5).inTimezone(TZ).create();
   }
+}
+
+function settings_raw_() {
+  const map = {};
+  rows_('Einstellungen').forEach(r => { if (r[0]) map[String(r[0]).trim()] = r[1]; });
+  return map;
+}
+
+// täglich 05 Uhr: Ergebnis nach Fristende, Einladungsliste während Prüfung/Abstimmung, Entwurf während Redaktion
+function dailyJobs() {
+  autoExport();
+  const st = settings_();
+  if (st.phase === 'Prüfung' || st.phase === 'Abstimmung') exportPrivate();
+  if (st.phase === 'Redaktion' || st.phase === 'Fertig') exportDraft();
+}
+
+// Name, E-Mail, persönlicher Link, abgestimmt?, Beteiligung – NUR in den privaten Ordner (enthält alle Codes)
+function exportPrivate() {
+  const st = settings_();
+  let folder;
+  if (st.privateFolder) folder = DriveApp.getFolderById(st.privateFolder);
+  else {
+    folder = DriveApp.createFolder('AK Paper Picks privat');
+    setSetting_('Privat-Ordner-ID', folder.getId());
+  }
+  const url = st.siteUrl.replace(/\/?$/, '/');
+  const part = participation_(st);
+  const rows = [['Name', 'E-Mail', 'Rolle', 'Link', 'Abgestimmt ' + st.round, 'Beteiligung', 'Zweimal in Folge nicht abgestimmt']];
+  members_().forEach((m, i) => {
+    const p = part[i];
+    rows.push([m.name, m.email, m.role, url + '?k=' + m.code, p.current ? 'ja' : 'nein', p.voted + ' von ' + p.of, p.missedLast2 ? 'ja' : '']);
+  });
+  writeCsv_(folder, 'AK Paper Picks Einladungsliste (privat).csv', rows);
+}
+
+// aktueller Entwurf (Texte, Kommentare, Freigaben) als JSON in den Export-Ordner – daraus erstellt Claude die Endfassung
+function exportDraft() {
+  const st = settings_();
+  const folder = DriveApp.getFolderById(st.exportFolder);
+  const name = 'Paper Picks ' + st.round.replace(/[^0-9A-Za-z]+/g, '-') + ' Entwurf Stand.json';
+  const d = draft_(st);
+  const old = folder.getFilesByName(name);
+  while (old.hasNext()) old.next().setTrashed(true);
+  folder.createFile(name, JSON.stringify(Object.assign({ round: st.round, exportedAt: stamp_(new Date()) }, d), null, 1), MimeType.PLAIN_TEXT);
 }
 
 function generateCodes() {

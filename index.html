@@ -24,10 +24,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .demo{background:var(--panel);font-size:13px;color:var(--mute);padding:6px 0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.demo .phb{font:inherit;font-size:13px;background:transparent;border:1px solid currentColor;color:inherit;border-radius:3px;padding:1px 8px;margin:0 2px;cursor:pointer}
+.demo .phb[aria-pressed=true]{background:#fff;color:#0b4fa0;font-weight:700}
 </style>
 </head>
 <body>
-<div class="demo" id="demoBar" hidden><div class="wrap">Vorschau · Stimmen werden nur in diesem Browser gespeichert · Frist, Ergebnisse und Teilnahme sind Beispieldaten</div></div>
+<div class="demo" id="demoBar" hidden><div class="wrap">Vorschau · alles wird nur in diesem Browser gespeichert · Ergebnisse, Teilnahme, Markierungen und Entwurf sind Beispieldaten · Phase: <button type="button" class="phb" data-p="Prüfung">Prüfung</button> <button type="button" class="phb" data-p="Abstimmung">Abstimmung</button> <button type="button" class="phb" data-p="Redaktion">Redaktion</button> <button type="button" class="phb" data-p="reset">Vorschau zurücksetzen</button></div></div>
 
 <style>
 .top{background:#fff;border-bottom:4px solid #0055a9}
@@ -57,6 +59,8 @@ nav.views a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
   <nav class="views" aria-label="Bereiche">
     <a href="#abstimmen" data-v="abstimmen">Abstimmung</a>
     <a href="#partner" data-v="partner">Studienpartner gesucht</a>
+    <a href="#pruefung" data-v="pruefung" id="navChk" hidden>Prüfung</a>
+    <a href="#redaktion" data-v="redaktion" id="navRed" hidden>Redaktion</a>
     <a href="#ergebnisse" data-v="ergebnisse" id="navRes" hidden>Ergebnisse</a>
     <span class="who" id="who"></span>
   </nav>
@@ -115,6 +119,7 @@ details.abs summary .c{display:none}details.abs[open] summary .o{display:none}de
 <section class="view" id="v-abstimmen">
   <div id="done" class="done" role="status" hidden></div>
   <div id="closed" class="closed" hidden>Die Abstimmung ist beendet. Danke fürs Mitmachen!</div>
+  <div id="notyet" class="closed" hidden>Die Abstimmung beginnt, sobald das Kernteam die Kandidaten geprüft hat. Du bekommst dann eine Einladung per Mail.</div>
   <div class="cats" role="tablist" id="cats"></div>
   <p class="catnote" id="catnote"></p>
   <div class="tools">
@@ -205,6 +210,69 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
   <div class="rgrid" id="rgrid"></div>
   <p class="note">Dunkelblau = derzeit unter den Top 4. Bei Gleichstand entscheidet zuerst die klinische Relevanz bzw. der Qualitätsscore, danach das Kernteam. Nach Fristende landet das Ergebnis automatisch als Tabelle im Drive-Ordner.</p>
   <button class="copy" id="copyRes" type="button">Ergebnis kopieren</button> <span class="msg" id="copyMsg" role="status"></span>
+  <h3 class="parth">Beteiligung über alle Runden</h3>
+  <p class="note" style="margin-top:4px">Gezählt werden abgeschlossene Runden. Markiert ist, wer zweimal in Folge nicht abgestimmt hat.</p>
+  <div id="partTbl"></div>
+</section>
+
+<style>
+.parth{font-size:20px;color:var(--blue);margin-top:34px;border-bottom:2px solid var(--blue);padding-bottom:6px}
+.ptab{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.ptab th,.ptab td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.ptab th{font-size:13px;color:var(--mute);font-weight:600}
+.ptab .num{font-variant-numeric:tabular-nums}
+.flag{color:light-dark(#b00020,#ff8a8a);font-weight:600}
+.tag{font-size:12px;background:var(--panel);padding:1px 6px;margin-left:6px;color:var(--mute)}
+.chkrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.chkrow.out{background:linear-gradient(90deg,color-mix(in srgb,#b00020 10%,transparent),transparent 75%)}
+.chkctl{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px;font-size:14px}
+.chkctl label{display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}
+.chkctl input[type=text],.chkctl select{border:1px solid var(--line);background:var(--card);padding:6px 8px;font-size:14px}
+.chkctl input[type=text]{flex:1 1 220px}
+.chkctl .sbtn{min-height:36px;padding:6px 14px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:600;cursor:pointer}
+.others{grid-column:2;font-size:13px;color:var(--mute);margin-top:6px}
+.others b{color:var(--ink)}
+.wlh{font-size:20px;color:var(--blue);margin:34px 0 4px}
+.grp{margin-top:28px;border-top:2px solid var(--blue);padding-top:10px}
+.grp h3{font-size:19px;color:var(--blue);margin-bottom:6px}
+.grp h3 a{font-size:14px;font-weight:600;margin-left:8px}
+.fld{display:grid;gap:4px;margin:12px 0}
+.fld label{font-weight:600;font-size:15px}
+.fld textarea{border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px;width:100%;resize:vertical;line-height:1.5}
+.fld textarea:disabled{opacity:.8}
+.fmeta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.fmeta .warn{color:light-dark(#b00020,#ff8a8a);font-weight:600}
+.fmeta .ok{color:var(--blue);font-weight:600}
+.conf{border:2px solid light-dark(#b00020,#ff8a8a);padding:10px 12px;font-size:14px;display:grid;gap:8px}
+.conf div{white-space:pre-wrap;background:var(--panel);padding:8px}
+.conf button{justify-self:start}
+.cmts{font-size:14px;margin-top:6px}
+.cmt{padding:6px 0;border-bottom:1px dashed var(--line)}.cmt b{font-weight:600}.cmt span{color:var(--mute);font-size:12px;margin-left:6px}
+.cadd{display:flex;gap:8px;margin-top:6px}.cadd input{flex:1;border:1px solid var(--line);background:var(--card);padding:8px 10px;font-size:14px}
+.cadd button{min-height:38px;padding:6px 14px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:600;cursor:pointer}
+.approve{margin-top:36px;background:var(--panel);padding:18px 20px;display:grid;gap:10px}
+.approve h3{font-size:20px;color:var(--blue)}
+</style>
+<section class="view" id="v-pruefung">
+  <div class="res-head"><h2>Prüfung der Kandidaten</h2><div class="turn">nur für das Kernteam sichtbar</div></div>
+  <p class="lead">Bitte die Vorauswahl einmal durchsehen. Paper, die nicht in die Abstimmung sollen, mit „raus“ markieren, kurz begründen und auf Wunsch einen Ersatz von der Warteliste vorschlagen. Markieren 2 von 3 ein Paper, wird es ersetzt; bei einer Markierung entscheidet die Koordination. Danach wird die Abstimmung für alle freigeschaltet.</p>
+  <div class="cats" role="tablist" id="chkCats" style="margin-top:16px"></div>
+  <div class="list" id="chkList"></div>
+  <h3 class="wlh">Warteliste</h3>
+  <p class="catnote">Mögliche Ersatz-Paper, nach Rang der Vorauswahl.</p>
+  <div class="list" id="wlList"></div>
+</section>
+
+<section class="view" id="v-redaktion">
+  <div class="res-head"><h2 id="redTitle">Newsletter-Entwurf</h2><div class="turn" id="redState"></div></div>
+  <div id="redBanner" class="closed" hidden></div>
+  <p class="lead">Ihr bearbeitet den Entwurf direkt hier. Jedes Feld wird beim Verlassen automatisch gespeichert; die Seite zeigt alle 45 Sekunden die Änderungen der anderen. Jede Änderung setzt bereits erteilte Freigaben zurück.</p>
+  <div id="redBody"><p style="color:var(--mute)">Lade …</p></div>
+  <div class="approve">
+    <h3>Freigabe</h3>
+    <p id="apprList" style="margin:0"></p>
+    <div><button class="btn" id="apprBtn" type="button">Entwurf freigeben</button> <span class="msg" id="apprMsg" role="status"></span></div>
+  </div>
 </section>
 </main>
 <footer class="wrap">Datenschutz: Gespeichert werden dein Name (über den persönlichen Link), deine Stimmen und Vorschläge in einer Google-Tabelle des Arbeitskreises. Keine Cookies, kein Tracking. Abstracts lädt dein Browser direkt von PubMed (NCBI). Kontakt: Arbeitskreis Wissenschaft der D.A.F.</footer>
@@ -236,24 +304,44 @@ const store = { get(k,d){try{const v=localStorage.getItem("akpp:"+k);return v?JS
 const $ = id => document.getElementById(id);
 const fmtDate = iso => { if(!iso) return "–"; const [y,m,d]=String(iso).slice(0,10).split("-").map(Number); const dt=new Date(y,m-1,d); return dt.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}); };
 
-let DATA = null, P = [], me = null, code = null, closed = false;
+let DATA = null, P = [], W = [], me = null, code = null, closed = false, notyet = false, phase = "Abstimmung";
+let chkCat = "A", MARKS = [], DRAFT = null, redTimer = null;
+const PH = {pruefung:"Prüfung", abstimmung:"Abstimmung", redaktion:"Redaktion", fertig:"Fertig"};
 let sel = new Set(), submitted = null, cat = store.get("cat","A");
 const paperProps = [], partnerProps = [], absCache = {};
 
 // ---------- Demo-Backend (nur Vorschau) ----------
 const SAMPLE = {A1:5,A2:5,A3:3,A4:3,A5:3,A6:2,A7:1,A8:1,A9:1,A10:0,B1:5,B2:4,B3:3,B4:3,B5:3,B6:2,B7:2,B8:1,B9:1,C1:2,C2:3,C3:4,C4:3,C5:5,C6:2,C7:1,C8:1,C9:2,C10:1};
+const DEMO_PHASE = PH[(new URLSearchParams(location.search).get("phase")||"").toLowerCase()] || store.get("demoPhase","Abstimmung");
+const DEMO_NAME = "Du (Vorschau)";
+const DEMO_PART = [["Du (Vorschau)","Kernteam",3,3,false],["Kernteam 2","Kernteam",3,3,false],["Kernteam 3","Kernteam",2,3,false],["Mitglied 4","Mitglied",2,3,false],["Mitglied 5","Mitglied",1,3,true],["Mitglied 6","Mitglied",3,3,false],["Mitglied 7","Mitglied",0,3,true],["Mitglied 8","Mitglied",2,3,false]];
+async function demoDraft(){
+  const seed = await (await fetch("demo-entwurf.json",{cache:"no-store"})).json();
+  const saved = store.get("demoDraft",{}), apr = store.get("demoApr",[{name:"Kernteam 2",at:"10.12.2026 20:15"}]);
+  const fields = seed.fields.map(f => ({...f, version:(saved[f.key]||{}).version||0, text:(saved[f.key]||{}).text ?? f.text, by:(saved[f.key]||{}).by||"", at:(saved[f.key]||{}).at||""}));
+  return {ok:true, title:seed.title, phase:DEMO_PHASE, need:2, fields, comments:store.get("demoCmt",[{key:"grp:Einleitung",name:"Kernteam 3",text:"Roter Faden gefällt mir – evtl. noch die Abstimmungsbeteiligung erwähnen?",at:"10.12.2026 20:40"}]), approvals:apr, locked: apr.length>=2 || DEMO_PHASE==="Fertig"};
+}
 const demoApi = async (action, body) => {
-  if (action==="me") return {ok:true, name:"Sebastian Baumbach", role:"Kernteam", round:DATA.meta.round, deadline:DATA.meta.deadline, vote:store.get("demoVote",null)};
+  if (action==="me") return {ok:true, name:DEMO_NAME, role:"Kernteam", round:DATA.meta.round, deadline:DATA.meta.deadline, vote:store.get("demoVote",null), phase:DEMO_PHASE, need:2};
+  if (action==="checks" || action==="check") {
+    let m = store.get("demoMarks", [{name:"Kernteam 2",id:"A10",mark:"raus",replacement:"A11",reason:"Mortalitätsdaten, wenig chirurgische Konsequenz"},{name:"Kernteam 3",id:"B9",mark:"raus",replacement:"",reason:"Notaufnahme-Thema"}]);
+    if (action==="check") { m = m.filter(x => !(x.name===DEMO_NAME && x.id===body.id)); m.push({name:DEMO_NAME,id:body.id,mark:body.mark,replacement:body.replacement||"",reason:body.reason||""}); store.set("demoMarks", m); }
+    return {ok:true, phase:DEMO_PHASE, marks:m};
+  }
+  if (action==="draft") return demoDraft();
+  if (action==="save") { const sv=store.get("demoDraft",{}); const cur=sv[body.key]||{version:0}; if (Number(body.version)!==cur.version) return {ok:false}; sv[body.key]={text:body.text,version:cur.version+1,by:DEMO_NAME,at:now()}; store.set("demoDraft",sv); const had=store.get("demoApr",[{}]).length>0; store.set("demoApr",[]); return {ok:true,version:cur.version+1,by:DEMO_NAME,at:now(),approvalsReset:had}; }
+  if (action==="comment") { const c=store.get("demoCmt",[{key:"grp:Einleitung",name:"Kernteam 3",text:"Roter Faden gefällt mir – evtl. noch die Abstimmungsbeteiligung erwähnen?",at:"10.12.2026 20:40"}]); c.push({key:body.key,name:DEMO_NAME,text:body.text,at:now()}); store.set("demoCmt",c); return demoDraft(); }
+  if (action==="approve") { let a=store.get("demoApr",[{name:"Kernteam 2",at:"10.12.2026 20:15"}]).filter(x=>x.name!==DEMO_NAME); if (body.on) a.push({name:DEMO_NAME,at:now()}); store.set("demoApr",a); return demoDraft(); }
   if (action==="vote") { store.set("demoVote", body.ids); return {ok:true}; }
   if (action==="paper" || action==="partner") return {ok:true};
-  if (action==="results") { const v=store.get("demoVote",[])||[]; const counts={...SAMPLE}; v.forEach(id=>counts[id]=(counts[id]||0)+1); return {ok:true, voters:6+(v.length?1:0), members:DATA.meta.members, counts, open:["2 Mitglieder (Beispiel)"]}; }
+  if (action==="results") { const v=store.get("demoVote",[])||[]; const counts={...SAMPLE}; v.forEach(id=>counts[id]=(counts[id]||0)+1); return {ok:true, voters:6+(v.length?1:0), members:DATA.meta.members, counts, open:["2 Mitglieder (Beispiel)"], participation:DEMO_PART.map(([name,role,voted,of,missedLast2],i)=>({name,role,voted,of,missedLast2,current:i!==4&&i!==6}))}; }
 };
 // ---------- echtes Backend: Google Apps Script ----------
 async function api(action, body={}){
-  if (DEMO) return demoApi(action, body);
+  if (DEMO) { const j = await demoApi(action, body); if (j && j.ok===false) { const e=new Error("Inzwischen geändert"); e.data={conflict:true}; throw e; } return j; }
   const r = await fetch(CFG.api, {method:"POST", body: JSON.stringify({action, k:code, ...body})});
   const j = await r.json();
-  if (!j.ok) throw new Error(j.error || "Fehler");
+  if (!j.ok) { const e = new Error(j.error || "Fehler"); e.data = j; throw e; }
   return j;
 }
 
@@ -290,7 +378,7 @@ function renderList(){
         </details>
         <a class="full" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a>
       </div>
-      <button class="pick" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" ${(!on&&full)||closed?"disabled":""}>${on?"✓ Gewählt":"Auswählen"}</button>
+      <button class="pick" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" ${(!on&&full)||closed||notyet?"disabled":""}>${on?"✓ Gewählt":"Auswählen"}</button>
     </article>`;
   }).join("") : `<p style="padding:20px 0;color:var(--mute)">Noch nichts ausgewählt.</p>`;
 }
@@ -315,8 +403,8 @@ function renderBar(){
   $("cnt").innerHTML = Object.entries(CATS).map(([k,c]) => `<span class="${count(k)===NEED?"ok":""}">${esc(c.short)} <b>${count(k)}/${NEED}</b></span>`).join("");
   const ready = Object.keys(CATS).every(k => count(k)===NEED);
   const same = submitted && submitted.slice().sort().join()===[...sel].sort().join();
-  $("submit").disabled = closed || !ready || same;
-  $("submit").textContent = closed ? "Abstimmung beendet" : submitted ? (same ? "✓ Stimme gespeichert" : "Änderung speichern") : (ready ? "Stimme abgeben" : "Je Kategorie 4 wählen");
+  $("submit").disabled = closed || notyet || !ready || same;
+  $("submit").textContent = closed ? "Abstimmung beendet" : notyet ? "Abstimmung noch nicht gestartet" : submitted ? (same ? "✓ Stimme gespeichert" : "Änderung speichern") : (ready ? "Stimme abgeben" : "Je Kategorie 4 wählen");
 }
 
 function renderDone(){
@@ -341,8 +429,111 @@ async function renderResults(){
         return `<div class="bar ${i<NEED?"top":""}"><span class="k">${esc(x.p.id)}</span><span class="h" title="${esc(x.p.title)}">${esc(x.p.title)}</span><span class="v">${x.v}</span><span class="track"><i style="width:${(x.v/max*100).toFixed(0)}%"></i></span>${tie?'<span class="tie">Gleichstand um Platz 4</span>':""}</div>`;
       }).join("")}</div>`;
     }).join("");
+    const part = (r.participation||[]).slice().sort((a,b)=>(a.voted/(a.of||1))-(b.voted/(b.of||1)) || a.name.localeCompare(b.name));
+    $("partTbl").innerHTML = part.length ? `<table class="ptab"><thead><tr><th>Name</th><th>Aktuelle Runde</th><th>Abgeschlossene Runden</th><th></th></tr></thead><tbody>${part.map(x=>`<tr><td>${esc(x.name)}${x.role==="Kernteam"?'<span class="tag">Kernteam</span>':""}</td><td>${x.current?"✓ abgestimmt":"offen"}</td><td class="num">${x.of?`${x.voted} von ${x.of}`:"–"}</td><td>${x.missedLast2?'<span class="flag">2× in Folge nicht abgestimmt</span>':""}</td></tr>`).join("")}</tbody></table>` : `<p class="note">Noch keine abgeschlossene Runde.</p>`;
   } catch(e) { $("rgrid").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
+
+// ---------- Prüfung (Kernteam) ----------
+const chips = p => { const x=parse(p); return [x.design, x.n && "n = "+x.n, x.ev && "Evidenz "+x.ev, x.rel && "Relevanz "+x.rel+"/5", p.cites!=null && p.cites+" Zitationen"].filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join(""); };
+const absHtml = p => `<details class="abs" data-pmid="${esc(p.pmid||"")}"><summary><span class="o">Abstract einblenden</span><span class="c">Abstract ausblenden</span></summary><div class="absbox" lang="en"><div class="abstext">${absCache[p.pmid]||'<p class="wait">Abstract wird geladen …</p>'}</div></div></details>`;
+async function loadChecks(){
+  try { const r = await api("checks"); MARKS = r.marks||[]; } catch(e) { $("chkList").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  renderChecks();
+}
+function renderChecks(){
+  const ro = phase !== "Prüfung";
+  $("chkCats").innerHTML = Object.entries(CATS).map(([k,c]) => {
+    const out = new Set(MARKS.filter(m=>m.mark==="raus" && m.id[0]===k).map(m=>m.id)).size;
+    return `<button class="cat" role="tab" aria-selected="${k===chkCat}" data-c="${k}"><span class="t">${esc(c.name)}</span><span class="l">${P.filter(p=>p.cat===k).length} Kandidaten · <b>${out}</b> markiert</span></button>`;
+  }).join("");
+  const wl = W.filter(w => w.cat===chkCat);
+  $("chkList").innerHTML = P.filter(p => p.cat===chkCat).map(p => {
+    const mine = MARKS.find(m => m.id===p.id && m.name===me.name) || {};
+    const others = MARKS.filter(m => m.id===p.id && m.name!==me.name && m.mark==="raus");
+    const n = MARKS.filter(m => m.id===p.id && m.mark==="raus").length;
+    return `<article class="chkrow ${n?"out":""}" data-id="${esc(p.id)}">
+      <div class="pid">${esc(p.id.slice(1))}</div>
+      <div><h3 lang="en" style="font-size:18px;font-weight:700;margin-bottom:4px">${esc(p.title)}</h3><div class="cite">${esc(p.cite)}</div><div class="chips">${chips(p)}</div>${absHtml(p)}<a class="full" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a></div>
+      ${others.length?`<div class="others">${others.map(o=>`<b>${esc(o.name)}</b>: raus${o.reason?" – „"+esc(o.reason)+"“":""}${o.replacement?" · Ersatz "+esc(o.replacement):""}`).join("<br>")}</div>`:""}
+      <div class="chkctl">
+        <label><input type="checkbox" class="cOut" ${mine.mark==="raus"?"checked":""} ${ro?"disabled":""}> raus</label>
+        <input type="text" class="cWhy" placeholder="Grund (kurz)" value="${esc(mine.reason||"")}" ${ro?"disabled":""}>
+        <select class="cRep" ${ro?"disabled":""}><option value="">Ersatz: nächstes der Warteliste</option>${wl.map(w=>`<option value="${esc(w.id)}" ${mine.replacement===w.id?"selected":""}>${esc(w.id)} · ${esc(w.cite)}</option>`).join("")}</select>
+        <button class="sbtn" type="button" ${ro?"disabled":""}>Speichern</button><span class="msg cMsg"></span>
+      </div>
+    </article>`;
+  }).join("");
+  $("wlList").innerHTML = wl.length ? wl.map(w => `<article class="chkrow"><div class="pid">${esc(w.id.slice(1))}</div><div><h3 lang="en" style="font-size:17px;font-weight:700;margin-bottom:4px">${esc(w.title)}</h3><div class="cite">${esc(w.cite)}</div><div class="chips">${chips(w)}</div>${absHtml(w)}<a class="full" href="${esc(safeUrl(w.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a></div></article>`).join("") : `<p class="catnote">Keine Warteliste für diese Kategorie.</p>`;
+}
+
+// ---------- Redaktion (Kernteam) ----------
+const words = t => (String(t||"").trim().match(/\S+/g)||[]).length;
+const limitOf = f => /titel$/.test(f.key) ? 10 : /\.(methodik|findings|neu|relevanz)$/.test(f.key) ? 25 : 0;
+async function loadDraft(quiet){
+  try { DRAFT = await api("draft"); } catch(e) { if (!quiet) $("redBody").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  renderDraft(quiet);
+}
+function fieldMeta(f){
+  const lim = limitOf(f), w = words(f.text);
+  return `${f.by?`zuletzt geändert von <b>${esc(f.by)}</b> · ${esc(f.at)}`:"Vorschlag von Claude"}${lim?` · <span class="${w>lim?"warn":""}">${w}/${lim} Wörter</span>`:""}`;
+}
+function renderDraft(quiet){
+  const d = DRAFT, ro = d.locked || phase !== "Redaktion";
+  $("redTitle").textContent = d.title || "Newsletter-Entwurf";
+  $("redState").textContent = d.locked ? "freigegeben" : `${d.approvals.length} von ${d.need} Freigaben`;
+  $("redBanner").hidden = !ro;
+  $("redBanner").textContent = d.locked ? "Freigegeben – die Bearbeitung ist gesperrt. Claude erstellt jetzt die Endfassung." : "Der Entwurf ist noch nicht zur Bearbeitung freigeschaltet.";
+  if (quiet && document.activeElement && document.activeElement.closest && document.activeElement.closest("#redBody")) {
+    // während jemand tippt, nur fremde Änderungen an anderen Feldern einspielen
+    d.fields.forEach(f => { const ta = document.querySelector(`textarea[data-key="${CSS.escape(f.key)}"]`); if (ta && ta!==document.activeElement && ta.dataset.dirty!=="1" && ta.value!==f.text) { ta.value=f.text; ta.dataset.version=f.version; ta.closest(".fld").querySelector(".fmeta").innerHTML=fieldMeta(f); } });
+    renderApprove(); return;
+  }
+  const groups = [];
+  d.fields.forEach(f => { let g = groups.find(x=>x.name===f.group); if(!g){g={name:f.group,fields:[]};groups.push(g);} g.fields.push(f); });
+  $("redBody").innerHTML = groups.map(g => {
+    const link = (g.fields.find(f=>f.link)||{}).link;
+    const cm = d.comments.filter(c => c.key==="grp:"+g.name);
+    return `<div class="grp"><h3>${esc(g.name)}${link?`<a href="${esc(safeUrl(link))}" target="_blank" rel="noopener">Paper öffnen ↗</a>`:""}</h3>
+      ${g.fields.map(f => `<div class="fld"><label for="f_${esc(f.key)}">${esc(f.label)}</label>
+        <textarea id="f_${esc(f.key)}" data-key="${esc(f.key)}" data-version="${f.version}" rows="${f.rows||3}" ${ro?"disabled":""}>${esc(f.text)}</textarea>
+        <div class="fmeta">${fieldMeta(f)}</div><div class="fconf"></div></div>`).join("")}
+      <div class="cmts">${cm.map(c=>`<div class="cmt"><b>${esc(c.name)}:</b> ${esc(c.text)}<span>${esc(c.at)}</span></div>`).join("")}
+        <div class="cadd"><input type="text" placeholder="Kommentar zu diesem Abschnitt" data-g="${esc(g.name)}"><button type="button" data-g="${esc(g.name)}">Kommentieren</button></div></div>
+    </div>`;
+  }).join("");
+  renderApprove();
+}
+function renderApprove(){
+  const d = DRAFT, mine = d.approvals.some(a => a.name===me.name);
+  $("apprList").innerHTML = d.approvals.length ? "Freigegeben von: " + d.approvals.map(a=>`<b>${esc(a.name)}</b> (${esc(a.at)})`).join(", ") + ` · nötig: ${d.need}` : `Noch keine Freigabe · nötig: ${d.need} von 3`;
+  $("apprBtn").textContent = mine ? "Freigabe zurückziehen" : "Entwurf freigeben";
+  $("apprBtn").disabled = phase !== "Redaktion" || (d.locked && !mine);
+}
+async function saveField(ta, force){
+  const key = ta.dataset.key, f = DRAFT.fields.find(x=>x.key===key);
+  if (!force && ta.value === f.text) { ta.dataset.dirty=""; return; }
+  const meta = ta.closest(".fld").querySelector(".fmeta"), conf = ta.closest(".fld").querySelector(".fconf");
+  meta.innerHTML = "Speichere …";
+  try {
+    const r = await api("save", {key, text: ta.value, version: Number(ta.dataset.version)});
+    Object.assign(f, {text: ta.value, version: r.version, by: r.by, at: r.at});
+    ta.dataset.version = r.version; ta.dataset.dirty = ""; conf.innerHTML = "";
+    meta.innerHTML = fieldMeta(f) + ' · <span class="ok">gespeichert</span>';
+    if (r.approvalsReset) { DRAFT.approvals = []; renderApprove(); $("apprMsg").textContent = "Die bisherigen Freigaben wurden durch die Änderung zurückgesetzt."; }
+  } catch(e) {
+    if (e.data && e.data.conflict) {
+      const cur = e.data.current || {};
+      conf.innerHTML = `<div class="conf">Dieses Feld wurde inzwischen${cur.by?" von <b>"+esc(cur.by)+"</b>":""} geändert:<div>${esc(cur.text||"")}</div>
+        <button class="sbtn" type="button" data-act="mine">Meine Fassung trotzdem speichern</button><button class="sbtn" type="button" data-act="theirs">Andere Fassung übernehmen</button></div>`;
+      conf.querySelector('[data-act=mine]').onclick = async () => { ta.dataset.version = cur.version ?? ta.dataset.version; await saveField(ta, true); };
+      conf.querySelector('[data-act=theirs]').onclick = () => { ta.value = cur.text||""; ta.dataset.version = cur.version; ta.dataset.dirty=""; Object.assign(f, cur); conf.innerHTML=""; meta.innerHTML = fieldMeta(f); };
+      meta.innerHTML = fieldMeta(f);
+    } else meta.innerHTML = `<span class="warn">Nicht gespeichert: ${esc(e.message)}</span>`;
+  }
+}
+function startRedTimer(){ stopRedTimer(); redTimer = setInterval(() => loadDraft(true), 45000); }
+function stopRedTimer(){ if (redTimer) clearInterval(redTimer); redTimer = null; }
 
 const listHtml = (arr, empty) => arr.length ? arr.map(p => `<div class="prop"><div class="t">${esc(p.label)}</div><div class="s">${esc(p.kind)} · ${esc(p.when)} · eingegangen</div></div>`).join("") : `<p style="color:var(--mute);margin:8px 0 0">${empty}</p>`;
 function renderProps(){
@@ -353,12 +544,16 @@ function renderProps(){
 function showView(){
   if (!me) { document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id==="v-gate")); $("voteBar").hidden = true; return; }
   const v = (location.hash||"#abstimmen").slice(1);
-  const views = ["abstimmen","partner"].concat(me.role==="Kernteam"?["ergebnisse"]:[]);
-  const name = views.includes(v) ? v : "abstimmen";
+  const kt = me.role==="Kernteam";
+  const views = ["abstimmen","partner"].concat(kt && phase==="Prüfung"?["pruefung"]:[], kt && (phase==="Redaktion"||phase==="Fertig")?["redaktion"]:[], kt?["ergebnisse"]:[]);
+  const def = kt && phase==="Prüfung" ? "pruefung" : kt && (phase==="Redaktion"||phase==="Fertig") ? "redaktion" : "abstimmen";
+  const name = location.hash && views.includes(v) ? v : def;
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id==="v-"+name));
   document.querySelectorAll("nav.views a").forEach(a => a.dataset.v===name ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("voteBar").hidden = name!=="abstimmen";
   if (name==="ergebnisse") renderResults();
+  if (name==="pruefung") loadChecks();
+  if (name==="redaktion") { loadDraft(); startRedTimer(); } else stopRedTimer();
 }
 
 function all(){ renderCats(); renderList(); renderBar(); renderDone(); }
@@ -378,7 +573,7 @@ function wireForm(formId, btnId, msgId, reqIds, extra, payload, onSaved){
 
 $("cats").addEventListener("click", e => { const b=e.target.closest(".cat"); if(!b) return; cat=b.dataset.c; store.set("cat",cat); renderCats(); renderList(); });
 $("list").addEventListener("click", e => {
-  const b = e.target.closest(".pick"); if (!b || closed) return;
+  const b = e.target.closest(".pick"); if (!b || closed || notyet) return;
   const id = b.dataset.id;
   if (sel.has(id)) sel.delete(id); else if (count(id[0])<NEED) sel.add(id);
   store.set("sel:"+code+":"+DATA.meta.round,[...sel]); all();
@@ -404,12 +599,44 @@ $("copyRes").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(txt); $("copyMsg").textContent="Kopiert."; } catch(e){ $("copyMsg").textContent="Kopieren nicht möglich."; }
 });
 window.addEventListener("hashchange", showView);
+document.querySelectorAll(".phb").forEach(b => { if (b.dataset.p===DEMO_PHASE) b.setAttribute("aria-pressed","true"); b.addEventListener("click", () => {
+  if (b.dataset.p==="reset") { ["demoVote","demoMarks","demoDraft","demoApr","demoCmt","demoPhase"].forEach(k=>{try{localStorage.removeItem("akpp:"+k)}catch(e){}}); }
+  else store.set("demoPhase", b.dataset.p);
+  const u = new URL(location.href); u.searchParams.delete("phase"); u.hash = ""; location.replace(u.toString());
+}); });
+$("chkCats").addEventListener("click", e => { const b=e.target.closest(".cat"); if(!b) return; chkCat=b.dataset.c; renderChecks(); });
+$("v-pruefung").addEventListener("toggle", e => { if (e.target.matches("details.abs") && e.target.open) loadAbstract(e.target); }, true);
+$("chkList").addEventListener("click", async e => {
+  const b = e.target.closest(".sbtn"); if (!b) return;
+  const row = b.closest(".chkrow"), msg = row.querySelector(".cMsg");
+  const out = row.querySelector(".cOut").checked, why = row.querySelector(".cWhy").value.trim();
+  if (out && !why) { msg.innerHTML = '<span class="err">Bitte kurz begründen.</span>'; return; }
+  b.disabled = true; msg.textContent = "Speichere …";
+  try { const r = await api("check", {id: row.dataset.id, mark: out?"raus":"", reason: why, replacement: row.querySelector(".cRep").value}); MARKS = r.marks||MARKS; renderChecks(); }
+  catch(err) { msg.innerHTML = `<span class="err">${esc(err.message)}</span>`; b.disabled = false; }
+});
+$("redBody").addEventListener("input", e => { if (e.target.matches("textarea")) { e.target.dataset.dirty = "1"; const f = DRAFT.fields.find(x=>x.key===e.target.dataset.key); const meta = e.target.closest(".fld").querySelector(".fmeta"); meta.innerHTML = fieldMeta({...f, text:e.target.value}) + " · nicht gespeichert"; } });
+$("redBody").addEventListener("focusout", e => { if (e.target.matches("textarea") && e.target.dataset.dirty==="1") saveField(e.target); });
+$("redBody").addEventListener("click", async e => {
+  const b = e.target.closest(".cadd button"); if (!b) return;
+  const inp = b.parentElement.querySelector("input"); if (!inp.value.trim()) return;
+  b.disabled = true;
+  try { DRAFT = await api("comment", {key: "grp:"+b.dataset.g, text: inp.value.trim()}); renderDraft(); } catch(err) { b.disabled=false; alert(err.message); }
+});
+$("apprBtn").addEventListener("click", async () => {
+  const dirty = document.querySelector('#redBody textarea[data-dirty="1"]');
+  if (dirty) await saveField(dirty);
+  const mine = DRAFT.approvals.some(a => a.name===me.name);
+  $("apprBtn").disabled = true; $("apprMsg").textContent = "";
+  try { DRAFT = await api("approve", {on: !mine}); renderDraft(); $("apprMsg").textContent = mine ? "Freigabe zurückgezogen." : "Danke – deine Freigabe ist gespeichert."; }
+  catch(err) { $("apprMsg").innerHTML = `<span class="err">${esc(err.message)}</span>`; renderApprove(); }
+});
 
 (async function init(){
   try {
     DATA = window.AK_DATA || await (await fetch("kandidaten.json", {cache:"no-store"})).json();
   } catch(e) { $("gateH").textContent = "Die Kandidatenliste konnte nicht geladen werden."; $("gateP").textContent = "Bitte später noch einmal versuchen."; showView(); return; }
-  P = DATA.papers;
+  P = DATA.papers; W = DATA.warteliste || [];
   $("round").textContent = DATA.meta.round; $("window").textContent = DATA.meta.window; $("deadline").textContent = fmtDate(DATA.meta.deadline);
   $("demoBar").hidden = !DEMO;
   const qk = new URLSearchParams(location.search).get("k");
@@ -421,7 +648,13 @@ window.addEventListener("hashchange", showView);
   if (me.deadline) $("deadline").textContent = fmtDate(me.deadline);
   const end = new Date(String(me.deadline||DATA.meta.deadline).slice(0,10)+"T23:59:59");
   closed = me.round !== DATA.meta.round ? false : Date.now() > end.getTime();
-  $("closed").hidden = !closed;
+  phase = me.phase || "Abstimmung";
+  notyet = phase === "Prüfung" && me.role !== "Kernteam";
+  if (phase === "Redaktion" || phase === "Fertig") closed = true;
+  $("closed").hidden = !closed || notyet;
+  $("notyet").hidden = !notyet;
+  $("navChk").hidden = !(me.role === "Kernteam" && phase === "Prüfung");
+  $("navRed").hidden = !(me.role === "Kernteam" && (phase === "Redaktion" || phase === "Fertig"));
   $("who").innerHTML = `Angemeldet: <b>${esc(me.name)}</b>`;
   $("navRes").hidden = me.role !== "Kernteam";
   submitted = me.vote && me.vote.length ? me.vote : null;

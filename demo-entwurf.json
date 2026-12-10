@@ -1,0 +1,465 @@
+{
+ "title": "AK Wissenschaft Paper Picks Q1/2027 (Vorschau mit Beispieltexten)",
+ "fields": [
+  {
+   "key": "intro",
+   "group": "Einleitung",
+   "label": "Einleitung (2–3 Sätze)",
+   "rows": 4,
+   "text": "Liebe Kolleginnen und Kollegen, in dieser ersten Ausgabe stellt der Arbeitskreis Wissenschaft zwölf Arbeiten vor, die das AK per Abstimmung ausgewählt hat. Ein roter Faden ist die frühe Belastung nach operativer Versorgung."
+  },
+  {
+   "key": "A1.titel",
+   "group": "Orthopädie · Malliaras et al., BMJ, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1136/bmj-2026-100807",
+   "text": "Hochvolumen-Injektion bei Achillodynie nicht besser als Sham"
+  },
+  {
+   "key": "A1.methodik",
+   "group": "Orthopädie · Malliaras et al., BMJ, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Verblindete dreiarmige RCT, n = 192."
+  },
+  {
+   "key": "A1.findings",
+   "group": "Orthopädie · Malliaras et al., BMJ, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "A1.neu",
+   "group": "Orthopädie · Malliaras et al., BMJ, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "A1.relevanz",
+   "group": "Orthopädie · Malliaras et al., BMJ, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "A2.titel",
+   "group": "Orthopädie · Purdie et al., Foot Ankle Int, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1177/10711007261481828",
+   "text": "Sofortige Belastung nach MTP-I-Arthrodese ist sicher"
+  },
+  {
+   "key": "A2.methodik",
+   "group": "Orthopädie · Purdie et al., Foot Ankle Int, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "RCT, n = 68."
+  },
+  {
+   "key": "A2.findings",
+   "group": "Orthopädie · Purdie et al., Foot Ankle Int, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "A2.neu",
+   "group": "Orthopädie · Purdie et al., Foot Ankle Int, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "A2.relevanz",
+   "group": "Orthopädie · Purdie et al., Foot Ankle Int, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "A3.titel",
+   "group": "Orthopädie · Lalevée et al., Bone Joint J, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1302/0301-620X.108B12.BJJ-2026-0220.R2",
+   "text": "Supinationskorrektur verbessert Radiologie der Chevron-Osteotomie"
+  },
+  {
+   "key": "A3.methodik",
+   "group": "Orthopädie · Lalevée et al., Bone Joint J, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Multizentrische RCT (4 Arme), n = 497 (450 nach 6 Mon.)."
+  },
+  {
+   "key": "A3.findings",
+   "group": "Orthopädie · Lalevée et al., Bone Joint J, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "A3.neu",
+   "group": "Orthopädie · Lalevée et al., Bone Joint J, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "A3.relevanz",
+   "group": "Orthopädie · Lalevée et al., Bone Joint J, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "A5.titel",
+   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1016/j.fas.2026.09.010",
+   "text": "Entlastung beim diabetischen Fußulkus: Netzwerk-Metaanalyse"
+  },
+  {
+   "key": "A5.methodik",
+   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Netzwerk-Metaanalyse (28 RCTs), n = 2016."
+  },
+  {
+   "key": "A5.findings",
+   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "A5.neu",
+   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "A5.relevanz",
+   "group": "Orthopädie · Koonalinthip et al., Foot Ankle Surg, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "B1.titel",
+   "group": "Traumatologie · Obremskey et al., J Orthop Trauma, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1097/BOT.0000000000003299",
+   "text": "Frühe Belastung nach OSG-Osteosynthese: sicher, schnellere Rückkehr zur Arbeit"
+  },
+  {
+   "key": "B1.methodik",
+   "group": "Traumatologie · Obremskey et al., J Orthop Trauma, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Multizentrische RCT (19 Zentren), n = 418."
+  },
+  {
+   "key": "B1.findings",
+   "group": "Traumatologie · Obremskey et al., J Orthop Trauma, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "B1.neu",
+   "group": "Traumatologie · Obremskey et al., J Orthop Trauma, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "B1.relevanz",
+   "group": "Traumatologie · Obremskey et al., J Orthop Trauma, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "B3.titel",
+   "group": "Traumatologie · Achá et al., Injury, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1016/j.injury.2026.113660",
+   "text": "Posterolateraler Zugang erhöht Infektrisiko bei 44B-Frakturen nicht"
+  },
+  {
+   "key": "B3.methodik",
+   "group": "Traumatologie · Achá et al., Injury, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Retrospektive Kohorte, n = 427."
+  },
+  {
+   "key": "B3.findings",
+   "group": "Traumatologie · Achá et al., Injury, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "B3.neu",
+   "group": "Traumatologie · Achá et al., Injury, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "B3.relevanz",
+   "group": "Traumatologie · Achá et al., Injury, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "B6.titel",
+   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1016/j.fas.2026.09.003",
+   "text": "Einseitiges CT überschätzt Syndesmosen-Fehlreposition"
+  },
+  {
+   "key": "B6.methodik",
+   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Retrospektive Kohorte, n = 144."
+  },
+  {
+   "key": "B6.findings",
+   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "B6.neu",
+   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "B6.relevanz",
+   "group": "Traumatologie · Van Der Velden et al., Foot Ankle Surg, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "B7.titel",
+   "group": "Traumatologie · Elkohail et al., Eur J Trauma Emerg Surg, 2026",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.1007/s00068-026-03329-8",
+   "text": "Innenknöchelfraktur: perkutan genauso gut wie offen"
+  },
+  {
+   "key": "B7.methodik",
+   "group": "Traumatologie · Elkohail et al., Eur J Trauma Emerg Surg, 2026",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "RCT (2 Kliniken), n = 50."
+  },
+  {
+   "key": "B7.findings",
+   "group": "Traumatologie · Elkohail et al., Eur J Trauma Emerg Surg, 2026",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "B7.neu",
+   "group": "Traumatologie · Elkohail et al., Eur J Trauma Emerg Surg, 2026",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "B7.relevanz",
+   "group": "Traumatologie · Elkohail et al., Eur J Trauma Emerg Surg, 2026",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "C1.titel",
+   "group": "Meistzitiert 2025 · Bajaj et al., Diabetes Care, 2025",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.2337/dc26-s012",
+   "text": "ADA-Leitlinie: Neuropathie und diabetischer Fuß"
+  },
+  {
+   "key": "C1.methodik",
+   "group": "Meistzitiert 2025 · Bajaj et al., Diabetes Care, 2025",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Leitlinie (ADA Standards of Care).."
+  },
+  {
+   "key": "C1.findings",
+   "group": "Meistzitiert 2025 · Bajaj et al., Diabetes Care, 2025",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "C1.neu",
+   "group": "Meistzitiert 2025 · Bajaj et al., Diabetes Care, 2025",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "C1.relevanz",
+   "group": "Meistzitiert 2025 · Bajaj et al., Diabetes Care, 2025",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "C3.titel",
+   "group": "Meistzitiert 2025 · Hong et al., Diabetes Care, 2025",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.2337/dc25-0292",
+   "text": "GLP-1-Agonisten: weniger Amputationen als SGLT2-Hemmer"
+  },
+  {
+   "key": "C3.methodik",
+   "group": "Meistzitiert 2025 · Hong et al., Diabetes Care, 2025",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Retrospektive Kohorte (TriNetX), n = 2 × 180.740.."
+  },
+  {
+   "key": "C3.findings",
+   "group": "Meistzitiert 2025 · Hong et al., Diabetes Care, 2025",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "C3.neu",
+   "group": "Meistzitiert 2025 · Hong et al., Diabetes Care, 2025",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "C3.relevanz",
+   "group": "Meistzitiert 2025 · Hong et al., Diabetes Care, 2025",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "C5.titel",
+   "group": "Meistzitiert 2025 · Khojaly et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.2106/jbjs.24.00965",
+   "text": "Sofortige Belastung nach OSG-Osteosynthese: besser und günstiger"
+  },
+  {
+   "key": "C5.methodik",
+   "group": "Meistzitiert 2025 · Khojaly et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Pragmatische multizentrische RCT, n = 160.."
+  },
+  {
+   "key": "C5.findings",
+   "group": "Meistzitiert 2025 · Khojaly et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "C5.neu",
+   "group": "Meistzitiert 2025 · Khojaly et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "C5.relevanz",
+   "group": "Meistzitiert 2025 · Khojaly et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "C9.titel",
+   "group": "Meistzitiert 2025 · de Cesar Netto et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Kurztitel (max. 10 Wörter)",
+   "rows": 1,
+   "link": "https://doi.org/10.2106/jbjs.24.01619",
+   "text": "Peritalare Subluxation macht den Plattfuß symptomatisch"
+  },
+  {
+   "key": "C9.methodik",
+   "group": "Meistzitiert 2025 · de Cesar Netto et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Methodik",
+   "rows": 2,
+   "text": "Prospektive Vergleichsstudie, n = 561 Füße.."
+  },
+  {
+   "key": "C9.findings",
+   "group": "Meistzitiert 2025 · de Cesar Netto et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Key Findings",
+   "rows": 2,
+   "text": "Beispieltext – im echten Ablauf ein Satz mit dem wichtigsten Ergebnis aus dem Volltext."
+  },
+  {
+   "key": "C9.neu",
+   "group": "Meistzitiert 2025 · de Cesar Netto et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Was ist neu",
+   "rows": 2,
+   "text": "Beispieltext – was die Arbeit dem bisherigen Wissensstand hinzufügt."
+  },
+  {
+   "key": "C9.relevanz",
+   "group": "Meistzitiert 2025 · de Cesar Netto et al., Journal of Bone and Joint Surgery, 2025",
+   "label": "Relevanz für den Alltag",
+   "rows": 2,
+   "text": "Beispieltext – was das für die Praxis bedeutet."
+  },
+  {
+   "key": "studien",
+   "group": "Studiengesuche",
+   "label": "Studiengesuche (aus der Seite und vom Sekretariat)",
+   "rows": 4,
+   "text": "Derzeit keine Gesuche eingegangen."
+  },
+  {
+   "key": "news",
+   "group": "News aus dem AK",
+   "label": "News aus dem Arbeitskreis",
+   "rows": 5,
+   "text": ""
+  },
+  {
+   "key": "schluss",
+   "group": "Schluss",
+   "label": "Schluss (1–2 Sätze)",
+   "rows": 2,
+   "text": "Wir freuen uns über Rückmeldungen und Vorschläge für die nächste Ausgabe. Mit kollegialen Grüßen – Ihr Arbeitskreis Wissenschaft der D.A.F."
+  }
+ ]
+}
