@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div class="demo" id="demoBar" hidden><div class="wrap">Vorschau · alles wird nur in diesem Browser gespeichert · Ergebnisse, Teilnahme, Markierungen und Entwurf sind Beispieldaten · Phase: <button type="button" class="phb" data-p="Prüfung">Prüfung</button> <button type="button" class="phb" data-p="Abstimmung">Abstimmung</button> <button type="button" class="phb" data-p="Redaktion">Redaktion</button> <button type="button" class="phb" data-p="reset">Vorschau zurücksetzen</button></div></div>
+<div class="demo" id="demoBar" hidden><div class="wrap">Vorschau mit Beispieldaten – diese Zeile gibt es nur hier. Im Betrieb stellt Sebastian die Phase im Google Sheet um; so sieht das Kernteam die Seite in der Phase: <button type="button" class="phb" data-p="Prüfung">Prüfung</button> <button type="button" class="phb" data-p="Abstimmung">Abstimmung</button> <button type="button" class="phb" data-p="Redaktion">Redaktion</button> <button type="button" class="phb" data-p="reset">Vorschau zurücksetzen</button></div></div>
 
 <style>
 .top{background:#fff;border-bottom:4px solid #0055a9}
@@ -57,11 +57,11 @@ nav.views a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
   <h1>Paper Picks <span id="round">…</span></h1>
   <div class="meta"><span>Abstimmung bis <b id="deadline">…</b></span><span>je Kategorie <b>4 Arbeiten</b> wählen</span><span>Suchfenster <span id="window">…</span></span></div>
   <nav class="views" aria-label="Bereiche">
-    <a href="#abstimmen" data-v="abstimmen">Abstimmung</a>
-    <a href="#partner" data-v="partner">Studienpartner gesucht</a>
     <a href="#pruefung" data-v="pruefung" id="navChk" hidden>Prüfung</a>
     <a href="#redaktion" data-v="redaktion" id="navRed" hidden>Redaktion</a>
+    <a href="#abstimmen" data-v="abstimmen" id="navVote">Abstimmung</a>
     <a href="#ergebnisse" data-v="ergebnisse" id="navRes" hidden>Ergebnisse</a>
+    <a href="#partner" data-v="partner">Studienpartner gesucht</a>
     <span class="who" id="who"></span>
   </nav>
 </header>
@@ -588,11 +588,19 @@ function renderProps(){
   $("partnerList").innerHTML = listHtml(partnerProps, "Noch keine Gesuche.");
 }
 
+// Reiter je Phase: Kernteam sieht nur, was gerade dran ist; „Studienpartner gesucht“ ist immer offen
+function viewsFor(){
+  const kt = me.role==="Kernteam", red = phase==="Redaktion"||phase==="Fertig";
+  if (!kt) return ["abstimmen","partner"];
+  if (phase==="Prüfung") return ["pruefung","partner"];
+  if (red) return ["redaktion","ergebnisse","partner"];
+  return ["abstimmen","ergebnisse","partner"];
+}
 function showView(){
   if (!me) { document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id==="v-gate")); $("voteBar").hidden = true; return; }
   const v = (location.hash||"#abstimmen").slice(1);
   const kt = me.role==="Kernteam";
-  const views = ["abstimmen","partner"].concat(kt && phase==="Prüfung"?["pruefung"]:[], kt && (phase==="Redaktion"||phase==="Fertig")?["redaktion"]:[], kt?["ergebnisse"]:[]);
+  const views = viewsFor();
   const def = kt && phase==="Prüfung" ? "pruefung" : kt && (phase==="Redaktion"||phase==="Fertig") ? "redaktion" : "abstimmen";
   const name = location.hash && views.includes(v) ? v : def;
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id==="v-"+name));
@@ -710,10 +718,9 @@ $("apprBtn").addEventListener("click", async () => {
   if (phase === "Redaktion" || phase === "Fertig") closed = true;
   $("closed").hidden = !closed || notyet;
   $("notyet").hidden = !notyet;
-  $("navChk").hidden = !(me.role === "Kernteam" && phase === "Prüfung");
-  $("navRed").hidden = !(me.role === "Kernteam" && (phase === "Redaktion" || phase === "Fertig"));
+  { const vs = viewsFor(); $("navChk").hidden = !vs.includes("pruefung"); $("navRed").hidden = !vs.includes("redaktion"); $("navVote").hidden = !vs.includes("abstimmen"); }
   $("who").innerHTML = `Angemeldet: <b>${esc(me.name)}</b>`;
-  $("navRes").hidden = me.role !== "Kernteam";
+  $("navRes").hidden = !viewsFor().includes("ergebnisse");
   submitted = me.vote && me.vote.length ? me.vote : null;
   sel = new Set(submitted || store.get("sel:"+code+":"+DATA.meta.round, []));
   all(); renderProps(); showView();

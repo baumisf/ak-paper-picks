@@ -68,7 +68,7 @@ function handle_(req) {
     case 'vote': {
       if (req.round !== st.round) return { ok: false, error: 'Diese Runde ist nicht mehr aktiv' };
       if (st.closed) return { ok: false, error: 'Die Abstimmung ist beendet' };
-      if (st.phase === 'Prüfung' && m.role !== 'Kernteam') return { ok: false, error: 'Die Abstimmung hat noch nicht begonnen' };
+      if (st.phase === 'Prüfung') return { ok: false, error: 'Die Abstimmung hat noch nicht begonnen' };
       const ids = (req.ids || []).map(String);
       if (!ids.every(id => /^[ABC]\d{1,2}$/.test(id))) return { ok: false, error: 'Ungültige Auswahl' };
       for (const c of ['A', 'B', 'C']) {
