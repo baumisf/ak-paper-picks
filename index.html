@@ -459,6 +459,7 @@ async function renderResults(){
 const chips = p => { const x=parse(p); return [x.design, x.n && "n = "+x.n, x.ev && "Evidenz "+x.ev, x.rel && "Relevanz "+x.rel+"/5", p.cites!=null && p.cites+" Zitationen"].filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join(""); };
 const absHtml = p => `<details class="abs" data-pmid="${esc(p.pmid||"")}"><summary><span class="o">Abstract einblenden</span><span class="c">Abstract ausblenden</span></summary><div class="absbox" lang="en"><div class="abstext">${absCache[p.pmid]||'<p class="wait">Abstract wird geladen …</p>'}</div></div></details>`;
 async function loadChecks(){
+  if (!$("chkList").children.length) $("chkList").innerHTML = '<p style="color:var(--mute)">Lade Kandidaten und Markierungen …</p>';
   try { const r = await api("checks"); MARKS = r.marks||[]; } catch(e) { $("chkList").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   renderChecks();
 }
