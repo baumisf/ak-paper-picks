@@ -6,7 +6,7 @@
   "members": 8,
   "notes": {
    "A": "Orthopädische Arbeiten aus dem Suchfenster, sortiert nach der Vorauswahl.",
-   "B": "Nur 9 geeignete Arbeiten, keine RCT – bitte trotzdem 4 wählen.",
+   "B": "Mit Injury, J Orthop Trauma, Eur J Trauma Emerg Surg und Arch Orthop Trauma Surg (Stand 10.12.2026): 21 geeignete Arbeiten, darunter 3 RCTs.",
    "C": "Meistzitierte Arbeiten aus 2025 (OpenAlex, Stand 08.12.2026)."
   }
  },
@@ -124,6 +124,50 @@
   {
    "id": "B1",
    "cat": "B",
+   "title": "A Prospective Randomized Trial to Assess Early versus Delayed Weight Bearing Following Operatively Treated Ankle Fractures in the United States.",
+   "cite": "Obremskey et al., J Orthop Trauma, 2026.",
+   "design": "Multizentrische RCT (19 Zentren), n = 418; Evidenzlevel I; klinische Relevanz 5/5.",
+   "ma": null,
+   "pmid": "42873990",
+   "link": "https://doi.org/10.1097/BOT.0000000000003299",
+   "cites": null
+  },
+  {
+   "id": "B2",
+   "cat": "B",
+   "title": "Outcomes Following Early Weight Bearing in Syndesmotic Injuries: A Randomized Controlled Trial.",
+   "cite": "Khaleel et al., J Orthop Trauma, 2026.",
+   "design": "RCT, n = 39 (40 randomisiert); Evidenzlevel II; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "42831579",
+   "link": "https://doi.org/10.1097/BOT.0000000000003296",
+   "cites": null
+  },
+  {
+   "id": "B3",
+   "cat": "B",
+   "title": "Fracture-related infection after lateral versus posterolateral approaches in AO/OTA type 44B fractures: A retrospective cohort study.",
+   "cite": "Achá et al., Injury, 2026.",
+   "design": "Retrospektive Kohorte, n = 427; Evidenzlevel III; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "42766949",
+   "link": "https://doi.org/10.1016/j.injury.2026.113660",
+   "cites": null
+  },
+  {
+   "id": "B4",
+   "cat": "B",
+   "title": "Headless Compression Screws May Reduce Symptomatic Hardware After Medial Malleolus Fixation: A Comparative Cohort Study.",
+   "cite": "Rechter et al., J Orthop Trauma, 2026.",
+   "design": "Retrospektive Kohorte, n = 306; Evidenzlevel III; klinische Relevanz 4/5.",
+   "ma": null,
+   "pmid": "42854671",
+   "link": "https://doi.org/10.1097/BOT.0000000000003301",
+   "cites": null
+  },
+  {
+   "id": "B5",
+   "cat": "B",
    "title": "Prophylactic Fasciocutaneous Advancement in Geriatric Ankle Fractures: A Comparative Study of Wound Complications.",
    "cite": "Ruiz-Riquelme et al., Foot Ankle Int, 2026.",
    "design": "Retrospektive Vergleichsstudie, n = 180; Evidenzlevel III; klinische Relevanz 4/5.",
@@ -133,7 +177,7 @@
    "cites": null
   },
   {
-   "id": "B2",
+   "id": "B6",
    "cat": "B",
    "title": "Unilateral CT systematically overestimates syndesmotic malreduction: Clinical implications of bilateral CT assessment after ankle fracture fixation.",
    "cite": "Van Der Velden et al., Foot Ankle Surg, 2026.",
@@ -144,7 +188,40 @@
    "cites": null
   },
   {
-   "id": "B3",
+   "id": "B7",
+   "cat": "B",
+   "title": "Closed reduction and percutaneous fixation versus open reduction and internal fixation for displaced medial malleolar fractures: a randomized controlled trial.",
+   "cite": "Elkohail et al., Eur J Trauma Emerg Surg, 2026.",
+   "design": "RCT (2 Kliniken), n = 50; Evidenzlevel I; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42675283",
+   "link": "https://doi.org/10.1007/s00068-026-03329-8",
+   "cites": null
+  },
+  {
+   "id": "B8",
+   "cat": "B",
+   "title": "Video-assisted resident education is associated with improved ankle joint reduction: A prospective controlled study.",
+   "cite": "Bilodeau et al., Injury, 2026.",
+   "design": "Prospektive kontrollierte Studie, n = 280; Evidenzlevel II; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42956475",
+   "link": "https://doi.org/10.1016/j.injury.2026.113823",
+   "cites": null
+  },
+  {
+   "id": "B9",
+   "cat": "B",
+   "title": "Comparison of the shetty test and ottawa ankle rules for foot and ankle fractures in the emergency department: a prospective validation study.",
+   "cite": "Gumustas et al., Eur J Trauma Emerg Surg, 2026.",
+   "design": "Prospektive diagnostische Studie, n = 100; Evidenzlevel II; klinische Relevanz 3/5.",
+   "ma": null,
+   "pmid": "42789051",
+   "link": "https://doi.org/10.1007/s00068-026-03337-8",
+   "cites": null
+  },
+  {
+   "id": "B10",
    "cat": "B",
    "title": "Impact of preoperative osteoporosis on short- and long-term complications following ankle ORIF: A multi-institutional propensity-matched analysis.",
    "cite": "Horani et al., Foot Ankle Surg, 2026.",
@@ -152,72 +229,6 @@
    "ma": null,
    "pmid": "42869684",
    "link": "https://doi.org/10.1016/j.fas.2026.10.004",
-   "cites": null
-  },
-  {
-   "id": "B4",
-   "cat": "B",
-   "title": "Outcomes of AO/OTA 43C Pilon Fractures Treated With Open Reduction Internal Fixation or Tibiotalocalcaneal Nailing.",
-   "cite": "Litten et al., Foot Ankle Int, 2026.",
-   "design": "Retrospektive Kohorte, n = 436 (140 gematcht); Evidenzlevel III; klinische Relevanz 3/5.",
-   "ma": null,
-   "pmid": "42747020",
-   "link": "https://doi.org/10.1177/10711007261481165",
-   "cites": null
-  },
-  {
-   "id": "B5",
-   "cat": "B",
-   "title": "Complications after Operative Repair of Acute Insertional vs Mid-substance Achilles Tendon Ruptures: A Retrospective Cohort Study.",
-   "cite": "Schacht et al., Foot Ankle Int, 2026.",
-   "design": "Retrospektive Kohorte, n = 356; Evidenzlevel III; klinische Relevanz 3/5.",
-   "ma": null,
-   "pmid": "43109745",
-   "link": "https://doi.org/10.1177/10711007261506295",
-   "cites": null
-  },
-  {
-   "id": "B6",
-   "cat": "B",
-   "title": "General Anesthesia vs Monitored Anesthesia Care With Local Anesthetic Infiltration (MAC-VL) for Ankle Fracture Open Reduction and Internal Fixation: Impact on Recovery Metrics and Safety.",
-   "cite": "Kauffman et al., Foot Ankle Int, 2026.",
-   "design": "Retrospektive Kohorte, n = 160; Evidenzlevel III; klinische Relevanz 3/5.",
-   "ma": null,
-   "pmid": "42852940",
-   "link": "https://doi.org/10.1177/10711007261486017",
-   "cites": null
-  },
-  {
-   "id": "B7",
-   "cat": "B",
-   "title": "Postoperative hindfoot alignment after sinus tarsi versus extensile lateral approach for Sanders type III-IV calcaneal fractures.",
-   "cite": "Yavuz et al., Foot Ankle Surg, 2026.",
-   "design": "Retrospektive Vergleichsstudie, n = 74; Evidenzlevel III; klinische Relevanz 3/5.",
-   "ma": null,
-   "pmid": "42760182",
-   "link": "https://doi.org/10.1016/j.fas.2026.09.011",
-   "cites": null
-  },
-  {
-   "id": "B8",
-   "cat": "B",
-   "title": "Operative Treatment of Quadrimalleolar and Quadrimalleolar-Equivalent Ankle Fractures: Radiographic and Clinical Outcomes Following Component-Based Operative Fixation.",
-   "cite": "Nam et al., Foot Ankle Int, 2026.",
-   "design": "Retrospektive Fallserie, n = 36; Evidenzlevel IV; klinische Relevanz 3/5.",
-   "ma": null,
-   "pmid": "42958745",
-   "link": "https://doi.org/10.1177/10711007261496226",
-   "cites": null
-  },
-  {
-   "id": "B9",
-   "cat": "B",
-   "title": "Outcomes of Ankle Fractures in Patients With Solid Organ Transplant.",
-   "cite": "Yetter et al., Foot Ankle Int, 2026.",
-   "design": "Retrospektive Fall-Kontroll-Studie, n = 132; Evidenzlevel III; klinische Relevanz 2/5.",
-   "ma": null,
-   "pmid": "42683760",
-   "link": "https://doi.org/10.1177/10711007261473605",
    "cites": null
   },
   {
