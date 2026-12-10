@@ -17,6 +17,8 @@
  *   Kommentare      – Kommentare des Kernteams je Feld
  *   Freigaben       – Freigaben des Kernteams je Runde
  *
+ * Reihenfolge: Stimmen → bei Gleichstand Stimmen der rotierenden Stichentscheid-Gruppe (3 Mitglieder,
+ *   wechselt jedes Quartal) → dann Rang der Vorauswahl.
  * Phasen (Einstellungen → Phase): Prüfung → Abstimmung → Redaktion → Fertig
  * Der Entwurf startet aus „Paper Picks <Runde> Entwurf.json“ im Export-Ordner (legt Claude dort ab).
  * Ein täglicher Auslöser (05 Uhr) exportiert Ergebnis, Einladungsliste (privat) und Entwurfsstand.
@@ -64,7 +66,8 @@ function handle_(req) {
   const st = settings_();
   switch (req.action) {
     case 'me':
-      return { ok: true, name: m.name, role: m.role, round: st.round, deadline: st.deadlineIso, vote: vote_(m.code, st.round), phase: st.phase, need: st.need };
+      return { ok: true, name: m.name, role: m.role, round: st.round, deadline: st.deadlineIso, vote: vote_(m.code, st.round), phase: st.phase, need: st.need,
+        tiebreak: tiebreakGroup_(st.round).some(x => x.code === m.code) };
     case 'vote': {
       if (req.round !== st.round) return { ok: false, error: 'Diese Runde ist nicht mehr aktiv' };
       if (st.closed) return { ok: false, error: 'Die Abstimmung ist beendet' };
@@ -222,7 +225,25 @@ function results_(round) {
     .forEach(id => { counts[id] = (counts[id] || 0) + 1; }));
   const voted = new Set(votes.map(r => String(r[1])));
   const ms = members_();
-  return { voters: voted.size, members: ms.length, counts, open: ms.filter(m => !voted.has(m.code)).map(m => m.name) };
+  // Stichentscheid: Stimmen der rotierenden Dreiergruppe dieser Runde
+  const grp = tiebreakGroup_(round, ms), gcodes = new Set(grp.map(m => m.code));
+  const tb = {};
+  votes.filter(r => gcodes.has(String(r[1]))).forEach(r => [r[4], r[5], r[6]].join(',').split(',').map(s => s.trim()).filter(Boolean)
+    .forEach(id => { tb[id] = (tb[id] || 0) + 1; }));
+  return { voters: voted.size, members: ms.length, counts, tb, group: grp.map(m => m.name), open: ms.filter(m => !voted.has(m.code)).map(m => m.name) };
+}
+
+// Rotierende Stichentscheid-Gruppe: 3 Mitglieder je Runde, in der Reihenfolge des Blatts „Mitglieder“.
+// Ab Q1/2027 rückt die Gruppe jedes Quartal um 3 weiter – bei 8 Mitgliedern ist in 8 Quartalen jede/r genau 3× dabei.
+function tiebreakGroup_(round, ms) {
+  ms = ms || members_();
+  const m = String(round).match(/Q(\d)\/(\d{4})/);
+  if (!m || !ms.length) return [];
+  const k = Math.max(0, (Number(m[2]) - 2027) * 4 + (Number(m[1]) - 1));
+  const idx = [];
+  // Start in Q1/2027 bei Zeile 4 (die ersten drei Zeilen sind das Kernteam)
+  for (let i = 0; i < Math.min(3, ms.length); i++) idx.push((3 * k + 3 + i) % ms.length);
+  return idx.map(i => ms[i]);
 }
 
 // ---------------------------------------------------------------- Beteiligung
@@ -452,8 +473,9 @@ function exportResults() {
   const folder = st.exportFolder ? DriveApp.getFolderById(st.exportFolder) : DriveApp.getFileById(ss.getId()).getParents().next();
   const safe = st.round.replace(/[^0-9A-Za-z]+/g, '-');
   const r = results_(st.round);
-  const res = [['Runde', 'ID', 'Stimmen']].concat(Object.keys(r.counts).sort().map(id => [st.round, id, r.counts[id]]));
+  const res = [['Runde', 'ID', 'Stimmen', 'Stimmen Stichentscheid-Gruppe']].concat(Object.keys(r.counts).sort().map(id => [st.round, id, r.counts[id], r.tb[id] || 0]));
   res.push([]); res.push(['Abgestimmt', r.voters, 'von ' + r.members]); res.push(['Offen', r.open.join('; ')]);
+  res.push(['Stichentscheid-Gruppe', r.group.join('; ')]);
   writeCsv_(folder, 'Paper Picks ' + safe + ' Ergebnis.csv', res);
   writeCsv_(folder, 'Paper Picks ' + safe + ' Vorschlaege.csv', [SHEETS.Vorschlaege].concat(rows_('Vorschlaege').filter(x => String(x[2]) === st.round)));
   writeCsv_(folder, 'Paper Picks ' + safe + ' Partnergesuche.csv', [SHEETS.Partnergesuche].concat(rows_('Partnergesuche')));

@@ -119,6 +119,7 @@ details.abs summary .c{display:none}details.abs[open] summary .o{display:none}de
 <section class="view" id="v-abstimmen">
   <div id="done" class="done" role="status" hidden></div>
   <div id="closed" class="closed" hidden>Die Abstimmung ist beendet. Danke fürs Mitmachen!</div>
+  <div id="tbNote" class="tbnote" hidden>Du gehörst in dieser Runde zur <b>Stichentscheid-Gruppe</b>: Haben zwei Paper gleich viele Stimmen, geben die Stimmen von dir und zwei weiteren Mitgliedern den Ausschlag. Die Gruppe wechselt jedes Quartal, so ist jede und jeder mal dran.</div>
   <div id="notyet" class="closed" hidden>Die Abstimmung beginnt, sobald das Kernteam die Kandidaten geprüft hat. Du bekommst dann eine Einladung per Mail.</div>
   <div class="cats" role="tablist" id="cats"></div>
   <p class="catnote" id="catnote"></p>
@@ -270,6 +271,7 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 #redBody.clean .cm,#redBody.clean .edmeta{display:none!important}
 #redBody.clean .ed.chg{box-shadow:none}
 #redBody.clean .ed:hover{background:none;box-shadow:none}
+.tbnote{background:var(--panel);border-left:4px solid var(--blue);padding:10px 14px;margin:0 0 14px;font-size:15px}
 .approve{margin-top:36px;background:var(--panel);padding:18px 20px;display:grid;gap:10px}
 .approve h3{font-size:20px;color:var(--blue)}
 </style>
@@ -343,7 +345,7 @@ async function demoDraft(){
   return {ok:true, title:seed.title, phase:DEMO_PHASE, need:2, fields, comments:store.get("demoCmt",[{key:"grp:Einleitung",name:"Kernteam 3",text:"Roter Faden gefällt mir – evtl. noch die Abstimmungsbeteiligung erwähnen?",at:"10.12.2026 20:40"}]), approvals:apr, locked: apr.length>=2 || DEMO_PHASE==="Fertig"};
 }
 const demoApi = async (action, body) => {
-  if (action==="me") return {ok:true, name:DEMO_NAME, role:"Kernteam", round:DATA.meta.round, deadline:DATA.meta.deadline, vote:store.get("demoVote",null), phase:DEMO_PHASE, need:2};
+  if (action==="me") return {ok:true, name:DEMO_NAME, role:"Kernteam", round:DATA.meta.round, deadline:DATA.meta.deadline, vote:store.get("demoVote",null), phase:DEMO_PHASE, need:2, tiebreak:true};
   if (action==="checks" || action==="check") {
     let m = store.get("demoMarks", [{name:"Kernteam 2",id:"A10",mark:"raus",replacement:"A11",reason:"Mortalitätsdaten, wenig chirurgische Konsequenz"},{name:"Kernteam 3",id:"B9",mark:"raus",replacement:"",reason:"Notaufnahme-Thema"}]);
     if (action==="check") { m = m.filter(x => !(x.name===DEMO_NAME && x.id===body.id)); m.push({name:DEMO_NAME,id:body.id,mark:body.mark,replacement:body.replacement||"",reason:body.reason||""}); store.set("demoMarks", m); }
@@ -355,7 +357,7 @@ const demoApi = async (action, body) => {
   if (action==="approve") { let a=store.get("demoApr",[{name:"Kernteam 2",at:"10.12.2026 20:15"}]).filter(x=>x.name!==DEMO_NAME); if (body.on) a.push({name:DEMO_NAME,at:now()}); store.set("demoApr",a); return demoDraft(); }
   if (action==="vote") { store.set("demoVote", body.ids); return {ok:true}; }
   if (action==="paper" || action==="partner") return {ok:true};
-  if (action==="results") { const v=store.get("demoVote",[])||[]; const counts={...SAMPLE}; v.forEach(id=>counts[id]=(counts[id]||0)+1); return {ok:true, voters:6+(v.length?1:0), members:DATA.meta.members, counts, open:["2 Mitglieder (Beispiel)"], participation:DEMO_PART.map(([name,role,voted,of,missedLast2],i)=>({name,role,voted,of,missedLast2,current:i!==4&&i!==6}))}; }
+  if (action==="results") { const v=store.get("demoVote",[])||[]; const counts={...SAMPLE}; v.forEach(id=>counts[id]=(counts[id]||0)+1); const tb={}; ["A1","A3","B2","B5","C1","C4"].forEach(id=>tb[id]=1); v.forEach(id=>tb[id]=(tb[id]||0)+1); return {ok:true, voters:6+(v.length?1:0), members:DATA.meta.members, counts, tb, group:["Du (Vorschau)","Kernteam 2","Mitglied 4"], open:["2 Mitglieder (Beispiel)"], participation:DEMO_PART.map(([name,role,voted,of,missedLast2],i)=>({name,role,voted,of,missedLast2,current:i!==4&&i!==6}))}; }
 };
 // ---------- echtes Backend: Google Apps Script ----------
 async function api(action, body={}){
@@ -440,14 +442,20 @@ async function renderResults(){
   try {
     const r = await api("results");
     $("turn").textContent = `${r.voters} von ${r.members}`;
-    $("openList").textContent = r.open && r.open.length ? "Noch offen: " + r.open.join(", ") : "";
+    $("openList").textContent = (r.open && r.open.length ? "Noch offen: " + r.open.join(", ") + " · " : "") + (r.group && r.group.length ? "Stichentscheid-Gruppe dieser Runde: " + r.group.join(", ") : "");
     $("rgrid").innerHTML = Object.entries(CATS).map(([k,c]) => {
-      const rows = P.filter(p=>p.cat===k).map(p => ({p, v:r.counts[p.id]||0, rel:parse(p).rel}));
-      rows.sort((a,b)=>b.v-a.v || b.rel-a.rel);
-      const cut = rows[NEED-1]?.v, max = Math.max(1,...rows.map(x=>x.v));
+      const tb = r.tb || {};
+      const rows = P.filter(p=>p.cat===k).map((p,rank) => ({p, v:r.counts[p.id]||0, t:tb[p.id]||0, rank}));
+      // Reihenfolge: Stimmen → Stimmen der Stichentscheid-Gruppe → Rang der Vorauswahl
+      rows.sort((a,b)=>b.v-a.v || b.t-a.t || a.rank-b.rank);
+      const max = Math.max(1,...rows.map(x=>x.v));
+      // Hinweis nur für die Paper, deren Gleichstand über Platz 4 entscheidet
+      const cutV = rows[NEED-1] ? rows[NEED-1].v : null, straddle = rows[NEED] && rows[NEED].v===cutV;
+      const grpT = rows.filter(x=>x.v===cutV).map(x=>x.t);
+      const why = x => !straddle || x.v!==cutV ? "" : grpT.filter(t=>t===x.t).length>1 ? "Gleichstand – Rang der Vorauswahl" : `Gleichstand – Stichentscheid (${x.t} ${x.t===1?"Stimme":"Stimmen"} der Gruppe)`;
       return `<div class="rcol"><h3>${esc(c.name)}</h3>${rows.map((x,i)=>{
-        const tie = rows[NEED] && rows[NEED].v===cut && x.v===cut;
-        return `<div class="bar ${i<NEED?"top":""}"><span class="k">${esc(x.p.id)}</span><span class="h" title="${esc(x.p.title)}">${esc(x.p.title)}</span><span class="v">${x.v}</span><span class="track"><i style="width:${(x.v/max*100).toFixed(0)}%"></i></span>${tie?'<span class="tie">Gleichstand um Platz 4</span>':""}</div>`;
+        const w = why(x);
+        return `<div class="bar ${i<NEED?"top":""}"><span class="k">${esc(x.p.id)}</span><span class="h" title="${esc(x.p.title)}">${esc(x.p.title)}</span><span class="v">${x.v}</span><span class="track"><i style="width:${(x.v/max*100).toFixed(0)}%"></i></span>${w?`<span class="tie">${esc(w)}</span>`:""}</div>`;
       }).join("")}</div>`;
     }).join("");
     const part = (r.participation||[]).slice().sort((a,b)=>(a.voted/(a.of||1))-(b.voted/(b.of||1)) || a.name.localeCompare(b.name));
@@ -719,6 +727,7 @@ $("apprBtn").addEventListener("click", async () => {
   if (phase === "Redaktion" || phase === "Fertig") closed = true;
   $("closed").hidden = !closed || notyet;
   $("notyet").hidden = !notyet;
+  $("tbNote").hidden = !(me.tiebreak && phase === "Abstimmung" && !closed);
   { const vs = viewsFor(); $("navChk").hidden = !vs.includes("pruefung"); $("navRed").hidden = !vs.includes("redaktion"); $("navVote").hidden = !vs.includes("abstimmen"); }
   $("who").innerHTML = `Angemeldet: <b>${esc(me.name)}</b>`;
   $("navRes").hidden = !viewsFor().includes("ergebnisse");
