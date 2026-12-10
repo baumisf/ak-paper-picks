@@ -233,23 +233,43 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 .others{grid-column:2;font-size:13px;color:var(--mute);margin-top:6px}
 .others b{color:var(--ink)}
 .wlh{font-size:20px;color:var(--blue);margin:34px 0 4px}
-.grp{margin-top:28px;border-top:2px solid var(--blue);padding-top:10px}
-.grp h3{font-size:19px;color:var(--blue);margin-bottom:6px}
-.grp h3 a{font-size:14px;font-weight:600;margin-left:8px}
-.fld{display:grid;gap:4px;margin:12px 0}
-.fld label{font-weight:600;font-size:15px}
-.fld textarea{border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px;width:100%;resize:vertical;line-height:1.5}
-.fld textarea:disabled{opacity:.8}
-.fmeta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
-.fmeta .warn{color:light-dark(#b00020,#ff8a8a);font-weight:600}
-.fmeta .ok{color:var(--blue);font-weight:600}
-.conf{border:2px solid light-dark(#b00020,#ff8a8a);padding:10px 12px;font-size:14px;display:grid;gap:8px}
-.conf div{white-space:pre-wrap;background:var(--panel);padding:8px}
-.conf button{justify-self:start}
-.cmts{font-size:14px;margin-top:6px}
-.cmt{padding:6px 0;border-bottom:1px dashed var(--line)}.cmt b{font-weight:600}.cmt span{color:var(--mute);font-size:12px;margin-left:6px}
-.cadd{display:flex;gap:8px;margin-top:6px}.cadd input{flex:1;border:1px solid var(--line);background:var(--card);padding:8px 10px;font-size:14px}
-.cadd button{min-height:38px;padding:6px 14px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:600;cursor:pointer}
+.cleanv{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:4px 0 14px;cursor:pointer}
+.nl{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 24px light-dark(rgba(15,29,46,.08),rgba(0,0,0,.4))}
+.nlhead{background:#0055a9;color:#fff;padding:18px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.nlhead b{font-size:18px;letter-spacing:.02em}.nlis{color:#d6e2f3}
+.nlbody{padding:8px 28px 28px}
+.nls{padding:18px 0;border-bottom:1px solid var(--line)}.nls:last-child{border-bottom:0}
+.nlh{font-size:22px;color:var(--blue);margin:0 0 8px}
+.nlsub{color:var(--mute);font-size:15px;margin:0 0 6px}
+.nlc{font-size:17px;color:var(--ink);margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--blue2)}
+.nlpap{padding:12px 0 6px}
+.nlt{font-size:18px;font-weight:700;margin:0;line-height:1.3}
+.nlcite{font-size:14px;color:var(--mute);margin:2px 0 6px}
+.nlpap dl{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:4px 12px;margin:0;font-size:15.5px}
+.nlpap dt{font-weight:700;color:var(--blue)}.nlpap dd{margin:0}
+@media(max-width:600px){.nlpap dl{grid-template-columns:minmax(0,1fr)}.nlpap dd{margin-bottom:6px}.nlbody{padding:4px 16px 20px}.nlhead{padding:14px 16px}}
+.nlp{white-space:pre-wrap;line-height:1.6}
+.edw{display:block;position:relative}
+dd .edw{display:inline}
+.ed{outline:none;border-radius:3px;transition:background .15s;cursor:text;min-height:1.4em}
+.ed:empty::before{content:attr(data-ph);color:var(--mute);font-style:italic}
+#redBody:not(.ro) .ed:hover{background:light-dark(#eef3fa,#16283f);box-shadow:0 0 0 3px light-dark(#eef3fa,#16283f)}
+#redBody:not(.ro) .ed:focus{background:light-dark(#fffbe6,#2a2a14);box-shadow:0 0 0 2px var(--blue)}
+.ed.chg{box-shadow:-6px 0 0 -3px var(--blue2)}
+.edmeta{display:none;font-size:12.5px;color:var(--mute);gap:2px 12px;flex-wrap:wrap;margin:4px 0 2px;font-weight:400;font-style:normal}
+.edw:focus-within>.edmeta,.edw.show>.edmeta{display:flex}
+dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
+.edmeta .warn{color:light-dark(#b00020,#ff8a8a);font-weight:600}.edmeta .ok{color:var(--blue);font-weight:600}
+.conf{border:2px solid light-dark(#b00020,#ff8a8a);padding:10px 12px;font-size:14px;display:grid;gap:8px;margin-top:6px}
+.cq{display:block;white-space:pre-wrap;background:var(--panel);padding:8px}
+.cm{font-size:13.5px;margin-top:8px;color:var(--mute)}
+.cm summary{cursor:pointer;color:var(--blue);font-weight:600;width:max-content}
+.cmt{padding:6px 0;border-bottom:1px dashed var(--line);color:var(--ink)}.cmt b{font-weight:600}.cmt span{color:var(--mute);font-size:12px;margin-left:6px}
+.cadd{display:flex;gap:8px;margin-top:6px}.cadd input{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;font-size:16px}
+.cadd button{min-height:40px;padding:6px 14px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:600;cursor:pointer}
+#redBody.clean .cm,#redBody.clean .edmeta{display:none!important}
+#redBody.clean .ed.chg{box-shadow:none}
+#redBody.clean .ed:hover{background:none;box-shadow:none}
 .approve{margin-top:36px;background:var(--panel);padding:18px 20px;display:grid;gap:10px}
 .approve h3{font-size:20px;color:var(--blue)}
 </style>
@@ -266,7 +286,8 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 <section class="view" id="v-redaktion">
   <div class="res-head"><h2 id="redTitle">Newsletter-Entwurf</h2><div class="turn" id="redState"></div></div>
   <div id="redBanner" class="closed" hidden></div>
-  <p class="lead">Ihr bearbeitet den Entwurf direkt hier. Jedes Feld wird beim Verlassen automatisch gespeichert; die Seite zeigt alle 45 Sekunden die Änderungen der anderen. Jede Änderung setzt bereits erteilte Freigaben zurück.</p>
+  <p class="lead">So sieht der Newsletter aus. Zum Ändern einfach in einen Text klicken und lostippen – beim Klick daneben wird automatisch gespeichert. Die Seite zeigt alle 45 Sekunden die Änderungen der anderen; geänderte Texte sind links markiert. Jede Änderung setzt bereits erteilte Freigaben zurück.</p>
+  <label class="cleanv"><input type="checkbox" id="cleanView"> Ansicht ohne Bearbeitungshinweise</label>
   <div id="redBody"><p style="color:var(--mute)">Lade …</p></div>
   <div class="approve">
     <h3>Freigabe</h3>
@@ -467,41 +488,65 @@ function renderChecks(){
   $("wlList").innerHTML = wl.length ? wl.map(w => `<article class="chkrow"><div class="pid">${esc(w.id.slice(1))}</div><div><h3 lang="en" style="font-size:17px;font-weight:700;margin-bottom:4px">${esc(w.title)}</h3><div class="cite">${esc(w.cite)}</div><div class="chips">${chips(w)}</div>${absHtml(w)}<a class="full" href="${esc(safeUrl(w.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a></div></article>`).join("") : `<p class="catnote">Keine Warteliste für diese Kategorie.</p>`;
 }
 
-// ---------- Redaktion (Kernteam) ----------
+// ---------- Redaktion (Kernteam): Newsletter-Ansicht, Texte direkt anklicken ----------
 const words = t => (String(t||"").trim().match(/\S+/g)||[]).length;
 const limitOf = f => /titel$/.test(f.key) ? 10 : /\.(methodik|findings|neu|relevanz)$/.test(f.key) ? 25 : 0;
+const ORDER = ["intro","news","studien","picks","schluss"];
+const SEC = {intro:"", news:"News aus dem Arbeitskreis", studien:"Studiengesuche", picks:"AK Wissenschaft Paper Picks", schluss:""};
+const CATN = {A:"Orthopädie", B:"Traumatologie", C:"Meistzitiert 2025"};
+const LINE = [["methodik","Methodik"],["findings","Key Findings"],["neu","Was ist neu"],["relevanz","Relevanz für den Alltag"]];
+const PHOLD = {intro:"Einleitung schreiben …", news:"Neuigkeiten aus dem Arbeitskreis schreiben …", studien:"Studiengesuche eintragen …", schluss:"Schlusssatz schreiben …"};
+const multi = k => ["intro","news","studien","schluss"].includes(k);
+let roDraft = false;
+const edText = el => el.innerText.replace(/ /g," ").replace(/\n+$/,"");
 async function loadDraft(quiet){
   try { DRAFT = await api("draft"); } catch(e) { if (!quiet) $("redBody").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   renderDraft(quiet);
 }
-function fieldMeta(f){
-  const lim = limitOf(f), w = words(f.text);
-  return `${f.by?`zuletzt geändert von <b>${esc(f.by)}</b> · ${esc(f.at)}`:"Vorschlag von Claude"}${lim?` · <span class="${w>lim?"warn":""}">${w}/${lim} Wörter</span>`:""}`;
+function fieldMeta(f, text){
+  const t = text ?? f.text, lim = limitOf(f), w = words(t);
+  return `<span>${esc(f.label)}</span><span>${f.by?`zuletzt geändert von <b>${esc(f.by)}</b> · ${esc(f.at)}`:"Vorschlag von Claude"}</span>${lim?`<span class="${w>lim?"warn":""}">${w}/${lim} Wörter</span>`:""}`;
+}
+function ed(f, tag, cls){
+  const cn = ["ed", cls||"", f.by?"chg":""].join(" ").trim();
+  return `<span class="edw" data-for="${esc(f.key)}"><${tag} class="${cn}" data-key="${esc(f.key)}" data-version="${f.version}" data-ph="${esc(PHOLD[f.key]||"Text eingeben …")}" role="textbox" aria-label="${esc(f.label)}" ${multi(f.key)?'aria-multiline="true"':""} ${roDraft?"":'contenteditable="true" spellcheck="true"'}>${esc(f.text)}</${tag}><span class="edmeta">${fieldMeta(f)}</span><span class="fconf"></span></span>`;
+}
+function cmts(g){
+  const cm = DRAFT.comments.filter(c => c.key==="grp:"+g);
+  return `<details class="cm" ${cm.length?"":""}><summary>${cm.length?`Kommentare (${cm.length})`:"Kommentieren"}</summary>
+    ${cm.map(c=>`<div class="cmt"><b>${esc(c.name)}:</b> ${esc(c.text)}<span>${esc(c.at)}</span></div>`).join("")}
+    <div class="cadd"><input type="text" placeholder="Kommentar zu diesem Abschnitt" data-g="${esc(g)}"><button type="button" data-g="${esc(g)}">Senden</button></div></details>`;
 }
 function renderDraft(quiet){
-  const d = DRAFT, ro = d.locked || phase !== "Redaktion";
-  $("redTitle").textContent = d.title || "Newsletter-Entwurf";
+  const d = DRAFT; roDraft = d.locked || phase !== "Redaktion";
+  $("redTitle").textContent = "Newsletter-Entwurf";
   $("redState").textContent = d.locked ? "freigegeben" : `${d.approvals.length} von ${d.need} Freigaben`;
-  $("redBanner").hidden = !ro;
+  $("redBanner").hidden = !roDraft;
   $("redBanner").textContent = d.locked ? "Freigegeben – die Bearbeitung ist gesperrt. Claude erstellt jetzt die Endfassung." : "Der Entwurf ist noch nicht zur Bearbeitung freigeschaltet.";
   if (quiet && document.activeElement && document.activeElement.closest && document.activeElement.closest("#redBody")) {
-    // während jemand tippt, nur fremde Änderungen an anderen Feldern einspielen
-    d.fields.forEach(f => { const ta = document.querySelector(`textarea[data-key="${CSS.escape(f.key)}"]`); if (ta && ta!==document.activeElement && ta.dataset.dirty!=="1" && ta.value!==f.text) { ta.value=f.text; ta.dataset.version=f.version; ta.closest(".fld").querySelector(".fmeta").innerHTML=fieldMeta(f); } });
+    d.fields.forEach(f => { const el = document.querySelector(`#redBody .ed[data-key="${CSS.escape(f.key)}"]`);
+      if (el && el!==document.activeElement && el.dataset.dirty!=="1" && edText(el)!==f.text) { el.textContent=f.text; el.dataset.version=f.version; el.classList.toggle("chg", !!f.by); el.parentElement.querySelector(".edmeta").innerHTML=fieldMeta(f); } });
     renderApprove(); return;
   }
-  const groups = [];
-  d.fields.forEach(f => { let g = groups.find(x=>x.name===f.group); if(!g){g={name:f.group,fields:[]};groups.push(g);} g.fields.push(f); });
-  $("redBody").innerHTML = groups.map(g => {
-    const link = (g.fields.find(f=>f.link)||{}).link;
-    const cm = d.comments.filter(c => c.key==="grp:"+g.name);
-    return `<div class="grp"><h3>${esc(g.name)}${link?`<a href="${esc(safeUrl(link))}" target="_blank" rel="noopener">Paper öffnen ↗</a>`:""}</h3>
-      ${g.fields.map(f => `<div class="fld"><label for="f_${esc(f.key)}">${esc(f.label)}</label>
-        <textarea id="f_${esc(f.key)}" data-key="${esc(f.key)}" data-version="${f.version}" rows="${f.rows||3}" ${ro?"disabled":""}>${esc(f.text)}</textarea>
-        <div class="fmeta">${fieldMeta(f)}</div><div class="fconf"></div></div>`).join("")}
-      <div class="cmts">${cm.map(c=>`<div class="cmt"><b>${esc(c.name)}:</b> ${esc(c.text)}<span>${esc(c.at)}</span></div>`).join("")}
-        <div class="cadd"><input type="text" placeholder="Kommentar zu diesem Abschnitt" data-g="${esc(g.name)}"><button type="button" data-g="${esc(g.name)}">Kommentieren</button></div></div>
-    </div>`;
-  }).join("");
+  const by = k => d.fields.find(f => f.key===k);
+  const papers = [];
+  d.fields.forEach(f => { const m = f.key.match(/^([ABC]\d+)\.(\w+)$/); if (!m) return; let p = papers.find(x=>x.id===m[1]); if (!p) { p = {id:m[1], group:f.group, link:f.link||"", f:{}}; papers.push(p); } if (f.link) p.link=f.link; p.f[m[2]] = f; });
+  const sec = (key, inner, g) => `<section class="nls" data-sec="${key}">${SEC[key]?`<h2 class="nlh">${esc(SEC[key])}</h2>`:""}${inner}${g?cmts(g):""}</section>`;
+  const parts = {
+    intro: by("intro") ? sec("intro", ed(by("intro"),"div","nlp"), by("intro").group) : "",
+    news: by("news") ? sec("news", ed(by("news"),"div","nlp"), by("news").group) : "",
+    studien: by("studien") ? sec("studien", ed(by("studien"),"div","nlp"), by("studien").group) : "",
+    picks: papers.length ? sec("picks", `<p class="nlsub">${papers.length} Arbeiten, ausgewählt vom Arbeitskreis – je Kategorie die vier mit den meisten Stimmen.</p>` +
+      ["A","B","C"].map(c => { const ps = papers.filter(p=>p.id[0]===c); if (!ps.length) return "";
+        return `<h3 class="nlc">${CATN[c]}</h3>` + ps.map(p => `<article class="nlpap">
+          ${p.f.titel?ed(p.f.titel,"h4","nlt"):""}
+          <p class="nlcite">${esc(p.group.split(" · ").slice(1).join(" · "))}${p.link?` · <a href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Zum Paper ↗</a>`:""}</p>
+          <dl>${LINE.filter(([k])=>p.f[k]).map(([k,l])=>`<dt>${l}</dt><dd>${ed(p.f[k],"span","nll")}</dd>`).join("")}</dl>
+          ${cmts(p.group)}</article>`).join(""); }).join("")) : "",
+    schluss: by("schluss") ? sec("schluss", ed(by("schluss"),"div","nlp"), by("schluss").group) : "",
+  };
+  $("redBody").classList.toggle("ro", roDraft);
+  $("redBody").innerHTML = `<div class="nl"><header class="nlhead"><div><b>D.A.F.</b> · Arbeitskreis Wissenschaft</div><div class="nlis">Newsletter ${esc(me.round||DATA.meta.round||"")}</div></header><div class="nlbody">${ORDER.map(k=>parts[k]).join("")}</div></div>`;
   renderApprove();
 }
 function renderApprove(){
@@ -510,24 +555,26 @@ function renderApprove(){
   $("apprBtn").textContent = mine ? "Freigabe zurückziehen" : "Entwurf freigeben";
   $("apprBtn").disabled = phase !== "Redaktion" || (d.locked && !mine);
 }
-async function saveField(ta, force){
-  const key = ta.dataset.key, f = DRAFT.fields.find(x=>x.key===key);
-  if (!force && ta.value === f.text) { ta.dataset.dirty=""; return; }
-  const meta = ta.closest(".fld").querySelector(".fmeta"), conf = ta.closest(".fld").querySelector(".fconf");
-  meta.innerHTML = "Speichere …";
+async function saveField(el, force){
+  const key = el.dataset.key, f = DRAFT.fields.find(x=>x.key===key), w = el.closest(".edw");
+  const text = edText(el);
+  if (!force && text === f.text) { el.dataset.dirty=""; return; }
+  const meta = w.querySelector(".edmeta"), conf = w.querySelector(".fconf");
+  w.classList.add("show"); meta.innerHTML = "<span>Speichere …</span>";
   try {
-    const r = await api("save", {key, text: ta.value, version: Number(ta.dataset.version)});
-    Object.assign(f, {text: ta.value, version: r.version, by: r.by, at: r.at});
-    ta.dataset.version = r.version; ta.dataset.dirty = ""; conf.innerHTML = "";
-    meta.innerHTML = fieldMeta(f) + ' · <span class="ok">gespeichert</span>';
-    if (r.approvalsReset) { DRAFT.approvals = []; renderApprove(); $("apprMsg").textContent = "Die bisherigen Freigaben wurden durch die Änderung zurückgesetzt."; }
+    const r = await api("save", {key, text, version: Number(el.dataset.version)});
+    Object.assign(f, {text, version: r.version, by: r.by, at: r.at});
+    el.dataset.version = r.version; el.dataset.dirty = ""; el.classList.add("chg"); conf.innerHTML = "";
+    meta.innerHTML = fieldMeta(f) + '<span class="ok">gespeichert</span>';
+    setTimeout(() => { if (!w.contains(document.activeElement)) w.classList.remove("show"); }, 2500);
+    if (r.approvalsReset) { DRAFT.approvals = []; renderApprove(); $("redState").textContent = `0 von ${DRAFT.need} Freigaben`; $("apprMsg").textContent = "Die bisherigen Freigaben wurden durch die Änderung zurückgesetzt."; }
   } catch(e) {
     if (e.data && e.data.conflict) {
       const cur = e.data.current || {};
-      conf.innerHTML = `<div class="conf">Dieses Feld wurde inzwischen${cur.by?" von <b>"+esc(cur.by)+"</b>":""} geändert:<div>${esc(cur.text||"")}</div>
-        <button class="sbtn" type="button" data-act="mine">Meine Fassung trotzdem speichern</button><button class="sbtn" type="button" data-act="theirs">Andere Fassung übernehmen</button></div>`;
-      conf.querySelector('[data-act=mine]').onclick = async () => { ta.dataset.version = cur.version ?? ta.dataset.version; await saveField(ta, true); };
-      conf.querySelector('[data-act=theirs]').onclick = () => { ta.value = cur.text||""; ta.dataset.version = cur.version; ta.dataset.dirty=""; Object.assign(f, cur); conf.innerHTML=""; meta.innerHTML = fieldMeta(f); };
+      conf.innerHTML = `<span class="conf">Dieser Text wurde inzwischen${cur.by?" von <b>"+esc(cur.by)+"</b>":""} geändert:<span class="cq">${esc(cur.text||"")}</span>
+        <span><button class="sbtn" type="button" data-act="mine">Meine Fassung trotzdem speichern</button> <button class="sbtn" type="button" data-act="theirs">Andere Fassung übernehmen</button></span></span>`;
+      conf.querySelector('[data-act=mine]').onclick = async () => { if (cur.version!=null) el.dataset.version = cur.version; await saveField(el, true); };
+      conf.querySelector('[data-act=theirs]').onclick = () => { el.textContent = cur.text||""; el.dataset.version = cur.version; el.dataset.dirty=""; Object.assign(f, cur); conf.innerHTML=""; meta.innerHTML = fieldMeta(f); };
       meta.innerHTML = fieldMeta(f);
     } else meta.innerHTML = `<span class="warn">Nicht gespeichert: ${esc(e.message)}</span>`;
   }
@@ -615,16 +662,26 @@ $("chkList").addEventListener("click", async e => {
   try { const r = await api("check", {id: row.dataset.id, mark: out?"raus":"", reason: why, replacement: row.querySelector(".cRep").value}); MARKS = r.marks||MARKS; renderChecks(); }
   catch(err) { msg.innerHTML = `<span class="err">${esc(err.message)}</span>`; b.disabled = false; }
 });
-$("redBody").addEventListener("input", e => { if (e.target.matches("textarea")) { e.target.dataset.dirty = "1"; const f = DRAFT.fields.find(x=>x.key===e.target.dataset.key); const meta = e.target.closest(".fld").querySelector(".fmeta"); meta.innerHTML = fieldMeta({...f, text:e.target.value}) + " · nicht gespeichert"; } });
-$("redBody").addEventListener("focusout", e => { if (e.target.matches("textarea") && e.target.dataset.dirty==="1") saveField(e.target); });
+$("redBody").addEventListener("input", e => { const el = e.target.closest(".ed"); if (!el) return; el.dataset.dirty = "1"; const f = DRAFT.fields.find(x=>x.key===el.dataset.key); el.parentElement.querySelector(".edmeta").innerHTML = fieldMeta(f, edText(el)) + "<span>nicht gespeichert</span>"; });
+$("redBody").addEventListener("focusout", e => { const el = e.target.closest && e.target.closest(".ed"); if (el && el.dataset.dirty==="1") saveField(el); });
+$("redBody").addEventListener("keydown", e => {
+  const el = e.target.closest && e.target.closest(".ed"); if (!el) return;
+  if (e.key==="Escape") { el.blur(); return; }
+  if (e.key==="Enter" && !multi(el.dataset.key)) { e.preventDefault(); el.blur(); return; }
+  if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); document.execCommand("insertLineBreak"); }
+});
+$("redBody").addEventListener("paste", e => { const el = e.target.closest && e.target.closest(".ed"); if (!el) return; e.preventDefault(); const t = (e.clipboardData||window.clipboardData).getData("text/plain"); document.execCommand("insertText", false, multi(el.dataset.key) ? t : t.replace(/\s*\n\s*/g," ")); });
+$("redBody").addEventListener("drop", e => { if (e.target.closest && e.target.closest(".ed")) e.preventDefault(); });
 $("redBody").addEventListener("click", async e => {
   const b = e.target.closest(".cadd button"); if (!b) return;
   const inp = b.parentElement.querySelector("input"); if (!inp.value.trim()) return;
   b.disabled = true;
-  try { DRAFT = await api("comment", {key: "grp:"+b.dataset.g, text: inp.value.trim()}); renderDraft(); } catch(err) { b.disabled=false; alert(err.message); }
+  try { DRAFT = await api("comment", {key: "grp:"+b.dataset.g, text: inp.value.trim()}); renderDraft(); const d = document.querySelector(`#redBody .cadd input[data-g="${CSS.escape(b.dataset.g)}"]`); if (d) d.closest("details").open = true; } catch(err) { b.disabled=false; $("apprMsg").innerHTML = `<span class="err">${esc(err.message)}</span>`; }
 });
+$("redBody").addEventListener("keydown", e => { if (e.key==="Enter" && e.target.matches(".cadd input")) { e.preventDefault(); e.target.parentElement.querySelector("button").click(); } });
+$("cleanView").addEventListener("change", e => $("redBody").classList.toggle("clean", e.target.checked));
 $("apprBtn").addEventListener("click", async () => {
-  const dirty = document.querySelector('#redBody textarea[data-dirty="1"]');
+  const dirty = document.querySelector('#redBody .ed[data-dirty="1"]');
   if (dirty) await saveField(dirty);
   const mine = DRAFT.approvals.some(a => a.name===me.name);
   $("apprBtn").disabled = true; $("apprMsg").textContent = "";

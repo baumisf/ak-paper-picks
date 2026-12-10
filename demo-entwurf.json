@@ -9,6 +9,20 @@
    "text": "Liebe Kolleginnen und Kollegen, in dieser ersten Ausgabe stellt der Arbeitskreis Wissenschaft zwölf Arbeiten vor, die das AK per Abstimmung ausgewählt hat. Ein roter Faden ist die frühe Belastung nach operativer Versorgung."
   },
   {
+   "key": "news",
+   "group": "News aus dem AK",
+   "label": "News aus dem Arbeitskreis",
+   "rows": 5,
+   "text": ""
+  },
+  {
+   "key": "studien",
+   "group": "Studiengesuche",
+   "label": "Studiengesuche (aus der Seite und vom Sekretariat)",
+   "rows": 4,
+   "text": "Derzeit keine Gesuche eingegangen."
+  },
+  {
    "key": "A1.titel",
    "group": "Orthopädie · Malliaras et al., BMJ, 2026",
    "label": "Kurztitel (max. 10 Wörter)",
@@ -439,20 +453,6 @@
    "label": "Relevanz für den Alltag",
    "rows": 2,
    "text": "Beispieltext – was das für die Praxis bedeutet."
-  },
-  {
-   "key": "studien",
-   "group": "Studiengesuche",
-   "label": "Studiengesuche (aus der Seite und vom Sekretariat)",
-   "rows": 4,
-   "text": "Derzeit keine Gesuche eingegangen."
-  },
-  {
-   "key": "news",
-   "group": "News aus dem AK",
-   "label": "News aus dem Arbeitskreis",
-   "rows": 5,
-   "text": ""
   },
   {
    "key": "schluss",
