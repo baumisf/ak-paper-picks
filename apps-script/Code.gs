@@ -17,8 +17,8 @@
  *   Kommentare      – Kommentare des Kernteams je Feld
  *   Freigaben       – Freigaben des Kernteams je Runde
  *
- * Reihenfolge: Stimmen → bei Gleichstand Stimmen der rotierenden Stichentscheid-Gruppe (3 Mitglieder,
- *   wechselt jedes Quartal) → dann Rang der Vorauswahl.
+ * Reihenfolge: Stimmen → bei Gleichstand Stimmen der Stichentscheid-Gruppe (3 Mitglieder je Quartal,
+ *   Plan im Blatt „Stichentscheid“) → dann Rang der Vorauswahl.
  * Phasen (Einstellungen → Phase): Prüfung → Abstimmung → Redaktion → Fertig
  * Der Entwurf startet aus „Paper Picks <Runde> Entwurf.json“ im Export-Ordner (legt Claude dort ab).
  * Ein täglicher Auslöser (05 Uhr) exportiert Ergebnis, Einladungsliste (privat) und Entwurfsstand.
@@ -37,8 +37,18 @@ const SHEETS = {
   Pruefung: ['Zeitstempel', 'Code', 'Name', 'Runde', 'ID', 'Markierung', 'Ersatz', 'Grund'],
   Redaktion: ['Runde', 'Feld', 'Text', 'Version', 'Geändert von', 'Geändert am'],
   Kommentare: ['Zeitstempel', 'Runde', 'Feld', 'Name', 'Text'],
-  Freigaben: ['Zeitstempel', 'Runde', 'Code', 'Name']
+  Freigaben: ['Zeitstempel', 'Runde', 'Code', 'Name'],
+  Stichentscheid: ['Runde', 'Mitglied 1', 'Mitglied 2', 'Mitglied 3']
 };
+// Jahresplan Stichentscheid-Gruppe (Vorschlag 10.12.2026): Kernteam je 2×, Hans und Sabine je 1×,
+// Natalia und Christian je 2× → 6 eher Trauma / 6 eher Ortho; jede Gruppe gemischt. Gilt jedes Jahr wieder,
+// solange im Blatt „Stichentscheid“ für ein Quartal nichts Neueres steht.
+const TB_PLAN = [
+  ['Q1/2027', 'Sebastian', 'Natalia', 'Christian'],
+  ['Q2/2027', 'Sarah', 'Alex', 'Hans'],
+  ['Q3/2027', 'Alex', 'Natalia', 'Sabine'],
+  ['Q4/2027', 'Sebastian', 'Sarah', 'Christian']
+];
 const PHASES = ['Prüfung', 'Abstimmung', 'Redaktion', 'Fertig'];
 const NEED = 4;
 
@@ -233,17 +243,25 @@ function results_(round) {
   return { voters: voted.size, members: ms.length, counts, tb, group: grp.map(m => m.name), open: ms.filter(m => !voted.has(m.code)).map(m => m.name) };
 }
 
-// Rotierende Stichentscheid-Gruppe: 3 Mitglieder je Runde, in der Reihenfolge des Blatts „Mitglieder“.
-// Ab Q1/2027 rückt die Gruppe jedes Quartal um 3 weiter – bei 8 Mitgliedern ist in 8 Quartalen jede/r genau 3× dabei.
+// Stichentscheid-Gruppe: 3 Mitglieder je Runde laut Blatt „Stichentscheid“ (Runde | Mitglied 1–3).
+// Fehlt die Runde, gilt die neueste Zeile desselben Quartals (Q1–Q4) – der Jahresplan wiederholt sich.
+// Namen dürfen abgekürzt sein (Vorname reicht), sie werden mit dem Blatt „Mitglieder“ abgeglichen.
 function tiebreakGroup_(round, ms) {
   ms = ms || members_();
-  const m = String(round).match(/Q(\d)\/(\d{4})/);
-  if (!m || !ms.length) return [];
-  const k = Math.max(0, (Number(m[2]) - 2027) * 4 + (Number(m[1]) - 1));
-  const idx = [];
-  // Start in Q1/2027 bei Zeile 4 (die ersten drei Zeilen sind das Kernteam)
-  for (let i = 0; i < Math.min(3, ms.length); i++) idx.push((3 * k + 3 + i) % ms.length);
-  return idx.map(i => ms[i]);
+  const q = String(round).match(/Q(\d)\/(\d{4})/);
+  if (!q || !ms.length) return [];
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Stichentscheid');
+  const rows = (sh ? rows_('Stichentscheid') : TB_PLAN).filter(r => String(r[0]).trim());
+  let row = rows.find(r => String(r[0]).trim() === round);
+  if (!row) {
+    const same = rows.filter(r => String(r[0]).trim().startsWith('Q' + q[1] + '/')).sort((a, b) => roundCmp_(a[0], b[0]));
+    row = same[same.length - 1];
+  }
+  if (!row) return [];
+  const norm = s => String(s).trim().toLowerCase();
+  return row.slice(1, 4).map(n => norm(n)).filter(Boolean)
+    .map(n => ms.find(m => norm(m.name) === n) || ms.find(m => norm(m.name).startsWith(n + ' ')) || ms.find(m => norm(m.name).startsWith(n)))
+    .filter(Boolean);
 }
 
 // ---------------------------------------------------------------- Beteiligung
@@ -388,6 +406,8 @@ function setup() {
     st.appendRow(['Export-Ordner-ID', '1YJiBP0WhuLHL-O0S1-BqzBztcWEggmVG']);
     st.appendRow(['Exportiert', '']);
   }
+  const tbs = sheet_('Stichentscheid');
+  if (tbs.getLastRow() === 1) TB_PLAN.forEach(r => tbs.appendRow(r));
   const have = settings_raw_();
   if (!('Phase' in have)) st.appendRow(['Phase', 'Abstimmung']);
   if (!('Freigaben nötig' in have)) st.appendRow(['Freigaben nötig', 2]);
