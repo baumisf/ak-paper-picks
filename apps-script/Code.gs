@@ -40,11 +40,11 @@ const SHEETS = {
   Freigaben: ['Zeitstempel', 'Runde', 'Code', 'Name'],
   Stichentscheid: ['Runde', 'Mitglied 1', 'Mitglied 2', 'Mitglied 3']
 };
-// Jahresplan Stichentscheid-Gruppe (Vorschlag 10.12.2026): Kernteam je 2×, Hans und Sabine je 1×,
-// Natalia und Christian je 2× → 6 eher Trauma / 6 eher Ortho; jede Gruppe gemischt. Gilt jedes Jahr wieder,
+// Jahresplan Stichentscheid-Gruppe (festgelegt von Sebastian, 10.12.2026): Kernteam je 2×, Christian 2×,
+// Hans, Sabine, Natalia, Stefan je 1× → 7 eher Trauma / 5 eher Ortho; jede Gruppe gemischt. Gilt jedes Jahr wieder,
 // solange im Blatt „Stichentscheid“ für ein Quartal nichts Neueres steht.
 const TB_PLAN = [
-  ['Q1/2027', 'Sebastian', 'Natalia', 'Christian'],
+  ['Q1/2027', 'Sebastian', 'Stefan', 'Christian'],
   ['Q2/2027', 'Sarah', 'Alex', 'Hans'],
   ['Q3/2027', 'Alex', 'Natalia', 'Sabine'],
   ['Q4/2027', 'Sebastian', 'Sarah', 'Christian']
