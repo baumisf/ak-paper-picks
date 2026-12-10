@@ -7,7 +7,7 @@
   "notes": {
    "A": "Orthopädische Arbeiten aus dem Suchfenster, sortiert nach der Vorauswahl.",
    "B": "Mit Injury, J Orthop Trauma, Eur J Trauma Emerg Surg und Arch Orthop Trauma Surg (Stand 10.12.2026): 21 geeignete Arbeiten, darunter 3 RCTs.",
-   "C": "Meistzitierte Arbeiten aus 2025 (OpenAlex, Stand 08.12.2026)."
+   "C": "Meistzitierte Arbeiten aus 2025 in den 24 Journalen (OpenAlex, Stand 10.12.2026)."
   }
  },
  "papers": [
@@ -240,7 +240,7 @@
    "ma": null,
    "pmid": "41358886",
    "link": "https://doi.org/10.2337/dc26-s012",
-   "cites": 256
+   "cites": 258
   },
   {
    "id": "C2",
@@ -333,13 +333,13 @@
   {
    "id": "C10",
    "cat": "C",
-   "title": "Fourth-Generation Percutaneous Transverse Osteotomies for Hallux Valgus",
-   "cite": "Lam et al., Journal of Bone and Joint Surgery, 2025.",
-   "design": "Fallserie, n = 729 Füße.",
+   "title": "Post-operative infection following ankle fracture surgery: a current concepts review",
+   "cite": "Tausendfreund et al., European Journal of Trauma and Emergency Surgery, 2025.",
+   "design": "Narrative Übersichtsarbeit (Current Concepts).",
    "ma": null,
-   "pmid": "40854004",
-   "link": "https://doi.org/10.2106/jbjs.24.01326",
-   "cites": 20
+   "pmid": "40156733",
+   "link": "https://doi.org/10.1007/s00068-025-02837-3",
+   "cites": 21
   }
  ],
  "warteliste": [
@@ -566,6 +566,17 @@
   {
    "id": "C11",
    "cat": "C",
+   "title": "Fourth-Generation Percutaneous Transverse Osteotomies for Hallux Valgus",
+   "cite": "Lam et al., Journal of Bone and Joint Surgery, 2025.",
+   "design": "Fallserie, n = 729 Füße.",
+   "ma": null,
+   "pmid": "40854004",
+   "link": "https://doi.org/10.2106/jbjs.24.01326",
+   "cites": 20
+  },
+  {
+   "id": "C12",
+   "cat": "C",
    "title": "Outcomes of Transfibular Total Ankle Arthroplasty: Clinical and Radiographic Analysis of 130 Cases with Minimum 5-Year Follow-up",
    "cite": "Day et al., Journal of Bone and Joint Surgery, 2025.",
    "design": "Retrospektive Fallserie, n = 130 OSG.",
@@ -575,7 +586,7 @@
    "cites": 17
   },
   {
-   "id": "C12",
+   "id": "C13",
    "cat": "C",
    "title": "Systematic video analysis of ankle sprain injuries in elite male football (soccer): Injury mechanisms, situational patterns, biomechanics and neurocognitive errors study: A study on 140 consecutive players",
    "cite": "Buckthorpe et al., Knee Surgery Sports Traumatology Arthroscopy, 2025.",
@@ -586,7 +597,7 @@
    "cites": 17
   },
   {
-   "id": "C13",
+   "id": "C14",
    "cat": "C",
    "title": "Minimally invasive surgical techniques compared to an extensile lateral approach in the management of displaced intra-articular calcaneal fractures. A systematic review and meta-analysis of randomised controlled trials",
    "cite": "Purdie et al., Foot and Ankle Surgery, 2025.",
@@ -597,7 +608,7 @@
    "cites": 16
   },
   {
-   "id": "C14",
+   "id": "C15",
    "cat": "C",
    "title": "Open Reduction and Internal Fixation vs Primary Tibiotalocalcaneal Hindfoot Nailing for Ankle Fractures in Elderly Patients: A Systematic Review and Meta-analysis",
    "cite": "McDonald et al., Foot & Ankle International, 2025.",
@@ -605,18 +616,7 @@
    "ma": null,
    "pmid": "40219867",
    "link": "https://doi.org/10.1177/10711007251325841",
-   "cites": 15
-  },
-  {
-   "id": "C15",
-   "cat": "C",
-   "title": "Exercise parameters to consider for Achilles tendinopathy: a modified Delphi study with international experts",
-   "cite": "Demangeot et al., British Journal of Sports Medicine, 2025.",
-   "design": "Delphi-Konsensus.",
-   "ma": null,
-   "pmid": "40877027",
-   "link": "https://doi.org/10.1136/bjsports-2025-110183",
-   "cites": 15
+   "cites": 16
   }
  ]
 }
