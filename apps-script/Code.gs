@@ -479,9 +479,13 @@ function buildArchive_(st, stage) {
     const w = head.length;
     sh.getRange(1, 1, data.length, w).setValues(data.map(r => { const x = r.slice(0, w); while (x.length < w) x.push(''); return x.map(c => c == null ? '' : c); }));
     sh.getRange(1, 1, 1, w).setFontWeight('bold'); sh.setFrozenRows(1);
+    sh.autoResizeColumns(1, w);
+    for (let c = 1; c <= w; c++) if (sh.getColumnWidth(c) > 420) { sh.setColumnWidth(c, 420); sh.getRange(1, c, data.length, 1).setWrap(true); }
     return sh;
   };
   const rk = ranking_(st.round), r = rk.r;
+  // Verblindung: Solange die Abstimmung läuft, enthält das Archiv keine Stimmen (der Ordner ist geteilt).
+  const blind = st.phase === 'Abstimmung' && !st.closed;
   // Übersicht
   tab('Übersicht', ['Angabe', 'Wert'], [
     ['Runde', st.round], ['Frist', st.deadlineIso], ['Phase beim Erstellen', st.phase], ['Stand', stage === 'Fertig' ? 'Endstand (Phase Fertig)' : stage === 'Frist' ? 'nach Fristende' : 'Zwischenstand (manuell erstellt)'],
@@ -492,12 +496,13 @@ function buildArchive_(st, stage) {
   ], true);
   // Ergebnis
   const res = [];
-  ['A', 'B', 'C'].forEach(c => rk.cats[c].forEach((p, i) => res.push([CAT_NAMES[c], i + 1, i < NEED ? 'ja' : '', p.nr === 99 ? '' : p.nr, p.id, p.title, p.cite, p.link, p.v, p.t])));
+  if (blind) res.push(['Verblindet', 'Stimmen erscheinen erst nach Fristende (' + st.deadlineIso + ').']);
+  else ['A', 'B', 'C'].forEach(c => rk.cats[c].forEach((p, i) => res.push([CAT_NAMES[c], i + 1, i < NEED ? 'ja' : '', p.nr === 99 ? '' : p.nr, p.id, p.title, p.cite, p.link, p.v, p.t])));
   tab('Ergebnis', ['Kategorie', 'Platz', 'Paper Pick', 'Nr', 'ID', 'Titel', 'Zitation', 'Link', 'Stimmen', 'Stimmen Stichentscheid-Gruppe'], res);
   // Kandidaten
   tab('Kandidaten', SHEETS.Kandidaten.slice(1, 12), rows_('Kandidaten').filter(x => String(x[0]) === st.round).map(x => x.slice(1, 12)));
   // anonyme Stimmzettel (sortiert, damit die Reihenfolge nichts verrät)
-  const ballots = rows_('Stimmen').filter(x => String(x[3]) === st.round).map(x => [String(x[4]), String(x[5]), String(x[6])])
+  const ballots = blind ? [['Verblindet bis Fristende']] : rows_('Stimmen').filter(x => String(x[3]) === st.round).map(x => [String(x[4]), String(x[5]), String(x[6])])
     .sort((a, b) => a.join('|').localeCompare(b.join('|'))).map((b, i) => ['Stimmzettel ' + (i + 1)].concat(b));
   tab('Stimmzettel anonym', ['Stimmzettel', 'Orthopädie', 'Traumatologie', 'Meistzitiert'], ballots);
   // Prüfung
