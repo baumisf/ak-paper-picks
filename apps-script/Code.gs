@@ -101,19 +101,32 @@ function handle_(req) {
       return { ok: true };
     case 'results':
       if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
-      return Object.assign({ ok: true }, results_(st.round), { participation: participation_(st) });
+      {
+        const r = results_(st.round);
+        // Verblindung: Während der laufenden Abstimmung sieht auch das Kernteam keine Stimmenzahlen,
+        // nur wer schon abgestimmt hat. Die Rangliste erscheint nach Fristende bzw. ab der Redaktion.
+        const blind = st.phase === 'Abstimmung' && !st.closed;
+        if (blind) { r.counts = {}; r.tb = {}; r.blind = true; }
+        return Object.assign({ ok: true }, r, { participation: participation_(st) });
+      }
     case 'checks':
       if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
-      return { ok: true, phase: st.phase, marks: checks_(st.round) };
+      return Object.assign({ ok: true, phase: st.phase }, checksFor_(m, st));
+    case 'checkdone':
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      if (st.phase !== 'Prüfung') return { ok: false, error: 'Die Prüfung ist abgeschlossen' };
+      saveCheck_(m, st.round, DONE_ID, 'fertig', '', '');
+      return Object.assign({ ok: true, phase: st.phase }, checksFor_(m, st));
     case 'check': {
       if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
       if (st.phase !== 'Prüfung') return { ok: false, error: 'Die Prüfung ist abgeschlossen' };
+      if (checkDone_(m, st.round)) return { ok: false, error: 'Deine Prüfung ist bereits abgeschlossen' };
       const id = String(req.id || '');
       if (!/^[ABC]\d{1,2}$/.test(id)) return { ok: false, error: 'Ungültiges Paper' };
       const mark = req.mark === 'raus' ? 'raus' : '';
       const repl = /^[ABC]\d{1,2}$/.test(String(req.replacement || '')) ? String(req.replacement) : '';
       saveCheck_(m, st.round, id, mark, repl, clip_(req.reason, 300));
-      return { ok: true, marks: checks_(st.round) };
+      return Object.assign({ ok: true, phase: st.phase }, checksFor_(m, st));
     }
     case 'draft':
       if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
@@ -288,9 +301,24 @@ function roundCmp_(a, b) {
 }
 
 // ---------------------------------------------------------------- Kernteam-Prüfung
+const DONE_ID = '_fertig';
 function checks_(round) {
-  return rows_('Pruefung').filter(r => String(r[3]) === round)
+  return rows_('Pruefung').filter(r => String(r[3]) === round && String(r[4]) !== DONE_ID)
     .map(r => ({ name: String(r[2]), id: String(r[4]), mark: String(r[5]), replacement: String(r[6]), reason: String(r[7]) }));
+}
+
+function checkDone_(m, round) {
+  return rows_('Pruefung').some(r => String(r[3]) === round && String(r[4]) === DONE_ID && String(r[1]) === m.code);
+}
+
+// Verblindete Prüfung: Solange die Prüfung läuft, sieht jede/r nur die eigenen Markierungen –
+// die der anderen erst nach „Prüfung abschließen“. Danach sind die eigenen Markierungen gesperrt.
+function checksFor_(m, st) {
+  const all = checks_(st.round);
+  const done = checkDone_(m, st.round);
+  const doneNames = rows_('Pruefung').filter(r => String(r[3]) === st.round && String(r[4]) === DONE_ID).map(r => String(r[2]));
+  const open = st.phase === 'Prüfung' && !done;
+  return { marks: open ? all.filter(x => x.name === m.name) : all, done, doneNames, blind: open };
 }
 
 function saveCheck_(m, round, id, mark, repl, reason) {

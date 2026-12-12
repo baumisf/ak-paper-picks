@@ -277,11 +277,12 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 </style>
 <section class="view" id="v-pruefung">
   <div class="res-head"><h2>Prüfung der Kandidaten</h2><div class="turn">nur für das Kernteam sichtbar</div></div>
-  <p class="lead">Bitte die Vorauswahl einmal durchsehen. Paper, die nicht in die Abstimmung sollen, mit „raus“ markieren, kurz begründen und auf Wunsch einen Ersatz von der Warteliste vorschlagen. Markieren 2 von 3 ein Paper, wird es ersetzt; bei einer Markierung entscheidet die Koordination. Danach wird die Abstimmung für alle freigeschaltet.</p>
+  <p class="lead">Bitte die Vorauswahl und die ersten 5 der Warteliste durchsehen. Paper, die nicht in die Abstimmung sollen, mit „raus“ markieren, kurz begründen und auf Wunsch einen Ersatz von der Warteliste vorschlagen. Markieren 2 von 3 ein Paper, wird es ersetzt; bei einer Markierung entscheidet die Koordination. Ersatz: ein konkreter Vorschlag geht vor „nächstes der Warteliste“, bei zwei verschiedenen Vorschlägen der besser platzierte; nachrücken kann nur, was nicht selbst „raus“ ist.</p>
+  <div id="chkBanner" class="tbnote" hidden></div>
   <div class="cats" role="tablist" id="chkCats" style="margin-top:16px"></div>
   <div class="list" id="chkList"></div>
   <h3 class="wlh">Warteliste</h3>
-  <p class="catnote">Mögliche Ersatz-Paper, nach Rang der Vorauswahl.</p>
+  <p class="catnote">Mögliche Ersatz-Paper, nach Rang der Vorauswahl. Die ersten 5 bitte mitprüfen – sie können nachrücken.</p>
   <div class="list" id="wlList"></div>
 </section>
 
@@ -328,7 +329,8 @@ const $ = id => document.getElementById(id);
 const fmtDate = iso => { if(!iso) return "–"; const [y,m,d]=String(iso).slice(0,10).split("-").map(Number); const dt=new Date(y,m-1,d); return dt.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}); };
 
 let DATA = null, P = [], W = [], me = null, code = null, closed = false, notyet = false, phase = "Abstimmung";
-let chkCat = "A", MARKS = [], DRAFT = null, redTimer = null;
+let chkCat = "A", MARKS = [], CHK = {done:false, doneNames:[], blind:false}, DRAFT = null, redTimer = null;
+const WL_CHECK = 5;
 const PH = {pruefung:"Prüfung", abstimmung:"Abstimmung", redaktion:"Redaktion", fertig:"Fertig"};
 let sel = new Set(), submitted = null, cat = store.get("cat","A");
 const paperProps = [], partnerProps = [], absCache = {};
@@ -346,10 +348,12 @@ async function demoDraft(){
 }
 const demoApi = async (action, body) => {
   if (action==="me") return {ok:true, name:DEMO_NAME, role:"Kernteam", round:DATA.meta.round, deadline:DATA.meta.deadline, vote:store.get("demoVote",null), phase:DEMO_PHASE, need:2, tiebreak:true};
-  if (action==="checks" || action==="check") {
+  if (action==="checks" || action==="check" || action==="checkdone") {
+    if (action==="checkdone") store.set("demoChkDone", true);
+    const done = !!store.get("demoChkDone", false), blind = DEMO_PHASE==="Prüfung" && !done;
     let m = store.get("demoMarks", [{name:"Kernteam 2",id:"A10",mark:"raus",replacement:"A11",reason:"Mortalitätsdaten, wenig chirurgische Konsequenz"},{name:"Kernteam 3",id:"B9",mark:"raus",replacement:"",reason:"Notaufnahme-Thema"}]);
     if (action==="check") { m = m.filter(x => !(x.name===DEMO_NAME && x.id===body.id)); m.push({name:DEMO_NAME,id:body.id,mark:body.mark,replacement:body.replacement||"",reason:body.reason||""}); store.set("demoMarks", m); }
-    return {ok:true, phase:DEMO_PHASE, marks:m};
+    return {ok:true, phase:DEMO_PHASE, marks: blind ? m.filter(x=>x.name===DEMO_NAME) : m, done, blind, doneNames:["Kernteam 2"].concat(done?[DEMO_NAME]:[])};
   }
   if (action==="draft") return demoDraft();
   if (action==="save") { const sv=store.get("demoDraft",{}); const cur=sv[body.key]||{version:0}; if (Number(body.version)!==cur.version) return {ok:false}; sv[body.key]={text:body.text,version:cur.version+1,by:DEMO_NAME,at:now()}; store.set("demoDraft",sv); const had=store.get("demoApr",[{}]).length>0; store.set("demoApr",[]); return {ok:true,version:cur.version+1,by:DEMO_NAME,at:now(),approvalsReset:had}; }
@@ -357,6 +361,7 @@ const demoApi = async (action, body) => {
   if (action==="approve") { let a=store.get("demoApr",[{name:"Kernteam 2",at:"10.12.2026 20:15"}]).filter(x=>x.name!==DEMO_NAME); if (body.on) a.push({name:DEMO_NAME,at:now()}); store.set("demoApr",a); return demoDraft(); }
   if (action==="vote") { store.set("demoVote", body.ids); return {ok:true}; }
   if (action==="paper" || action==="partner") return {ok:true};
+  if (action==="results" && DEMO_PHASE==="Abstimmung") return {ok:true, blind:true, voters:5, members:DATA.meta.members, counts:{}, tb:{}, open:["Mitglied 5","Mitglied 7","Mitglied 8"], participation:DEMO_PART.map(([name,role,voted,of,missedLast2],i)=>({name,role,voted,of,missedLast2,current:i!==4&&i!==6&&i!==7}))};
   if (action==="results") { const v=store.get("demoVote",[])||[]; const counts={...SAMPLE}; v.forEach(id=>counts[id]=(counts[id]||0)+1); const tb={}; ["A1","A3","B2","B5","C1","C4"].forEach(id=>tb[id]=1); v.forEach(id=>tb[id]=(tb[id]||0)+1); return {ok:true, voters:6+(v.length?1:0), members:DATA.meta.members, counts, tb, group:["Du (Vorschau)","Kernteam 2","Mitglied 4"], open:["2 Mitglieder (Beispiel)"], participation:DEMO_PART.map(([name,role,voted,of,missedLast2],i)=>({name,role,voted,of,missedLast2,current:i!==4&&i!==6}))}; }
 };
 // ---------- echtes Backend: Google Apps Script ----------
@@ -442,6 +447,11 @@ async function renderResults(){
   try {
     const r = await api("results");
     $("turn").textContent = `${r.voters} von ${r.members}`;
+    $("copyRes").hidden = !!r.blind;
+    if (r.blind) {
+      $("openList").textContent = (r.open && r.open.length ? "Noch offen: " + r.open.join(", ") : "");
+      $("rgrid").innerHTML = `<div class="tbnote" style="grid-column:1/-1"><b>Verblindet bis zum Ende der Abstimmung.</b> Damit niemand – auch nicht das Kernteam – von den Stimmen der anderen beeinflusst wird, erscheint die Rangliste erst nach der Frist (${esc(fmtDate(me.deadline||DATA.meta.deadline))}). Bis dahin siehst du nur, wer schon abgestimmt hat.</div>`;
+    } else {
     $("openList").textContent = (r.open && r.open.length ? "Noch offen: " + r.open.join(", ") + " · " : "") + (r.group && r.group.length ? "Stichentscheid-Gruppe dieser Runde: " + r.group.join(", ") : "");
     $("rgrid").innerHTML = Object.entries(CATS).map(([k,c]) => {
       const tb = r.tb || {};
@@ -458,6 +468,7 @@ async function renderResults(){
         return `<div class="bar ${i<NEED?"top":""}"><span class="k">${esc(x.p.id)}</span><span class="h" title="${esc(x.p.title)}">${esc(x.p.title)}</span><span class="v">${x.v}</span><span class="track"><i style="width:${(x.v/max*100).toFixed(0)}%"></i></span>${w?`<span class="tie">${esc(w)}</span>`:""}</div>`;
       }).join("")}</div>`;
     }).join("");
+    }
     const part = (r.participation||[]).slice().sort((a,b)=>(a.voted/(a.of||1))-(b.voted/(b.of||1)) || a.name.localeCompare(b.name));
     $("partTbl").innerHTML = part.length ? `<table class="ptab"><thead><tr><th>Name</th><th>Aktuelle Runde</th><th>Abgeschlossene Runden</th><th></th></tr></thead><tbody>${part.map(x=>`<tr><td>${esc(x.name)}${x.role==="Kernteam"?'<span class="tag">Kernteam</span>':""}</td><td>${x.current?"✓ abgestimmt":"offen"}</td><td class="num">${x.of?`${x.voted} von ${x.of}`:"–"}</td><td>${x.missedLast2?'<span class="flag">2× in Folge nicht abgestimmt</span>':""}</td></tr>`).join("")}</tbody></table>` : `<p class="note">Noch keine abgeschlossene Runde.</p>`;
   } catch(e) { $("rgrid").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
@@ -468,20 +479,29 @@ const chips = p => { const x=parse(p); return [x.design, x.n && "n = "+x.n, x.ev
 const absHtml = p => `<details class="abs" data-pmid="${esc(p.pmid||"")}"><summary><span class="o">Abstract einblenden</span><span class="c">Abstract ausblenden</span></summary><div class="absbox" lang="en"><div class="abstext">${absCache[p.pmid]||'<p class="wait">Abstract wird geladen …</p>'}</div></div></details>`;
 async function loadChecks(){
   if (!$("chkList").children.length) $("chkList").innerHTML = '<p style="color:var(--mute)">Lade Kandidaten und Markierungen …</p>';
-  try { const r = await api("checks"); MARKS = r.marks||[]; } catch(e) { $("chkList").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  try { const r = await api("checks"); MARKS = r.marks||[]; CHK = {done:!!r.done, doneNames:r.doneNames||[], blind:!!r.blind}; } catch(e) { $("chkList").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   renderChecks();
 }
 function renderChecks(){
-  const ro = phase !== "Prüfung";
+  const ro = phase !== "Prüfung" || CHK.done;
+  const bn = $("chkBanner");
+  if (phase === "Prüfung") {
+    bn.hidden = false;
+    const fin = CHK.doneNames.length ? `Abgeschlossen haben: ${CHK.doneNames.map(esc).join(", ")}.` : "Noch niemand hat die Prüfung abgeschlossen.";
+    bn.innerHTML = CHK.done
+      ? `<b>Deine Prüfung ist abgeschlossen.</b> Jetzt siehst du auch die Markierungen der anderen. ${fin}`
+      : `<b>Verblindet:</b> Du siehst nur deine eigenen Markierungen. Die der anderen werden sichtbar, sobald du deine Prüfung abschließt – danach sind deine Markierungen gesperrt. ${fin}<div style="margin-top:10px"><button class="btn" id="chkDone" type="button">Prüfung abschließen</button> <span class="msg" id="chkDoneMsg" role="status"></span></div>`;
+  } else bn.hidden = true;
   $("chkCats").innerHTML = Object.entries(CATS).map(([k,c]) => {
     const out = new Set(MARKS.filter(m=>m.mark==="raus" && m.id[0]===k).map(m=>m.id)).size;
-    return `<button class="cat" role="tab" aria-selected="${k===chkCat}" data-c="${k}"><span class="t">${esc(c.name)}</span><span class="l">${P.filter(p=>p.cat===k).length} Kandidaten · <b>${out}</b> markiert</span></button>`;
+    return `<button class="cat" role="tab" aria-selected="${k===chkCat}" data-c="${k}"><span class="t">${esc(c.name)}</span><span class="l">${P.filter(p=>p.cat===k).length} Kandidaten · <b>${out}</b> ${CHK.blind?"von dir ":""}markiert</span></button>`;
   }).join("");
   const wl = W.filter(w => w.cat===chkCat);
-  $("chkList").innerHTML = P.filter(p => p.cat===chkCat).map(p => {
+  const row = (p, withRep) => {
     const mine = MARKS.find(m => m.id===p.id && m.name===me.name) || {};
     const others = MARKS.filter(m => m.id===p.id && m.name!==me.name && m.mark==="raus");
     const n = MARKS.filter(m => m.id===p.id && m.mark==="raus").length;
+    const reps = wl.filter(w => w.id!==p.id);
     return `<article class="chkrow ${n?"out":""}" data-id="${esc(p.id)}">
       <div class="pid">${esc(p.id.slice(1))}</div>
       <div><h3 lang="en" style="font-size:18px;font-weight:700;margin-bottom:4px">${esc(p.title)}</h3><div class="cite">${esc(p.cite)}</div><div class="chips">${chips(p)}</div>${absHtml(p)}<a class="full" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a></div>
@@ -489,12 +509,14 @@ function renderChecks(){
       <div class="chkctl">
         <label><input type="checkbox" class="cOut" ${mine.mark==="raus"?"checked":""} ${ro?"disabled":""}> raus</label>
         <input type="text" class="cWhy" placeholder="Grund (kurz)" value="${esc(mine.reason||"")}" ${ro?"disabled":""}>
-        <select class="cRep" ${ro?"disabled":""}><option value="">Ersatz: nächstes der Warteliste</option>${wl.map(w=>`<option value="${esc(w.id)}" ${mine.replacement===w.id?"selected":""}>${esc(w.id)} · ${esc(w.cite)}</option>`).join("")}</select>
+        ${withRep?`<select class="cRep" ${ro?"disabled":""}><option value="">Ersatz: nächstes der Warteliste</option>${reps.map(w=>`<option value="${esc(w.id)}" ${mine.replacement===w.id?"selected":""}>${esc(w.id)} · ${esc(w.cite)}</option>`).join("")}</select>`:`<input type="hidden" class="cRep" value="">`}
         <button class="sbtn" type="button" ${ro?"disabled":""}>Speichern</button><span class="msg cMsg"></span>
       </div>
     </article>`;
-  }).join("");
-  $("wlList").innerHTML = wl.length ? wl.map(w => `<article class="chkrow"><div class="pid">${esc(w.id.slice(1))}</div><div><h3 lang="en" style="font-size:17px;font-weight:700;margin-bottom:4px">${esc(w.title)}</h3><div class="cite">${esc(w.cite)}</div><div class="chips">${chips(w)}</div>${absHtml(w)}<a class="full" href="${esc(safeUrl(w.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a></div></article>`).join("") : `<p class="catnote">Keine Warteliste für diese Kategorie.</p>`;
+  };
+  $("chkList").innerHTML = P.filter(p => p.cat===chkCat).map(p => row(p, true)).join("");
+  const rest = w => `<article class="chkrow"><div class="pid">${esc(w.id.slice(1))}</div><div><h3 lang="en" style="font-size:17px;font-weight:700;margin-bottom:4px">${esc(w.title)}</h3><div class="cite">${esc(w.cite)}</div><div class="chips">${chips(w)}</div>${absHtml(w)}<a class="full" href="${esc(safeUrl(w.link))}" target="_blank" rel="noopener">Volltext öffnen ↗</a></div></article>`;
+  $("wlList").innerHTML = wl.length ? wl.map((w,i) => i < WL_CHECK ? row(w, false) : rest(w)).join("") : `<p class="catnote">Keine Warteliste für diese Kategorie.</p>`;
 }
 
 // ---------- Redaktion (Kernteam): Newsletter-Ansicht, Texte direkt anklicken ----------
@@ -664,21 +686,30 @@ $("copyRes").addEventListener("click", async () => {
 });
 window.addEventListener("hashchange", showView);
 document.querySelectorAll(".phb").forEach(b => { if (b.dataset.p===DEMO_PHASE) b.setAttribute("aria-pressed","true"); b.addEventListener("click", () => {
-  if (b.dataset.p==="reset") { ["demoVote","demoMarks","demoDraft","demoApr","demoCmt","demoPhase"].forEach(k=>{try{localStorage.removeItem("akpp:"+k)}catch(e){}}); }
+  if (b.dataset.p==="reset") { ["demoVote","demoMarks","demoChkDone","demoDraft","demoApr","demoCmt","demoPhase"].forEach(k=>{try{localStorage.removeItem("akpp:"+k)}catch(e){}}); }
   else store.set("demoPhase", b.dataset.p);
   const u = new URL(location.href); u.searchParams.delete("phase"); u.hash = ""; location.replace(u.toString());
 }); });
 $("chkCats").addEventListener("click", e => { const b=e.target.closest(".cat"); if(!b) return; chkCat=b.dataset.c; renderChecks(); });
 $("v-pruefung").addEventListener("toggle", e => { if (e.target.matches("details.abs") && e.target.open) loadAbstract(e.target); }, true);
-$("chkList").addEventListener("click", async e => {
+const onCheckClick = async e => {
+  if (e.target.id === "chkDone") {
+    const b = e.target;
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Wirklich abschließen? Danach keine Änderungen mehr"; return; }
+    b.disabled = true;
+    try { const r = await api("checkdone"); MARKS = r.marks||MARKS; CHK = {done:!!r.done, doneNames:r.doneNames||[], blind:!!r.blind}; renderChecks(); }
+    catch(err) { $("chkDoneMsg").innerHTML = `<span class="err">${esc(err.message)}</span>`; b.disabled = false; }
+    return;
+  }
   const b = e.target.closest(".sbtn"); if (!b) return;
   const row = b.closest(".chkrow"), msg = row.querySelector(".cMsg");
   const out = row.querySelector(".cOut").checked, why = row.querySelector(".cWhy").value.trim();
   if (out && !why) { msg.innerHTML = '<span class="err">Bitte kurz begründen.</span>'; return; }
   b.disabled = true; msg.textContent = "Speichere …";
-  try { const r = await api("check", {id: row.dataset.id, mark: out?"raus":"", reason: why, replacement: row.querySelector(".cRep").value}); MARKS = r.marks||MARKS; renderChecks(); }
+  try { const r = await api("check", {id: row.dataset.id, mark: out?"raus":"", reason: why, replacement: row.querySelector(".cRep").value}); MARKS = r.marks||MARKS; if ("done" in r) CHK = {done:!!r.done, doneNames:r.doneNames||[], blind:!!r.blind}; renderChecks(); }
   catch(err) { msg.innerHTML = `<span class="err">${esc(err.message)}</span>`; b.disabled = false; }
-});
+};
+$("v-pruefung").addEventListener("click", onCheckClick);
 $("redBody").addEventListener("input", e => { const el = e.target.closest(".ed"); if (!el) return; el.dataset.dirty = "1"; const f = DRAFT.fields.find(x=>x.key===el.dataset.key); el.parentElement.querySelector(".edmeta").innerHTML = fieldMeta(f, edText(el)) + "<span>nicht gespeichert</span>"; });
 $("redBody").addEventListener("focusout", e => { const el = e.target.closest && e.target.closest(".ed"); if (el && el.dataset.dirty==="1") saveField(el); });
 $("redBody").addEventListener("keydown", e => {
