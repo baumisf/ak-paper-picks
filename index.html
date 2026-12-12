@@ -47,6 +47,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 nav.views{display:flex;gap:4px;margin-top:20px;border-bottom:2px solid var(--blue);overflow-x:auto}
 nav.views a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mute);font-weight:700;font-size:18px;border-bottom:4px solid transparent;margin-bottom:-2px}
 nav.views a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
+nav.views a.fertig{color:#2e7d4f}nav.views a.fertig::after{content:" ✓"}nav.views a.fertig[aria-current=page]{color:#2e7d4f;border-color:#2e7d4f}
 .who{margin-left:auto;align-self:center;font-size:13px;color:var(--mute);flex:none;padding-left:12px}
 @media(max-width:640px){.who{display:none}nav.views{flex-wrap:wrap;overflow:visible;gap:0 2px}nav.views a{padding:9px 8px;font-size:15px}}
 </style>
@@ -173,7 +174,8 @@ details.abs summary .c{display:none}details.abs[open] summary .o{display:none}de
   <div class="done" id="partnerThanks" role="status" hidden><h2>Danke – deine Stimme ist gespeichert.</h2><div style="color:var(--mute)">Planst du eine Studie und suchst Mitstreiter? Dann trag dein Gesuch hier ein – sonst bist du fertig.</div></div>
   <div class="gask" id="gAskTop" hidden></div>
   <form class="form" id="partnerForm" novalidate>
-    <h2>Studienpartner gesucht</h2>
+    <h2 id="gFormH">Studienpartner gesucht</h2>
+    <div class="gask" id="gEditNote" hidden>Du bearbeitest dein Gesuch <b id="gEditT"></b>. <button type="button" class="gbtn sec" id="gEditCancel">Abbrechen</button></div>
     <p class="lead">Ihr plant eine Multicenterstudie und sucht Kliniken, die mitmachen? Das Gesuch erscheint im nächsten Newsletter, Interessierte melden sich direkt bei euch.</p>
     <div class="field"><label for="gtitle">Arbeitstitel der Studie *</label><input id="gtitle"></div>
     <div class="field"><label for="gdesc">Worum geht es? (2–3 Sätze) *</label><textarea id="gdesc"></textarea><small>Fragestellung, Design, geplante Fallzahl.</small></div>
@@ -213,7 +215,7 @@ details.abs summary .c{display:none}details.abs[open] summary .o{display:none}de
 </style>
 
 <style>
-.res-head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;margin-bottom:20px}
+.res-head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-bottom:20px}.res-head h2,.res-head .turn{line-height:1.2}
 .res-head h2{font-size:26px;color:var(--blue)}
 .turn{font-size:15px;color:var(--mute)}.turn b{font-size:28px;color:var(--ink)}
 .open{font-size:14px;color:var(--mute);margin:-8px 0 18px}
@@ -389,9 +391,10 @@ const demoApi = async (action, body) => {
   if (action==="approve") { let a=store.get("demoApr",[{name:"Kernteam 2",at:"10.12.2026 20:15"}]).filter(x=>x.name!==DEMO_NAME); if (body.on) a.push({name:DEMO_NAME,at:now()}); store.set("demoApr",a); return demoDraft(); }
   if (action==="vote") { store.set("demoVote", body.ids); return {ok:true}; }
   if (action==="paper") return {ok:true};
-  if (action==="partner" || action==="partners" || action==="partnerkeep" || action==="partnerdelete") {
+  if (action==="partner" || action==="partners" || action==="partnerkeep" || action==="partnerdelete" || action==="partneredit") {
     let g = store.get("demoGes", [{id:"g1",title:"Beispiel: Langzeitergebnisse nach Syndesmosen-Augmentation",description:"Prospektive Kohorte, 2 Jahre Nachuntersuchung.",seeking:"4 Zentren mit je 20 Fällen pro Jahr",ethics:"beantragt",start:"Q2/2027",lead:"Beispielklinik",email:"studie@example.org",name:"Mitglied 4",since:"01.10.2026",confirmed:"Q4/2026",own:false},{id:"g2",title:"Beispiel: Dein Gesuch aus dem letzten Quartal",description:"Retrospektive Multicenter-Auswertung.",seeking:"weitere Zentren",ethics:"liegt vor",start:"sofort",lead:"Deine Klinik",email:"du@example.org",name:DEMO_NAME,since:"15.11.2026",confirmed:"Q4/2026",own:true}]);
     if (action==="partner") g.unshift({id:"g"+Date.now(),title:body.title,description:body.description,seeking:body.seeking,ethics:body.ethics,start:body.start,lead:body.lead,contact:body.contact,email:body.email,name:DEMO_NAME,since:new Date().toLocaleDateString("de-DE"),confirmed:DATA.meta.round,own:true});
+    if (action==="partneredit") g = g.map(x => x.id===body.id ? {...x, ...body, confirmed:DATA.meta.round} : x);
     if (action==="partnerkeep") g = g.map(x => x.id===body.id ? {...x, confirmed:DATA.meta.round} : x);
     if (action==="partnerdelete") g = g.filter(x => x.id!==body.id);
     store.set("demoGes", g);
@@ -489,6 +492,8 @@ function renderBar(){
 }
 
 function renderDone(){
+  $("navVote").classList.toggle("fertig", !!submitted);
+  $("navVote").title = submitted ? "Deine Stimme ist gespeichert" : "";
   const box = $("done");
   box.hidden = !submitted;
   if (!submitted) return;
@@ -675,17 +680,33 @@ function renderGes(){
   $("gMine").innerHTML = GES.mine.length ? GES.mine.map(g => `<article class="gcard ${g.needsConfirm?"ask":""}" data-gid="${esc(g.id)}">
       <h3>${esc(g.title)}</h3><div class="gm">eingereicht am ${esc(g.since)} · ${g.needsConfirm ? (g.visible ? "noch sichtbar, zuletzt bestätigt für "+esc(g.confirmed) : "ausgeblendet – zuletzt bestätigt für "+esc(g.confirmed)) : "aktiv · bestätigt für "+esc(g.confirmed)}</div>
       ${gDl(g)}
-      <div class="gact">${g.needsConfirm ? `<span class="gq">Ist dieses Gesuch noch aktuell?</span><button type="button" class="gbtn" data-gk="keep">Ja, weiter anzeigen</button><button type="button" class="gbtn del" data-gk="del">Nein, löschen</button>` : `<button type="button" class="gbtn del" data-gk="del">Gesuch löschen</button>`}<span class="msg gmsg"></span></div>
+      <div class="gact">${g.needsConfirm ? `<span class="gq">Ist dieses Gesuch noch aktuell?</span><button type="button" class="gbtn" data-gk="keep">Ja, weiter anzeigen</button><button type="button" class="gbtn sec" data-gk="edit">Bearbeiten</button><button type="button" class="gbtn del" data-gk="del">Nein, löschen</button>` : `<button type="button" class="gbtn sec" data-gk="edit">Bearbeiten</button><button type="button" class="gbtn del" data-gk="del">Gesuch löschen</button>`}<span class="msg gmsg"></span></div>
     </article>`).join("") : `<p class="note">Du hast noch kein Studiengesuch eingereicht.</p>`;
   $("gAll").innerHTML = GES.active.length ? GES.active.map(g => `<article class="gcard"><h3>${esc(g.title)}</h3><div class="gm">eingereicht von ${esc(g.name)} · seit ${esc(g.since)}</div>${gDl(g)}</article>`).join("") : `<p class="note">Zurzeit gibt es keine aktiven Gesuche.</p>`;
   const txt = n => `Du hast ${n===1?"ein Studiengesuch":n+" Studiengesuche"} aus einem früheren Quartal. Ist es noch aktuell? <a href="#partner">Jetzt unter „Studienpartner gesucht“ bestätigen oder löschen →</a>`;
   $("gAskVote").hidden = !ask.length; $("gAskVote").innerHTML = ask.length ? txt(ask.length) : "";
   $("gAskTop").hidden = !ask.length; $("gAskTop").innerHTML = ask.length ? `Bitte kurz prüfen: Unten unter „Deine Studiengesuche“ ist ${ask.length===1?"ein Gesuch":ask.length+" Gesuche"} markiert, das du bestätigen oder löschen kannst.` : "";
 }
+let GEDIT = null;
+function startEdit(g){
+  if (!g) return;
+  GEDIT = g.id;
+  const set = (id,v) => { $(id).value = v || ""; };
+  set("gtitle",g.title); set("gdesc",g.description); set("gneed",g.seeking); set("gstart",g.start); set("gname",g.contact||g.name); set("glead",g.lead); set("gmail",g.email);
+  if ([...$("geth").options].some(o=>o.value===g.ethics)) $("geth").value = g.ethics;
+  $("gFormH").textContent = "Studiengesuch bearbeiten"; $("gEditT").textContent = "„"+g.title+"“"; $("gEditNote").hidden = false;
+  $("partnerBtn").textContent = "Änderungen speichern"; $("partnerForm").dispatchEvent(new Event("input"));
+  $("partnerForm").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function endEdit(){
+  GEDIT = null; $("gFormH").textContent = "Studienpartner gesucht"; $("gEditNote").hidden = true; $("partnerBtn").textContent = "Gesuch einreichen";
+}
+$("gEditCancel").addEventListener("click", () => { endEdit(); $("partnerForm").reset(); $("partnerForm").dispatchEvent(new Event("input")); });
 async function loadGes(){ try { GES = await api("partners"); renderGes(); } catch(e) { $("gMine").innerHTML = $("gAll").innerHTML = `<p class="err">${esc(e.message)}</p>`; } }
 $("gMine").addEventListener("click", async e => {
   const b = e.target.closest("[data-gk]"); if (!b) return;
   const card = b.closest(".gcard"), msg = card.querySelector(".gmsg");
+  if (b.dataset.gk==="edit") { startEdit(GES.mine.find(g => g.id===card.dataset.gid)); return; }
   if (b.dataset.gk==="del" && b.dataset.sure!=="1") { b.dataset.sure="1"; b.textContent="Wirklich löschen?"; return; }
   card.querySelectorAll("button").forEach(x=>x.disabled=true); msg.textContent="Speichere …";
   try { GES = await api(b.dataset.gk==="keep"?"partnerkeep":"partnerdelete", {id: card.dataset.gid}); renderGes(); }
@@ -756,8 +777,8 @@ wireForm("paperForm","paperBtn","paperMsg",["doi","pcat"],null,
   () => ["paper",{round:DATA.meta.round, category:$("pcat").value, doi:$("doi").value.trim(), reason:$("why").value.trim()}],
   () => paperProps.unshift({kind:"Paper · "+CATS[$("pcat").value].name, label:$("doi").value.trim(), when:now()}));
 wireForm("partnerForm","partnerBtn","partnerMsg",["gtitle","gdesc","gneed","gname","glead","gmail"],() => /^\S+@\S+\.\S+$/.test($("gmail").value),
-  () => ["partner",{title:$("gtitle").value.trim(), description:$("gdesc").value.trim(), seeking:$("gneed").value.trim(), ethics:$("geth").value, start:$("gstart").value.trim(), lead:$("glead").value.trim(), contact:$("gname").value.trim(), email:$("gmail").value.trim()}],
-  () => { partnerProps.unshift({kind:"Studienpartner gesucht", label:$("gtitle").value.trim(), when:now()}); setTimeout(loadGes, 50); });
+  () => [GEDIT ? "partneredit" : "partner",{id:GEDIT||undefined, title:$("gtitle").value.trim(), description:$("gdesc").value.trim(), seeking:$("gneed").value.trim(), ethics:$("geth").value, start:$("gstart").value.trim(), lead:$("glead").value.trim(), contact:$("gname").value.trim(), email:$("gmail").value.trim()}],
+  () => { if (!GEDIT) partnerProps.unshift({kind:"Studienpartner gesucht", label:$("gtitle").value.trim(), when:now()}); endEdit(); setTimeout(loadGes, 50); });
 
 $("copyRes").addEventListener("click", async () => {
   const txt = [...document.querySelectorAll(".rcol")].map(c => c.querySelector("h3").textContent+"\n"+[...c.querySelectorAll(".bar")].map(b=>`${b.querySelector(".k").textContent}\t${b.querySelector(".v").textContent}\t${b.querySelector(".h").textContent}`).join("\n")).join("\n\n");
@@ -845,6 +866,7 @@ $("apprBtn").addEventListener("click", async () => {
   sel = new Set(submitted || store.get("sel:"+code+":"+DATA.meta.round, []));
   all(); renderProps(); showView();
   if (!GES) loadGes();
+  if (me.role==="Kernteam" && !DEMO) api("kandidaten", {data: DATA}).catch(()=>{});
   $("gname").value = me.name; $("partnerForm").addEventListener("reset", () => setTimeout(() => { $("gname").value = me.name; }, 0));
 })();
 }
