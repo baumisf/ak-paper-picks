@@ -12,6 +12,10 @@
  *   Stimmen         – Zeitstempel | Code | Name | Runde | A | B | C
  *   Vorschlaege     – Zeitstempel | Name | Runde | Kategorie | DOI/Link | Begründung
  *   Partnergesuche  – Zeitstempel | Name | Titel | Beschreibung | Gesucht | Ethikvotum | Start | Studienleitung | E-Mail
+ *                     | ID | Code | Runde | Status (aktiv/gelöscht) | Bestätigt (Runde) | Geändert am
+ *                     Ein Gesuch ist für alle sichtbar, solange es in dieser oder der Vorrunde bestätigt wurde.
+ *                     Ab dem nächsten Quartal fragt die Seite die Einreichenden, ob es noch aktuell ist.
+ *                     „Löschen“ setzt nur den Status – die Zeile bleibt fürs Archiv erhalten.
  *   Pruefung        – Kernteam-Check der Kandidaten (Markierung „raus“, Ersatz, Grund)
  *   Redaktion       – Newsletter-Entwurf: aktueller Text je Feld mit Version und letzter Änderung
  *   Kommentare      – Kommentare des Kernteams je Feld
@@ -33,7 +37,7 @@ const SHEETS = {
   Mitglieder: ['Name', 'E-Mail', 'Code', 'Rolle', 'Link'],
   Stimmen: ['Zeitstempel', 'Code', 'Name', 'Runde', 'A', 'B', 'C'],
   Vorschlaege: ['Zeitstempel', 'Name', 'Runde', 'Kategorie', 'DOI/Link', 'Begründung'],
-  Partnergesuche: ['Zeitstempel', 'Name', 'Titel', 'Beschreibung', 'Gesucht', 'Ethikvotum', 'Start', 'Studienleitung', 'E-Mail'],
+  Partnergesuche: ['Zeitstempel', 'Name', 'Titel', 'Beschreibung', 'Gesucht', 'Ethikvotum', 'Start', 'Studienleitung', 'E-Mail', 'ID', 'Code', 'Runde', 'Status', 'Bestätigt', 'Geändert am'],
   Pruefung: ['Zeitstempel', 'Code', 'Name', 'Runde', 'ID', 'Markierung', 'Ersatz', 'Grund'],
   Redaktion: ['Runde', 'Feld', 'Text', 'Version', 'Geändert von', 'Geändert am'],
   Kommentare: ['Zeitstempel', 'Runde', 'Feld', 'Name', 'Text'],
@@ -96,9 +100,19 @@ function handle_(req) {
       return { ok: true };
     case 'partner':
       if (!req.title || !req.description || !req.email) return { ok: false, error: 'Bitte alle Pflichtfelder ausfüllen' };
+      partnerCols_();
       append_('Partnergesuche', [new Date(), m.name, clip_(req.title, 300), clip_(req.description, 2000), clip_(req.seeking, 500),
-        clip_(req.ethics, 50), clip_(req.start, 50), clip_(req.lead, 300), clip_(req.email, 200)]);
-      return { ok: true };
+        clip_(req.ethics, 50), clip_(req.start, 50), clip_(req.lead, 300), clip_(req.email, 200),
+        'g' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), m.code, st.round, 'aktiv', st.round, new Date()]);
+      return Object.assign({ ok: true }, partners_(m, st));
+    case 'partners':
+      return Object.assign({ ok: true }, partners_(m, st));
+    case 'partnerkeep':
+    case 'partnerdelete': {
+      const ok = setPartnerStatus_(m, st, String(req.id || ''), req.action === 'partnerkeep');
+      if (!ok) return { ok: false, error: 'Dieses Gesuch gehört nicht zu deinem Link' };
+      return Object.assign({ ok: true }, partners_(m, st));
+    }
     case 'results':
       if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
       {
@@ -298,6 +312,72 @@ function participation_(st) {
 function roundCmp_(a, b) {
   const p = s => { const m = String(s).match(/Q(\d)\/(\d{4})/); return m ? Number(m[2]) * 10 + Number(m[1]) : 0; };
   return p(a) - p(b);
+}
+
+// ---------------------------------------------------------------- Studienpartner-Gesuche
+const PG = { ts: 0, name: 1, title: 2, desc: 3, seek: 4, eth: 5, start: 6, lead: 7, mail: 8, id: 9, code: 10, round: 11, status: 12, conf: 13, changed: 14 };
+
+function prevRound_(round) {
+  const mm = String(round).match(/Q([1-4])\/(\d{4})/);
+  if (!mm) return '';
+  const q = Number(mm[1]), y = Number(mm[2]);
+  return q === 1 ? 'Q4/' + (y - 1) : 'Q' + (q - 1) + '/' + y;
+}
+
+// ergänzt fehlende Spalten und füllt ältere Zeilen (ID, Code über den Namen, Runde, Status) einmalig auf
+function partnerCols_() {
+  const sh = sheet_('Partnergesuche');
+  const head = SHEETS.Partnergesuche;
+  if (sh.getLastColumn() < head.length || String(sh.getRange(1, head.length).getValue()) !== head[head.length - 1]) {
+    sh.getRange(1, 1, 1, head.length).setValues([head]);
+  }
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return;
+  const v = sh.getRange(2, 1, n, head.length).getValues();
+  const ms = members_(), round = settings_().round;
+  let dirty = false;
+  v.forEach(r => {
+    if (!r[PG.title] && !r[PG.name]) return;
+    if (!String(r[PG.id]).trim()) { r[PG.id] = 'g' + Utilities.getUuid().replace(/-/g, '').slice(0, 10); dirty = true; }
+    if (!String(r[PG.code]).trim()) { const m = ms.find(x => x.name === String(r[PG.name]).trim()); if (m) { r[PG.code] = m.code; dirty = true; } }
+    if (!String(r[PG.round]).trim()) { r[PG.round] = round; dirty = true; }
+    if (!String(r[PG.status]).trim()) { r[PG.status] = 'aktiv'; dirty = true; }
+    if (!String(r[PG.conf]).trim()) { r[PG.conf] = r[PG.round]; dirty = true; }
+  });
+  if (dirty) sh.getRange(2, 1, n, head.length).setValues(v);
+}
+
+function partners_(m, st) {
+  partnerCols_();
+  const prev = prevRound_(st.round);
+  const day = d => d instanceof Date ? Utilities.formatDate(d, TZ, 'dd.MM.yyyy') : String(d || '');
+  const all = rows_('Partnergesuche').filter(r => r[PG.title] && String(r[PG.status]).trim() !== 'gelöscht').map(r => {
+    const conf = String(r[PG.conf]).trim();
+    return {
+      id: String(r[PG.id]), title: String(r[PG.title]), description: String(r[PG.desc]), seeking: String(r[PG.seek]),
+      ethics: String(r[PG.eth]), start: String(r[PG.start]), lead: String(r[PG.lead]), email: String(r[PG.mail]),
+      name: String(r[PG.name]), since: day(r[PG.ts]), confirmed: conf,
+      visible: conf === st.round || conf === prev,
+      mine: String(r[PG.code]) === m.code
+    };
+  });
+  const active = all.filter(g => g.visible).map(g => Object.assign({}, g, { mine: undefined }));
+  const mine = all.filter(g => g.mine).map(g => Object.assign({}, g, { needsConfirm: g.confirmed !== st.round }));
+  return { round: st.round, active: active, mine: mine };
+}
+
+function setPartnerStatus_(m, st, id, keep) {
+  partnerCols_();
+  const sh = sheet_('Partnergesuche');
+  const v = sh.getDataRange().getValues();
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][PG.id]) === id && String(v[i][PG.code]) === m.code) {
+      if (keep) sh.getRange(i + 1, PG.status + 1, 1, 3).setValues([['aktiv', st.round, new Date()]]);
+      else { sh.getRange(i + 1, PG.status + 1).setValue('gelöscht'); sh.getRange(i + 1, PG.changed + 1).setValue(new Date()); }
+      return true;
+    }
+  }
+  return false;
 }
 
 // ---------------------------------------------------------------- Kernteam-Prüfung
