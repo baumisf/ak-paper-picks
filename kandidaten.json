@@ -8,6 +8,25 @@
    "A": "Orthopädische Arbeiten aus dem Suchfenster, sortiert nach der Vorauswahl.",
    "B": "Mit Injury, J Orthop Trauma, Eur J Trauma Emerg Surg und Arch Orthop Trauma Surg (Stand 10.12.2026): 21 geeignete Arbeiten, darunter 3 RCTs.",
    "C": "Meistzitierte Arbeiten aus 2025 in den 24 Journalen (OpenAlex, Stand 10.12.2026)."
+  },
+  "pruefung": {
+   "raus": [
+    "A10",
+    "B5",
+    "C1",
+    "C3",
+    "C5",
+    "C8"
+   ],
+   "ersatz": [
+    "A11",
+    "B11",
+    "C11",
+    "C12",
+    "C13",
+    "C15"
+   ],
+   "stand": "2026-12-12"
   }
  },
  "papers": [
@@ -111,14 +130,14 @@
    "cites": null
   },
   {
-   "id": "A10",
+   "id": "A11",
    "cat": "A",
-   "title": "All-Cause Mortality, Morbidity, and Reamputation Rates Following Below-Knee Amputation in 25,176 People With Diabetes: A 25-Year England Population Study.",
-   "cite": "Hennessy et al., Diabetes Care, 2026.",
-   "design": "Populationsbasierte Kohorte, n = 25.176; Evidenzlevel III; klinische Relevanz 4/5.",
+   "title": "Preoperative Anxiety and/or Depression as a Predictor of Patient‑Reported Outcomes After Total Ankle Arthroplasty.",
+   "cite": "Sundet et al., Foot Ankle Int, 2026.",
+   "design": "Registerstudie (prospektiv erhobene Daten), n = 300; Evidenzlevel III; klinische Relevanz 3/5.",
    "ma": null,
-   "pmid": "42734988",
-   "link": "https://doi.org/10.2337/dc26-1100",
+   "pmid": "42698339",
+   "link": "https://doi.org/10.1177/10711007261473923",
    "cites": null
   },
   {
@@ -163,17 +182,6 @@
    "ma": null,
    "pmid": "42854671",
    "link": "https://doi.org/10.1097/BOT.0000000000003301",
-   "cites": null
-  },
-  {
-   "id": "B5",
-   "cat": "B",
-   "title": "Prophylactic Fasciocutaneous Advancement in Geriatric Ankle Fractures: A Comparative Study of Wound Complications.",
-   "cite": "Ruiz-Riquelme et al., Foot Ankle Int, 2026.",
-   "design": "Retrospektive Vergleichsstudie, n = 180; Evidenzlevel III; klinische Relevanz 4/5.",
-   "ma": null,
-   "pmid": "43094122",
-   "link": "https://doi.org/10.1177/10711007261486784",
    "cites": null
   },
   {
@@ -232,15 +240,15 @@
    "cites": null
   },
   {
-   "id": "C1",
-   "cat": "C",
-   "title": "12. Retinopathy, Neuropathy, and Foot Care: Standards of Care in Diabetes—2026",
-   "cite": "Bajaj et al., Diabetes Care, 2025.",
-   "design": "Leitlinie (ADA Standards of Care).",
+   "id": "B11",
+   "cat": "B",
+   "title": "Outcomes of AO/OTA 43C Pilon Fractures Treated With Open Reduction Internal Fixation or Tibiotalocalcaneal Nailing.",
+   "cite": "Litten et al., Foot Ankle Int, 2026.",
+   "design": "Retrospektive Kohorte, n = 436 (140 gematcht); Evidenzlevel III; klinische Relevanz 3/5.",
    "ma": null,
-   "pmid": "41358886",
-   "link": "https://doi.org/10.2337/dc26-s012",
-   "cites": 258
+   "pmid": "42747020",
+   "link": "https://doi.org/10.1177/10711007261481165",
+   "cites": null
   },
   {
    "id": "C2",
@@ -254,17 +262,6 @@
    "cites": 32
   },
   {
-   "id": "C3",
-   "cat": "C",
-   "title": "Differential Effect of GLP-1 Receptor Agonists and SGLT2 Inhibitors on Lower-Extremity Amputation Outcomes in Type 2 Diabetes: A Nationwide Retrospective Cohort Study",
-   "cite": "Hong et al., Diabetes Care, 2025.",
-   "design": "Retrospektive Kohorte (TriNetX), n = 2 × 180.740.",
-   "ma": null,
-   "pmid": "40560644",
-   "link": "https://doi.org/10.2337/dc25-0292",
-   "cites": 32
-  },
-  {
    "id": "C4",
    "cat": "C",
    "title": "Effectiveness of reducing tendon compression in the rehabilitation of insertional Achilles tendinopathy: a randomised clinical trial",
@@ -274,17 +271,6 @@
    "pmid": "40011018",
    "link": "https://doi.org/10.1136/bjsports-2024-109138",
    "cites": 29
-  },
-  {
-   "id": "C5",
-   "cat": "C",
-   "title": "Immediate Weight-Bearing Compared with Non-Weight-Bearing After Operative Ankle Fracture Fixation: Results of the INWN Pragmatic, Randomized, Multicenter Trial",
-   "cite": "Khojaly et al., Journal of Bone and Joint Surgery, 2025.",
-   "design": "Pragmatische multizentrische RCT, n = 160.",
-   "ma": null,
-   "pmid": "40408465",
-   "link": "https://doi.org/10.2106/jbjs.24.00965",
-   "cites": 27
   },
   {
    "id": "C6",
@@ -309,17 +295,6 @@
    "cites": 26
   },
   {
-   "id": "C8",
-   "cat": "C",
-   "title": "Ultrasound as a predictor of time-loss injury for the patellar tendon, Achilles tendon and plantar fascia in division I collegiate athletes",
-   "cite": "Cushman et al., British Journal of Sports Medicine, 2025.",
-   "design": "Prospektive Kohorte, n = 695.",
-   "ma": null,
-   "pmid": "39761995",
-   "link": "https://doi.org/10.1136/bjsports-2024-109066",
-   "cites": 25
-  },
-  {
    "id": "C9",
    "cat": "C",
    "title": "From Asymptomatic Flatfoot to Progressive Collapsing Foot Deformity: Peritalar Subluxation Is the Main Driver of Symptoms",
@@ -340,20 +315,53 @@
    "pmid": "40156733",
    "link": "https://doi.org/10.1007/s00068-025-02837-3",
    "cites": 21
+  },
+  {
+   "id": "C11",
+   "cat": "C",
+   "title": "Fourth-Generation Percutaneous Transverse Osteotomies for Hallux Valgus",
+   "cite": "Lam et al., Journal of Bone and Joint Surgery, 2025.",
+   "design": "Fallserie, n = 729 Füße.",
+   "ma": null,
+   "pmid": "40854004",
+   "link": "https://doi.org/10.2106/jbjs.24.01326",
+   "cites": 20
+  },
+  {
+   "id": "C12",
+   "cat": "C",
+   "title": "Outcomes of Transfibular Total Ankle Arthroplasty: Clinical and Radiographic Analysis of 130 Cases with Minimum 5-Year Follow-up",
+   "cite": "Day et al., Journal of Bone and Joint Surgery, 2025.",
+   "design": "Retrospektive Fallserie, n = 130 OSG.",
+   "ma": null,
+   "pmid": "40299950",
+   "link": "https://doi.org/10.2106/jbjs.24.00983",
+   "cites": 17
+  },
+  {
+   "id": "C13",
+   "cat": "C",
+   "title": "Systematic video analysis of ankle sprain injuries in elite male football (soccer): Injury mechanisms, situational patterns, biomechanics and neurocognitive errors study: A study on 140 consecutive players",
+   "cite": "Buckthorpe et al., Knee Surgery Sports Traumatology Arthroscopy, 2025.",
+   "design": "Videoanalyse, n = 140.",
+   "ma": null,
+   "pmid": "40923438",
+   "link": "https://doi.org/10.1002/ksa.70049",
+   "cites": 17
+  },
+  {
+   "id": "C15",
+   "cat": "C",
+   "title": "Open Reduction and Internal Fixation vs Primary Tibiotalocalcaneal Hindfoot Nailing for Ankle Fractures in Elderly Patients: A Systematic Review and Meta-analysis",
+   "cite": "McDonald et al., Foot & Ankle International, 2025.",
+   "design": "Systematisches Review/MA.",
+   "ma": null,
+   "pmid": "40219867",
+   "link": "https://doi.org/10.1177/10711007251325841",
+   "cites": 16
   }
  ],
  "warteliste": [
-  {
-   "id": "A11",
-   "cat": "A",
-   "title": "Preoperative Anxiety and/or Depression as a Predictor of Patient‑Reported Outcomes After Total Ankle Arthroplasty.",
-   "cite": "Sundet et al., Foot Ankle Int, 2026.",
-   "design": "Registerstudie (prospektiv erhobene Daten), n = 300; Evidenzlevel III; klinische Relevanz 3/5.",
-   "ma": null,
-   "pmid": "42698339",
-   "link": "https://doi.org/10.1177/10711007261473923",
-   "cites": null
-  },
   {
    "id": "A12",
    "cat": "A",
@@ -451,17 +459,6 @@
    "ma": null,
    "pmid": "42919750",
    "link": "https://doi.org/10.1016/j.fas.2026.10.012",
-   "cites": null
-  },
-  {
-   "id": "B11",
-   "cat": "B",
-   "title": "Outcomes of AO/OTA 43C Pilon Fractures Treated With Open Reduction Internal Fixation or Tibiotalocalcaneal Nailing.",
-   "cite": "Litten et al., Foot Ankle Int, 2026.",
-   "design": "Retrospektive Kohorte, n = 436 (140 gematcht); Evidenzlevel III; klinische Relevanz 3/5.",
-   "ma": null,
-   "pmid": "42747020",
-   "link": "https://doi.org/10.1177/10711007261481165",
    "cites": null
   },
   {
@@ -564,39 +561,6 @@
    "cites": null
   },
   {
-   "id": "C11",
-   "cat": "C",
-   "title": "Fourth-Generation Percutaneous Transverse Osteotomies for Hallux Valgus",
-   "cite": "Lam et al., Journal of Bone and Joint Surgery, 2025.",
-   "design": "Fallserie, n = 729 Füße.",
-   "ma": null,
-   "pmid": "40854004",
-   "link": "https://doi.org/10.2106/jbjs.24.01326",
-   "cites": 20
-  },
-  {
-   "id": "C12",
-   "cat": "C",
-   "title": "Outcomes of Transfibular Total Ankle Arthroplasty: Clinical and Radiographic Analysis of 130 Cases with Minimum 5-Year Follow-up",
-   "cite": "Day et al., Journal of Bone and Joint Surgery, 2025.",
-   "design": "Retrospektive Fallserie, n = 130 OSG.",
-   "ma": null,
-   "pmid": "40299950",
-   "link": "https://doi.org/10.2106/jbjs.24.00983",
-   "cites": 17
-  },
-  {
-   "id": "C13",
-   "cat": "C",
-   "title": "Systematic video analysis of ankle sprain injuries in elite male football (soccer): Injury mechanisms, situational patterns, biomechanics and neurocognitive errors study: A study on 140 consecutive players",
-   "cite": "Buckthorpe et al., Knee Surgery Sports Traumatology Arthroscopy, 2025.",
-   "design": "Videoanalyse, n = 140.",
-   "ma": null,
-   "pmid": "40923438",
-   "link": "https://doi.org/10.1002/ksa.70049",
-   "cites": 17
-  },
-  {
    "id": "C14",
    "cat": "C",
    "title": "Minimally invasive surgical techniques compared to an extensile lateral approach in the management of displaced intra-articular calcaneal fractures. A systematic review and meta-analysis of randomised controlled trials",
@@ -605,17 +569,6 @@
    "ma": null,
    "pmid": "40011189",
    "link": "https://doi.org/10.1016/j.fas.2025.02.012",
-   "cites": 16
-  },
-  {
-   "id": "C15",
-   "cat": "C",
-   "title": "Open Reduction and Internal Fixation vs Primary Tibiotalocalcaneal Hindfoot Nailing for Ankle Fractures in Elderly Patients: A Systematic Review and Meta-analysis",
-   "cite": "McDonald et al., Foot & Ankle International, 2025.",
-   "design": "Systematisches Review/MA.",
-   "ma": null,
-   "pmid": "40219867",
-   "link": "https://doi.org/10.1177/10711007251325841",
    "cites": 16
   }
  ]
