@@ -413,7 +413,7 @@ function renderList(){
     const x = parse(p), on = sel.has(p.id);
     const chips = [x.design, x.n && "n = "+x.n, x.ev && "Evidenz "+x.ev, x.rel && "Relevanz "+x.rel+"/5", p.cites!=null && p.cites+" Zitationen", p.ma && "MA-Score "+p.ma.split(" ")[0]+"/5"].filter(Boolean);
     return `<article class="paper ${on?"sel":""}" data-id="${esc(p.id)}">
-      <div class="pid">${esc(p.id.slice(1))}</div>
+      <div class="pid">${P.filter(q=>q.cat===p.cat).indexOf(p)+1}</div>
       <div>
         <h3 lang="en">${esc(p.title)}</h3>
         <div class="cite">${esc(p.cite)}</div>
