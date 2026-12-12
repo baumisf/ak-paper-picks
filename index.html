@@ -334,6 +334,7 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 .bar-fixed{position:fixed;left:0;right:0;bottom:0;background:#0055a9;color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
 .bar-fixed .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .cnt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}@media(max-width:400px){.cnt{gap:4px 9px;font-size:13px}.cnt b{font-size:16px!important}}
+.vstate{background:#ffb020;color:#2a1a00;font-weight:700;font-size:14px;padding:5px 10px;border-radius:3px}
 .cnt b{font-size:18px}.cnt .ok b{color:#a8e6bf}.cnt .ok b::after{content:" ✓"}
 .submit{margin-left:auto;min-height:44px;padding:10px 20px;border:0;background:#fff;color:#0055a9;font-weight:700;cursor:pointer}
 .submit:disabled{background:#3f78b8;color:#c9d8ee;cursor:not-allowed}
@@ -341,6 +342,7 @@ dd .edw:focus-within>.edmeta,dd .edw.show>.edmeta{display:flex}
 </style>
 <div class="bar-fixed" id="voteBar" hidden><div class="wrap">
   <div class="cnt" id="cnt"></div>
+  <div class="vstate" id="vstate" role="status" hidden></div>
   <button class="submit" id="nextCat" type="button" hidden></button>
   <button class="submit" id="submit" type="button" disabled>Stimme abgeben</button>
 </div></div>
@@ -488,6 +490,10 @@ function renderBar(){
   const showNext = !closed && !notyet && count(cat) === NEED && !!nxt;
   $("nextCat").hidden = !showNext; $("submit").hidden = showNext;
   if (showNext) { $("nextCat").dataset.c = nxt; $("nextCat").textContent = `Weiter zu ${CATS[nxt].name} →`; }
+  const unsaved = !closed && !notyet && sel.size > 0 && !same;
+  $("vstate").hidden = !unsaved;
+  $("vstate").textContent = !unsaved ? "" : submitted ? "Änderung noch nicht gespeichert" : ready ? "Noch nicht abgegeben – bitte auf „Stimme abgeben“ tippen" : "Noch nicht abgegeben";
+  window.__akUnsaved = unsaved;
   $("submit").textContent = closed ? "Abstimmung beendet" : notyet ? "Abstimmung noch nicht gestartet" : submitted ? (same ? "✓ Stimme gespeichert" : "Änderung speichern") : (ready ? "Stimme abgeben" : "Je Kategorie 4 wählen");
 }
 
@@ -764,6 +770,7 @@ $("list").addEventListener("click", e => {
   store.set("sel:"+code+":"+DATA.meta.round,[...sel]); keepView($("list"), b, all);
 });
 $("list").addEventListener("toggle", e => { if (e.target.matches("details.abs") && e.target.open) loadAbstract(e.target); }, true);
+window.addEventListener("beforeunload", e => { if (window.__akUnsaved) { e.preventDefault(); e.returnValue = ""; } });
 $("nextCat").addEventListener("click", e => { cat = e.currentTarget.dataset.c; store.set("cat",cat); all(); window.scrollTo({top:0, behavior:"smooth"}); });
 $("sort").addEventListener("change", renderList);
 $("onlySel").addEventListener("change", renderList);
