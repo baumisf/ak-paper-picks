@@ -20,6 +20,11 @@
  *   Redaktion       – Newsletter-Entwurf: aktueller Text je Feld mit Version und letzter Änderung
  *   Kommentare      – Kommentare des Kernteams je Feld
  *   Freigaben       – Freigaben des Kernteams je Runde
+ *   Kandidaten      – Stand der Kandidatenliste je Runde (schickt die Seite, wenn das Kernteam sie öffnet)
+ *
+ * Quartals-Archiv: Nach Fristende (und noch einmal, wenn die Phase auf „Fertig“ steht) legt der tägliche Auslöser
+ *   „Paper Picks <Runde> Archiv“ als Google-Tabelle in <Export-Ordner>/Archiv an: Übersicht, Ergebnis mit Titeln,
+ *   Kandidaten, anonyme Stimmzettel, Prüfung, Vorschläge, Studiengesuche, Newsletter-Entwurf. Keine Namen bei den Stimmen.
  *
  * Reihenfolge: Stimmen → bei Gleichstand Stimmen der Stichentscheid-Gruppe (3 Mitglieder je Quartal,
  *   Plan im Blatt „Stichentscheid“) → dann Rang der Vorauswahl.
@@ -42,8 +47,10 @@ const SHEETS = {
   Redaktion: ['Runde', 'Feld', 'Text', 'Version', 'Geändert von', 'Geändert am'],
   Kommentare: ['Zeitstempel', 'Runde', 'Feld', 'Name', 'Text'],
   Freigaben: ['Zeitstempel', 'Runde', 'Code', 'Name'],
-  Stichentscheid: ['Runde', 'Mitglied 1', 'Mitglied 2', 'Mitglied 3']
+  Stichentscheid: ['Runde', 'Mitglied 1', 'Mitglied 2', 'Mitglied 3'],
+  Kandidaten: ['Runde', 'ID', 'Nr', 'Kategorie', 'Liste', 'Titel', 'Zitation', 'Link', 'PMID', 'Design', 'Zitationen', 'MA-Score', 'Stand']
 };
+const CAT_NAMES = { A: 'Orthopädie', B: 'Traumatologie', C: 'Meistzitiert' };
 // Jahresplan Stichentscheid-Gruppe (festgelegt von Sebastian, 10.12.2026): Kernteam je 2×, Christian 2×,
 // Hans, Sabine, Natalia, Stefan je 1× → 7 eher Trauma / 5 eher Ortho; jede Gruppe gemischt. Gilt jedes Jahr wieder,
 // solange im Blatt „Stichentscheid“ für ein Quartal nichts Neueres steht.
@@ -107,6 +114,15 @@ function handle_(req) {
       return Object.assign({ ok: true }, partners_(m, st));
     case 'partners':
       return Object.assign({ ok: true }, partners_(m, st));
+    case 'partneredit': {
+      if (!req.title || !req.description || !req.email) return { ok: false, error: 'Bitte alle Pflichtfelder ausfüllen' };
+      const ok = editPartner_(m, st, String(req.id || ''), req);
+      if (!ok) return { ok: false, error: 'Dieses Gesuch gehört nicht zu deinem Link' };
+      return Object.assign({ ok: true }, partners_(m, st));
+    }
+    case 'kandidaten':
+      if (m.role !== 'Kernteam') return { ok: false, error: 'Nur für das Kernteam' };
+      return { ok: true, changed: saveKandidaten_(st, req.data || {}) };
     case 'partnerkeep':
     case 'partnerdelete': {
       const ok = setPartnerStatus_(m, st, String(req.id || ''), req.action === 'partnerkeep');
@@ -367,6 +383,21 @@ function partners_(m, st) {
   return { round: st.round, active: active, mine: mine };
 }
 
+function editPartner_(m, st, id, req) {
+  partnerCols_();
+  const sh = sheet_('Partnergesuche');
+  const v = sh.getDataRange().getValues();
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][PG.id]) === id && String(v[i][PG.code]) === m.code) {
+      sh.getRange(i + 1, PG.title + 1, 1, 7).setValues([[clip_(req.title, 300), clip_(req.description, 2000), clip_(req.seeking, 500),
+        clip_(req.ethics, 50), clip_(req.start, 50), clip_(req.lead, 300), clip_(req.email, 200)]]);
+      sh.getRange(i + 1, PG.status + 1, 1, 4).setValues([['aktiv', st.round, new Date(), clip_(req.contact || m.name, 200)]]);
+      return true;
+    }
+  }
+  return false;
+}
+
 function setPartnerStatus_(m, st, id, keep) {
   partnerCols_();
   const sh = sheet_('Partnergesuche');
@@ -379,6 +410,120 @@ function setPartnerStatus_(m, st, id, keep) {
     }
   }
   return false;
+}
+
+// ---------------------------------------------------------------- Kandidaten-Stand und Quartals-Archiv
+function ensureSheet_(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(SHEETS[name]);
+    sh.getRange(1, 1, 1, SHEETS[name].length).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// speichert die Kandidatenliste der laufenden Runde (nur wenn sie sich geändert hat)
+function saveKandidaten_(st, data) {
+  const meta = data.meta || {};
+  if (String(meta.round || '') !== st.round) return false;
+  const clean = p => ({ id: String(p.id || ''), cat: String(p.cat || ''), title: clip_(p.title, 500), cite: clip_(p.cite, 300), link: clip_(p.link, 300),
+    pmid: clip_(p.pmid, 20), design: clip_(p.design, 500), cites: p.cites == null ? '' : clip_(p.cites, 20), ma: p.ma == null ? '' : clip_(p.ma, 100) });
+  const lists = [['Abstimmung', (data.papers || []).map(clean)], ['Warteliste', (data.warteliste || []).map(clean)]];
+  if (!lists[0][1].length || !lists[0][1].every(p => /^[ABC]\d{1,2}$/.test(p.id))) return false;
+  const hash = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(lists)));
+  const key = st.round + '|' + hash;
+  if (String(settings_raw_()['Kandidaten-Stand'] || '') === key) return false;
+  const sh = ensureSheet_('Kandidaten');
+  const keep = rows_('Kandidaten').filter(r => String(r[0]) !== st.round);
+  const now = new Date(), out = [];
+  lists.forEach(([liste, arr]) => ['A', 'B', 'C'].forEach(c => arr.filter(p => p.cat === c).forEach((p, i) =>
+    out.push([st.round, p.id, i + 1, CAT_NAMES[c], liste, p.title, p.cite, p.link, p.pmid, p.design, p.cites, p.ma, now]))));
+  const all = keep.concat(out), w = SHEETS.Kandidaten.length;
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, w).clearContent();
+  if (all.length) sh.getRange(2, 1, all.length, w).setValues(all.map(r => r.slice(0, w)));
+  setSetting_('Kandidaten-Stand', key);
+  return true;
+}
+
+// Rangliste je Kategorie: Stimmen → Stichentscheid-Gruppe → Rang der Vorauswahl
+function ranking_(round) {
+  const r = results_(round);
+  const cand = rows_('Kandidaten').filter(x => String(x[0]) === round && String(x[4]) === 'Abstimmung');
+  const out = {};
+  ['A', 'B', 'C'].forEach(c => {
+    const list = cand.filter(x => String(x[1])[0] === c).map(x => ({ id: String(x[1]), nr: Number(x[2]), title: String(x[5]), cite: String(x[6]), link: String(x[7]),
+      v: r.counts[String(x[1])] || 0, t: r.tb[String(x[1])] || 0 }));
+    Object.keys(r.counts).filter(id => id[0] === c && !list.some(p => p.id === id))
+      .forEach(id => list.push({ id: id, nr: 99, title: '', cite: '', link: '', v: r.counts[id] || 0, t: r.tb[id] || 0 }));
+    list.sort((a, b) => b.v - a.v || b.t - a.t || a.nr - b.nr);
+    out[c] = list;
+  });
+  return { r: r, cats: out, hasCand: cand.length > 0 };
+}
+
+function buildArchive_(st, stage) {
+  const root = DriveApp.getFolderById(st.exportFolder);
+  const it = root.getFoldersByName('Archiv');
+  const folder = it.hasNext() ? it.next() : root.createFolder('Archiv');
+  const name = 'Paper Picks ' + st.round.replace(/[^0-9A-Za-z]+/g, '-') + ' Archiv';
+  const old = folder.getFilesByName(name);
+  while (old.hasNext()) old.next().setTrashed(true);
+  const ss = SpreadsheetApp.create(name);
+  DriveApp.getFileById(ss.getId()).moveTo(folder);
+  const tab = (title, head, rows, first) => {
+    const sh = first ? ss.getSheets()[0].setName(title) : ss.insertSheet(title);
+    const data = [head].concat(rows.length ? rows : [head.map((_, i) => i ? '' : '–')]);
+    const w = head.length;
+    sh.getRange(1, 1, data.length, w).setValues(data.map(r => { const x = r.slice(0, w); while (x.length < w) x.push(''); return x.map(c => c == null ? '' : c); }));
+    sh.getRange(1, 1, 1, w).setFontWeight('bold'); sh.setFrozenRows(1);
+    return sh;
+  };
+  const rk = ranking_(st.round), r = rk.r;
+  // Übersicht
+  tab('Übersicht', ['Angabe', 'Wert'], [
+    ['Runde', st.round], ['Frist', st.deadlineIso], ['Phase beim Erstellen', st.phase], ['Stand', stage === 'Fertig' ? 'Endstand (Phase Fertig)' : 'nach Fristende'],
+    ['Abgestimmt', r.voters + ' von ' + r.members], ['Stichentscheid-Gruppe', r.group.join('; ')],
+    ['Erstellt am', stamp_(new Date())],
+    ['Hinweis', 'Stimmen sind anonym (keine Namen). Vollständige Rohdaten: Google-Tabelle „Hans & Ich · AK Paper Picks Abstimmung (Daten)“ (nur Sebastian).'],
+    ['Kandidatenliste', rk.hasCand ? 'enthalten' : 'fehlt – Seite einmal als Kernteam öffnen und Archiv neu erstellen']
+  ], true);
+  // Ergebnis
+  const res = [];
+  ['A', 'B', 'C'].forEach(c => rk.cats[c].forEach((p, i) => res.push([CAT_NAMES[c], i + 1, i < NEED ? 'ja' : '', p.nr === 99 ? '' : p.nr, p.id, p.title, p.cite, p.link, p.v, p.t])));
+  tab('Ergebnis', ['Kategorie', 'Platz', 'Paper Pick', 'Nr', 'ID', 'Titel', 'Zitation', 'Link', 'Stimmen', 'Stimmen Stichentscheid-Gruppe'], res);
+  // Kandidaten
+  tab('Kandidaten', SHEETS.Kandidaten.slice(1, 12), rows_('Kandidaten').filter(x => String(x[0]) === st.round).map(x => x.slice(1, 12)));
+  // anonyme Stimmzettel (sortiert, damit die Reihenfolge nichts verrät)
+  const ballots = rows_('Stimmen').filter(x => String(x[3]) === st.round).map(x => [String(x[4]), String(x[5]), String(x[6])])
+    .sort((a, b) => a.join('|').localeCompare(b.join('|'))).map((b, i) => ['Stimmzettel ' + (i + 1)].concat(b));
+  tab('Stimmzettel anonym', ['Stimmzettel', 'Orthopädie', 'Traumatologie', 'Meistzitiert'], ballots);
+  // Prüfung
+  const title = id => { const k = rows_('Kandidaten').find(x => String(x[0]) === st.round && String(x[1]) === id); return k ? String(k[5]) : ''; };
+  tab('Prüfung Kernteam', ['Name', 'ID', 'Titel', 'Markierung', 'Ersatz', 'Grund', 'Zeitpunkt'],
+    rows_('Pruefung').filter(x => String(x[3]) === st.round && String(x[4]) !== DONE_ID).map(x => [x[2], x[4], title(String(x[4])), x[5], x[6], x[7], stamp_(x[0])]));
+  // Vorschläge
+  tab('Paper-Vorschläge', ['Zeitpunkt', 'Name', 'Kategorie', 'DOI/Link', 'Begründung'],
+    rows_('Vorschlaege').filter(x => String(x[2]) === st.round).map(x => [stamp_(x[0]), x[1], CAT_NAMES[String(x[3])] || x[3], x[4], x[5]]));
+  // Studiengesuche (ohne Codes)
+  partnerCols_();
+  tab('Studiengesuche', ['Eingereicht', 'Eingereicht von', 'Ansprechpartner/in', 'Titel', 'Beschreibung', 'Gesucht', 'Ethikvotum', 'Start', 'Studienleitung', 'E-Mail', 'Runde', 'Status', 'Bestätigt für', 'Geändert am'],
+    rows_('Partnergesuche').filter(x => x[PG.title]).map(x => [stamp_(x[PG.ts]), x[PG.name], x[PG.contact], x[PG.title], x[PG.desc], x[PG.seek], x[PG.eth], x[PG.start], x[PG.lead], x[PG.mail], x[PG.round], x[PG.status], x[PG.conf], stamp_(x[PG.changed])]));
+  // Newsletter-Entwurf
+  tab('Newsletter-Entwurf', ['Feld', 'Text', 'Version', 'Geändert von', 'Geändert am'],
+    rows_('Redaktion').filter(x => String(x[0]) === st.round).map(x => [x[1], x[2], x[3], x[4], stamp_(x[5])]));
+  tab('Kommentare und Freigaben', ['Art', 'Zeitpunkt', 'Feld', 'Name', 'Text'],
+    rows_('Kommentare').filter(x => String(x[1]) === st.round).map(x => ['Kommentar', stamp_(x[0]), x[2], x[3], x[4]])
+      .concat(rows_('Freigaben').filter(x => String(x[1]) === st.round).map(x => ['Freigabe', stamp_(x[0]), '', x[3], ''])));
+  setSetting_('Archiv', st.round + ':' + stage);
+  return ss.getUrl();
+}
+
+function archiveNow() {
+  const st = settings_();
+  buildArchive_(st, st.phase === 'Fertig' ? 'Fertig' : 'Frist');
 }
 
 // ---------------------------------------------------------------- Kernteam-Prüfung
@@ -493,6 +638,7 @@ function onOpen() {
     .addItem('3 · Ergebnis jetzt exportieren', 'exportResults')
     .addItem('4 · Einladungsliste (privat) exportieren', 'exportPrivate')
     .addItem('5 · Entwurfsstand exportieren', 'exportDraft')
+    .addItem('6 · Quartals-Archiv jetzt erstellen', 'archiveNow')
     .addToUi();
 }
 
@@ -540,6 +686,9 @@ function settings_raw_() {
 function dailyJobs() {
   autoExport();
   const st = settings_();
+  const arch = String(settings_raw_()['Archiv'] || '');
+  if (st.phase === 'Fertig' && arch !== st.round + ':Fertig') buildArchive_(st, 'Fertig');
+  else if (st.closed && !arch.startsWith(st.round + ':')) buildArchive_(st, 'Frist');
   if (st.phase === 'Prüfung' || st.phase === 'Abstimmung') exportPrivate();
   if (st.phase === 'Redaktion' || st.phase === 'Fertig') exportDraft();
 }
