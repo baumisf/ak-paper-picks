@@ -484,7 +484,7 @@ function buildArchive_(st, stage) {
   const rk = ranking_(st.round), r = rk.r;
   // Übersicht
   tab('Übersicht', ['Angabe', 'Wert'], [
-    ['Runde', st.round], ['Frist', st.deadlineIso], ['Phase beim Erstellen', st.phase], ['Stand', stage === 'Fertig' ? 'Endstand (Phase Fertig)' : 'nach Fristende'],
+    ['Runde', st.round], ['Frist', st.deadlineIso], ['Phase beim Erstellen', st.phase], ['Stand', stage === 'Fertig' ? 'Endstand (Phase Fertig)' : stage === 'Frist' ? 'nach Fristende' : 'Zwischenstand (manuell erstellt)'],
     ['Abgestimmt', r.voters + ' von ' + r.members], ['Stichentscheid-Gruppe', r.group.join('; ')],
     ['Erstellt am', stamp_(new Date())],
     ['Hinweis', 'Stimmen sind anonym (keine Namen). Vollständige Rohdaten: Google-Tabelle „Hans & Ich · AK Paper Picks Abstimmung (Daten)“ (nur Sebastian).'],
@@ -517,13 +517,13 @@ function buildArchive_(st, stage) {
   tab('Kommentare und Freigaben', ['Art', 'Zeitpunkt', 'Feld', 'Name', 'Text'],
     rows_('Kommentare').filter(x => String(x[1]) === st.round).map(x => ['Kommentar', stamp_(x[0]), x[2], x[3], x[4]])
       .concat(rows_('Freigaben').filter(x => String(x[1]) === st.round).map(x => ['Freigabe', stamp_(x[0]), '', x[3], ''])));
-  setSetting_('Archiv', st.round + ':' + stage);
+  if (stage === 'Frist' || stage === 'Fertig') setSetting_('Archiv', st.round + ':' + stage);
   return ss.getUrl();
 }
 
+// manuell (Menü): erstellt/ersetzt das Archiv mit dem aktuellen Stand; der automatische Lauf nach Fristende kommt trotzdem
 function archiveNow() {
-  const st = settings_();
-  buildArchive_(st, st.phase === 'Fertig' ? 'Fertig' : 'Frist');
+  buildArchive_(settings_(), 'manuell');
 }
 
 // ---------------------------------------------------------------- Kernteam-Prüfung
@@ -688,7 +688,7 @@ function dailyJobs() {
   const st = settings_();
   const arch = String(settings_raw_()['Archiv'] || '');
   if (st.phase === 'Fertig' && arch !== st.round + ':Fertig') buildArchive_(st, 'Fertig');
-  else if (st.closed && !arch.startsWith(st.round + ':')) buildArchive_(st, 'Frist');
+  else if (st.closed && arch !== st.round + ':Frist' && arch !== st.round + ':Fertig') buildArchive_(st, 'Frist');
   if (st.phase === 'Prüfung' || st.phase === 'Abstimmung') exportPrivate();
   if (st.phase === 'Redaktion' || st.phase === 'Fertig') exportDraft();
 }
