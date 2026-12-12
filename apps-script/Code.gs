@@ -12,7 +12,7 @@
  *   Stimmen         – Zeitstempel | Code | Name | Runde | A | B | C
  *   Vorschlaege     – Zeitstempel | Name | Runde | Kategorie | DOI/Link | Begründung
  *   Partnergesuche  – Zeitstempel | Name | Titel | Beschreibung | Gesucht | Ethikvotum | Start | Studienleitung | E-Mail
- *                     | ID | Code | Runde | Status (aktiv/gelöscht) | Bestätigt (Runde) | Geändert am
+ *                     | ID | Code | Runde | Status (aktiv/gelöscht) | Bestätigt (Runde) | Geändert am | Ansprechpartner
  *                     Ein Gesuch ist für alle sichtbar, solange es in dieser oder der Vorrunde bestätigt wurde.
  *                     Ab dem nächsten Quartal fragt die Seite die Einreichenden, ob es noch aktuell ist.
  *                     „Löschen“ setzt nur den Status – die Zeile bleibt fürs Archiv erhalten.
@@ -37,7 +37,7 @@ const SHEETS = {
   Mitglieder: ['Name', 'E-Mail', 'Code', 'Rolle', 'Link'],
   Stimmen: ['Zeitstempel', 'Code', 'Name', 'Runde', 'A', 'B', 'C'],
   Vorschlaege: ['Zeitstempel', 'Name', 'Runde', 'Kategorie', 'DOI/Link', 'Begründung'],
-  Partnergesuche: ['Zeitstempel', 'Name', 'Titel', 'Beschreibung', 'Gesucht', 'Ethikvotum', 'Start', 'Studienleitung', 'E-Mail', 'ID', 'Code', 'Runde', 'Status', 'Bestätigt', 'Geändert am'],
+  Partnergesuche: ['Zeitstempel', 'Name', 'Titel', 'Beschreibung', 'Gesucht', 'Ethikvotum', 'Start', 'Studienleitung', 'E-Mail', 'ID', 'Code', 'Runde', 'Status', 'Bestätigt', 'Geändert am', 'Ansprechpartner'],
   Pruefung: ['Zeitstempel', 'Code', 'Name', 'Runde', 'ID', 'Markierung', 'Ersatz', 'Grund'],
   Redaktion: ['Runde', 'Feld', 'Text', 'Version', 'Geändert von', 'Geändert am'],
   Kommentare: ['Zeitstempel', 'Runde', 'Feld', 'Name', 'Text'],
@@ -103,7 +103,7 @@ function handle_(req) {
       partnerCols_();
       append_('Partnergesuche', [new Date(), m.name, clip_(req.title, 300), clip_(req.description, 2000), clip_(req.seeking, 500),
         clip_(req.ethics, 50), clip_(req.start, 50), clip_(req.lead, 300), clip_(req.email, 200),
-        'g' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), m.code, st.round, 'aktiv', st.round, new Date()]);
+        'g' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), m.code, st.round, 'aktiv', st.round, new Date(), clip_(req.contact || m.name, 200)]);
       return Object.assign({ ok: true }, partners_(m, st));
     case 'partners':
       return Object.assign({ ok: true }, partners_(m, st));
@@ -315,7 +315,7 @@ function roundCmp_(a, b) {
 }
 
 // ---------------------------------------------------------------- Studienpartner-Gesuche
-const PG = { ts: 0, name: 1, title: 2, desc: 3, seek: 4, eth: 5, start: 6, lead: 7, mail: 8, id: 9, code: 10, round: 11, status: 12, conf: 13, changed: 14 };
+const PG = { ts: 0, name: 1, title: 2, desc: 3, seek: 4, eth: 5, start: 6, lead: 7, mail: 8, id: 9, code: 10, round: 11, status: 12, conf: 13, changed: 14, contact: 15 };
 
 function prevRound_(round) {
   const mm = String(round).match(/Q([1-4])\/(\d{4})/);
@@ -343,6 +343,7 @@ function partnerCols_() {
     if (!String(r[PG.round]).trim()) { r[PG.round] = round; dirty = true; }
     if (!String(r[PG.status]).trim()) { r[PG.status] = 'aktiv'; dirty = true; }
     if (!String(r[PG.conf]).trim()) { r[PG.conf] = r[PG.round]; dirty = true; }
+    if (!String(r[PG.contact]).trim()) { r[PG.contact] = r[PG.name]; dirty = true; }
   });
   if (dirty) sh.getRange(2, 1, n, head.length).setValues(v);
 }
@@ -356,7 +357,7 @@ function partners_(m, st) {
     return {
       id: String(r[PG.id]), title: String(r[PG.title]), description: String(r[PG.desc]), seeking: String(r[PG.seek]),
       ethics: String(r[PG.eth]), start: String(r[PG.start]), lead: String(r[PG.lead]), email: String(r[PG.mail]),
-      name: String(r[PG.name]), since: day(r[PG.ts]), confirmed: conf,
+      name: String(r[PG.name]), contact: String(r[PG.contact] || r[PG.name]), since: day(r[PG.ts]), confirmed: conf,
       visible: conf === st.round || conf === prev,
       mine: String(r[PG.code]) === m.code
     };
