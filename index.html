@@ -62,7 +62,7 @@ nav.views a.fertig{color:#2e7d4f}nav.views a.fertig::after{content:" ✓"}nav.vi
     <a href="#pruefung" data-v="pruefung" id="navChk" hidden>Prüfung</a>
     <a href="#redaktion" data-v="redaktion" id="navRed" hidden>Redaktion</a>
     <a href="#abstimmen" data-v="abstimmen" id="navVote">Abstimmung</a>
-    <a href="#partner" data-v="partner">Studienpartner gesucht</a>
+    <a href="#partner" data-v="partner">Studiengesuche</a>
     <a href="#ergebnisse" data-v="ergebnisse" id="navRes" hidden>Ergebnisse</a>
     <span class="who" id="who"></span>
   </nav>
@@ -174,7 +174,7 @@ details.abs summary .c{display:none}details.abs[open] summary .o{display:none}de
   <div class="done" id="partnerThanks" role="status" hidden><h2>Danke – deine Stimme ist gespeichert.</h2><div style="color:var(--mute)">Planst du eine Studie und suchst Mitstreiter? Dann trag dein Gesuch hier ein – sonst bist du fertig.</div></div>
   <div class="gask" id="gAskTop" hidden></div>
   <form class="form" id="partnerForm" novalidate>
-    <h2 id="gFormH">Studienpartner gesucht</h2>
+    <h2 id="gFormH">Neues Studiengesuch</h2>
     <div class="gask" id="gEditNote" hidden>Du bearbeitest dein Gesuch <b id="gEditT"></b>. <button type="button" class="gbtn sec" id="gEditCancel">Abbrechen</button></div>
     <p class="lead">Ihr plant eine Multicenterstudie und sucht Kliniken, die mitmachen? Das Gesuch erscheint im nächsten Newsletter, Interessierte melden sich direkt bei euch.</p>
     <div class="field"><label for="gtitle">Arbeitstitel der Studie *</label><input id="gtitle"></div>
@@ -689,7 +689,7 @@ function renderGes(){
       <div class="gact">${g.needsConfirm ? `<span class="gq">Ist dieses Gesuch noch aktuell?</span><button type="button" class="gbtn" data-gk="keep">Ja, weiter anzeigen</button><button type="button" class="gbtn sec" data-gk="edit">Bearbeiten</button><button type="button" class="gbtn del" data-gk="del">Nein, löschen</button>` : `<button type="button" class="gbtn sec" data-gk="edit">Bearbeiten</button><button type="button" class="gbtn del" data-gk="del">Gesuch löschen</button>`}<span class="msg gmsg"></span></div>
     </article>`).join("") : `<p class="note">Du hast noch kein Studiengesuch eingereicht.</p>`;
   $("gAll").innerHTML = GES.active.length ? GES.active.map(g => `<article class="gcard"><h3>${esc(g.title)}</h3><div class="gm">eingereicht von ${esc(g.name)} · seit ${esc(g.since)}</div>${gDl(g)}</article>`).join("") : `<p class="note">Zurzeit gibt es keine aktiven Gesuche.</p>`;
-  const txt = n => `Du hast ${n===1?"ein Studiengesuch":n+" Studiengesuche"} aus einem früheren Quartal. Ist es noch aktuell? <a href="#partner">Jetzt unter „Studienpartner gesucht“ bestätigen oder löschen →</a>`;
+  const txt = n => `Du hast ${n===1?"ein Studiengesuch":n+" Studiengesuche"} aus einem früheren Quartal. Ist es noch aktuell? <a href="#partner">Jetzt unter „Studiengesuche“ bestätigen oder löschen →</a>`;
   $("gAskVote").hidden = !ask.length; $("gAskVote").innerHTML = ask.length ? txt(ask.length) : "";
   $("gAskTop").hidden = !ask.length; $("gAskTop").innerHTML = ask.length ? `Bitte kurz prüfen: Unten unter „Deine Studiengesuche“ ist ${ask.length===1?"ein Gesuch":ask.length+" Gesuche"} markiert, das du bestätigen oder löschen kannst.` : "";
 }
@@ -705,7 +705,7 @@ function startEdit(g){
   $("partnerForm").scrollIntoView({behavior:"smooth", block:"start"});
 }
 function endEdit(){
-  GEDIT = null; $("gFormH").textContent = "Studienpartner gesucht"; $("gEditNote").hidden = true; $("partnerBtn").textContent = "Gesuch einreichen";
+  GEDIT = null; $("gFormH").textContent = "Neues Studiengesuch"; $("gEditNote").hidden = true; $("partnerBtn").textContent = "Gesuch einreichen";
 }
 $("gEditCancel").addEventListener("click", () => { endEdit(); $("partnerForm").reset(); $("partnerForm").dispatchEvent(new Event("input")); });
 async function loadGes(){ try { GES = await api("partners"); renderGes(); } catch(e) { $("gMine").innerHTML = $("gAll").innerHTML = `<p class="err">${esc(e.message)}</p>`; } }
@@ -722,7 +722,7 @@ function renderProps(){
   $("paperList").innerHTML = listHtml(paperProps, "Noch keine Vorschläge.");
 }
 
-// Reiter je Phase: Kernteam sieht nur, was gerade dran ist; „Studienpartner gesucht“ ist immer offen
+// Reiter je Phase: Kernteam sieht nur, was gerade dran ist; „Studiengesuche“ ist immer offen
 function viewsFor(){
   const kt = me.role==="Kernteam", red = phase==="Redaktion"||phase==="Fertig";
   if (!kt) return ["abstimmen","partner"];
@@ -785,7 +785,7 @@ wireForm("paperForm","paperBtn","paperMsg",["doi","pcat"],null,
   () => paperProps.unshift({kind:"Paper · "+CATS[$("pcat").value].name, label:$("doi").value.trim(), when:now()}));
 wireForm("partnerForm","partnerBtn","partnerMsg",["gtitle","gdesc","gneed","gname","glead","gmail"],() => /^\S+@\S+\.\S+$/.test($("gmail").value),
   () => [GEDIT ? "partneredit" : "partner",{id:GEDIT||undefined, title:$("gtitle").value.trim(), description:$("gdesc").value.trim(), seeking:$("gneed").value.trim(), ethics:$("geth").value, start:$("gstart").value.trim(), lead:$("glead").value.trim(), contact:$("gname").value.trim(), email:$("gmail").value.trim()}],
-  () => { if (!GEDIT) partnerProps.unshift({kind:"Studienpartner gesucht", label:$("gtitle").value.trim(), when:now()}); endEdit(); setTimeout(loadGes, 50); });
+  () => { if (!GEDIT) partnerProps.unshift({kind:"Studiengesuch", label:$("gtitle").value.trim(), when:now()}); endEdit(); setTimeout(loadGes, 50); });
 
 $("copyRes").addEventListener("click", async () => {
   const txt = [...document.querySelectorAll(".rcol")].map(c => c.querySelector("h3").textContent+"\n"+[...c.querySelectorAll(".bar")].map(b=>`${b.querySelector(".k").textContent}\t${b.querySelector(".v").textContent}\t${b.querySelector(".h").textContent}`).join("\n")).join("\n\n");
